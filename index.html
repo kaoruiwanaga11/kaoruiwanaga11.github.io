@@ -180,12 +180,14 @@ section h2{display:inline-block;font-size:clamp(24px,3.2vw,29px);font-weight:700
 .photo{aspect-ratio:4/5;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:14px;border-radius:12px}
 .todo{border-left:2px dashed var(--line);padding:2px 0 2px 14px;color:var(--sub);font-size:15px}
 .clues-h{display:inline-block;margin-top:8px;margin-bottom:18px}
-.clues{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:14px}
+.clues{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:24px}
 .clues li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
-.clues svg{width:34px;height:34px;padding:5px;border-radius:50%;background:var(--soft);fill:none;stroke:var(--kn);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.clues svg{width:34px;height:34px;margin-top:-3.5px;padding:5px;border-radius:50%;background:var(--soft);fill:none;stroke:var(--kn);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 /* 太字は行の高さ27px、補足は少し詰めて23〜24px。太字と補足の間だけ少し空ける */
 .clues strong{display:block;font-weight:700;line-height:27px}
-.clues span{display:block;color:var(--sub);font-size:15.5px;line-height:24px;margin-top:5px}
+.clues span{display:block;color:var(--sub);font-size:15.5px;line-height:24px;margin-top:3px}
+/* 開きかっこで始まるまとまりは、かっこの左の空きを詰める(行頭で字下げに見えないように) */
+.clues .ob{margin-left:-.5em}
 
 </style>
 <main>
@@ -198,7 +200,7 @@ section h2{display:inline-block;font-size:clamp(24px,3.2vw,29px);font-weight:700
   <div class="rs">
     <div class="clue-col">
       <h3 class="clues-h lace">これまで注目してきた手がかり</h3>
-      <ul class="clues"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L12 4 L20 20 Z"/><path d="M8 20 L12 12 L16 20"/><path d="M3 20 H21"/></svg><div><strong>建築家と建築教育</strong><span>C.ノルベルグ＝シュルツ、クヌート・クヌッツン</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11"/><path d="M6 10 V20 H18 V10"/><path d="M10 20 V14 H14 V20"/></svg><div><strong>住まいをよくする運動</strong><span>住宅改革運動、ウストカント展（1923年〜1950年代）</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4 L20 10 L17 13 L11 7 Z"/><path d="M12.5 8.5 L4 17 L7 20 L15.5 11.5"/></svg><div><strong>住み手の手と共同作業</strong><span>共同体で手を貸しあう「ドゥグナド（dugnad）」、休暇小屋（ヒュッテ）の手入れの作法</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L6 12 H9 L5 18 H19 L15 12 H18 Z"/><path d="M12 18 V21"/></svg><div><strong>場所と自然</strong><span>場所論、だれもが自然に立ち入れる「自然享受権」</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12 H21"/><path d="M18 12 V15"/><path d="M21 12 V15"/></svg><div><strong>建物を受け継ぐしくみ</strong><span>遺産保護、建築ストックに関わる市民の当事者意識</span></div></li></ul>
+      <ul class="clues"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L12 4 L20 20 Z"/><path d="M8 20 L12 12 L16 20"/><path d="M3 20 H21"/></svg><div><strong>建築家と建築教育</strong><span><i class="nw">C.ノルベルグ＝シュルツ、</i><i class="nw">クヌート・クヌッツン</i></span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11"/><path d="M6 10 V20 H18 V10"/><path d="M10 20 V14 H14 V20"/></svg><div><strong>住まいをよくする運動</strong><span><i class="nw">住宅改革運動、</i><i class="nw">ウストカント展</i><i class="nw ob">（1923年〜1950年代）</i></span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4 L20 10 L17 13 L11 7 Z"/><path d="M12.5 8.5 L4 17 L7 20 L15.5 11.5"/></svg><div><strong>住み手の手と共同作業</strong><span>共同体で手を貸しあう<i class="nw ob">「ドゥグナド（dugnad）」、</i><i class="nw">休暇小屋（ヒュッテ）の</i><i class="nw">手入れの作法</i></span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L6 12 H9 L5 18 H19 L15 12 H18 Z"/><path d="M12 18 V21"/></svg><div><strong>場所と自然</strong><span><i class="nw">場所論、</i>だれもが自然に立ち入れる<i class="nw ob">「自然享受権」</i></span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12 H21"/><path d="M18 12 V15"/><path d="M21 12 V15"/></svg><div><strong>建物を受け継ぐしくみ</strong><span><i class="nw">遺産保護、</i>建築ストックに関わる<i class="nw">市民の当事者意識</i></span></div></li></ul>
     </div>
     <div class="me">
       <div class="bubble"><svg class="cloud" viewBox="0 0 420 260" preserveAspectRatio="none" overflow="visible" aria-hidden="true"><ellipse cx="210" cy="130" rx="168" ry="92"/><circle cx="376.1" cy="143.7" r="34"/><circle cx="348.8" cy="181.9" r="40"/><circle cx="293.9" cy="209.7" r="34"/><circle cx="222.5" cy="221.7" r="40"/><circle cx="148.6" cy="215.6" r="34"/><circle cx="86.8" cy="192.5" r="40"/><circle cx="49.4" cy="157.1" r="34"/><circle cx="43.9" cy="116.3" r="40"/><circle cx="71.2" cy="78.1" r="34"/><circle cx="126.1" cy="50.3" r="40"/><circle cx="197.5" cy="38.3" r="34"/><circle cx="271.4" cy="44.4" r="40"/><circle cx="333.2" cy="67.5" r="34"/><circle cx="370.6" cy="102.9" r="40"/></svg>
@@ -215,19 +217,25 @@ section h2{display:inline-block;font-size:clamp(24px,3.2vw,29px);font-weight:700
 .group+.group{margin-top:40px}
 .group h3{display:inline-block;min-width:8em}
 ol.list{list-style:none;padding:0;margin:0}
-.list li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:2px 20px;padding:13px 0;border-bottom:1px solid var(--line)}
+/* 罫線はやめて箇条書きに。年(とラベル)の列と項目の列の間に、紺の短い縦線「｜」を置く。
+   年の列の幅は全部の一覧で同じ86px(ラベルは縦に積み、期間は〜の後で折り返す)。縦線の位置がどの欄でもそろう */
+.list li{position:relative;display:grid;grid-template-columns:86px minmax(0,1fr);gap:2px 25px;padding:11px 0}
+.list li>div+div{position:relative}
+.list li>div+div::before{content:"";position:absolute;left:-13.5px;top:5.5px;width:2px;height:16px;border-radius:1px;background:var(--kn);opacity:.75}
 .list time{color:var(--sub);font-size:14.5px;line-height:27px;font-variant-numeric:tabular-nums}
 /* 業績の種類のラベル：日付の下に、細い線の四角で囲んだ小さな字で並べる。査読ありだけ紺の線 */
-.list .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.list .tags{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:4px}
 .list .tag{display:inline-block;border:1px solid color-mix(in srgb,var(--sub) 45%,transparent);border-radius:2px;font-size:12px;line-height:18px;padding:0 5px;color:var(--sub);white-space:nowrap}
 .list .new{color:var(--kr);font-weight:500;font-size:14px;letter-spacing:.02em;margin-right:8px}
 .list .tag.rv{border-color:color-mix(in srgb,var(--kn) 70%,transparent);color:var(--kn)}
-@media(max-width:520px){.list .when{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}.list .tags{margin-top:0}}
+@media(max-width:520px){.list .when{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}.list .tags{margin-top:0;flex-direction:row;align-items:center}}
 .list li>div{line-height:27px}
 .list .t{font-weight:600}
 .list .m{display:block;color:var(--sub);font-size:14.5px;line-height:23px;margin-top:6px}
 .list .prize{color:var(--red);font-size:13.5px;margin-left:8px;white-space:nowrap}
-@media(max-width:520px){.list li{grid-template-columns:minmax(0,1fr)}}
+/* 幅520px以下：年を上、項目を下に。縦線は左に置き、年と項目の1行目にまたがる */
+/* 項目の中は詰め(年22px・題25px・補足21pxの行、間2〜3px)、項目の間は上下15pxずつ(計30px)でゆったり */
+@media(max-width:520px){.list li{display:block;padding:15px 0 15px 15px}.list li>div+div{margin-top:1px;line-height:25px}.list li>div+div::before{display:none}.list time{line-height:22px}.list .m{margin-top:3px;line-height:21px}.list li::before{content:"";position:absolute;left:0;top:18px;width:2px;height:42px;border-radius:1px;background:var(--kn);opacity:.75}}
 </style>
 <section id="works"><div class="wrap">
   <h2>業績</h2>
