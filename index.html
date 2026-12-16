@@ -58,8 +58,9 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-u
 /* 2本線はドットにせず、なめらかな線で */
 .hey .hl{fill:none;stroke:var(--kr);stroke-width:.6;stroke-linecap:round}
 .hey.on{opacity:1;transform:none}
-/* 幅600px以下は名前の上にニッセと毛糸玉があるので、名前の右横に少し下げて出す */
-@media(max-width:600px){.hey{--px:2px;left:calc(100% + 4px);bottom:auto;top:.4em}}
+/* 幅600px以下は、名前の右寄り(「永 薫」)の上、毛糸玉の手前に出す。2本線は名前の上から右上へ、傾きはゆるめて、右端が毛糸玉のほうへ下がらないように */
+@media(max-width:600px){.hey{--px:1.85px;left:2.2em;bottom:calc(100% + 8px)}.hey .hl{transform-box:fill-box;transform-origin:0 100%;transform:scale(1.45);stroke-width:.42}.hey .ht{transform:translate(2.8px,-8px) rotate(3deg)}}
+@media(max-width:350px){.hey{--px:1.6px}}
 @media (prefers-reduced-motion:reduce){.hey{transition:opacity .25s}.hey,.hey.on{transform:none}}
 </style>
 </head>
@@ -167,6 +168,10 @@ section h2{display:inline-block;font-size:clamp(24px,3.2vw,29px);font-weight:700
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lace::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cg fill='none' stroke='%23b9cbed' stroke-width='1.15'%3E%3Cpath d='M0 1H14'/%3E%3Cpath d='M0 1A7 6.5 0 0 0 14 1'/%3E%3Ccircle cx='7' cy='4' r='1.5'/%3E%3C/g%3E%3C/svg%3E")}}
 :root[data-theme=dark] .lace::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cg fill='none' stroke='%23b9cbed' stroke-width='1.15'%3E%3Cpath d='M0 1H14'/%3E%3Cpath d='M0 1A7 6.5 0 0 0 14 1'/%3E%3Ccircle cx='7' cy='4' r='1.5'/%3E%3C/g%3E%3C/svg%3E")}
 .intro{max-width:44em}
+/* 研究の問いは、スマホでは「関係を」の後で改行する(広い画面では1行) */
+.lead br.sp{display:none}@media(max-width:600px){.lead br.sp{display:inline}}@media(max-width:350px){#research .lead{font-size:18.5px}}
+/* 研究の問いと説明のあとを広めに空けて、問いを際立たせる(手がかりの一覧は少し下から) */
+#research .intro{margin-bottom:clamp(38px,5vw,58px)}
 .rs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(28px,5vw,64px);align-items:start}
 .nw{font-style:normal;white-space:nowrap;display:inline-block}
 
@@ -246,7 +251,7 @@ section h2{display:inline-block;font-size:clamp(24px,3.2vw,29px);font-weight:700
 <section id="research"><div class="wrap">
   <h2>研究</h2>
   <div class="intro">
-      <p class="lead">人々は、建築とどのような関係を結んできたのでしょうか。</p>
+      <p class="lead">人々は、建築とどのような関係を<br class="sp">結んできたのでしょうか。</p>
       <p>使う人も住む人も、建築の歴史の重要な担い手です。生活者を可視化する近現代建築史を、北欧の国ノルウェーを対象地として研究しています。</p>
   </div>
   <div class="rs">
@@ -539,13 +544,13 @@ const N3={
   nd:`<g class="ndl">${stick(4,12,-3.4,8.0)+knob(4,12)}</g><g class="ndr">${stick(4.2,14.9,-2.4,6.9)+knob(4.2,14.9)}</g>`,
   mark:`<g class="bulb">${draw(['.YYY.','YYYYY','YYYYY','.YYY.','..g..'],-1,13)}</g>`,yarn:1,
   R:352,navy:1,loop:1,ball:1,hitW:22}, /* 柄から少し離れて座り、紺の毛糸をくるりと一巻きさせる。毛糸玉と電球は左側（SVGは左右反転しているので +x 側） */
- panic:{ /* 正面。両手を上げて焦っている。汗が飛び、糸が絡まる */
+ panic:{ /* 正面。両手を上げて焦っている。汗が飛び、糸が無造作に絡まる(平行に巻くとフラフープに見えるので、斜めに交差させる) */
   hat:['.....R......','.....RR.....','....RRRR....','....RRRR....','...RRRRRR...','S.RRRRRRRR.S'],
   body:['N.SSSSSSSS.N','N.SKSPPSKS.N','NGGGGGGGGGGN','.GGGGGGGGGG.','..GGGGGGGG..','.NNNGGGGNNN.','.NWNNWNNWNN.','.NNNNNNNNNN.','.NNNNNNNNNN.','..NN....NN..','..BB....BB..'],
   /* 編み棒は手に握って上へ。ハの字に開き、下の端に丸い玉(編み棒の頭) */
   nd:`<g class="ndl">${stick(-0.4,7.8,2.7,0.3)+knob(-0.4,7.8)}</g><g class="ndr">${stick(12.4,7.8,9.3,0.3)+knob(12.4,7.8)}</g>`,
   mark:[[-2,4],[13,3],[-1,9],[12,8]].map(([x,y],i)=>`<g class="sweat" style="animation-delay:${-i*.2}s">${draw(['D','D'],y,x)}</g>`).join(''),
-  tangle:1,yarn:1,ys:[-0.6,10.8],messy:1,away:[11.6,5.6,'up']},
+  tangle:1,yarn:1,ys:[-0.4,9.6],messy:1,away:[11.6,5.6,'up']},
  joy:{ /* 後ろ姿。体を揺らして楽しそうに編んでいる。ハートが浮かぶ */
   hat:['......R.....','.....RR.....','.....RRR....','....RRRR....','...RRRRRR...','..RRRRRRRR..'],
   body:['..GGGGGGGG..','..GGGGGGGG..','.NNWNWWNWNN.','NNWNNNNNNWNN','NNNNNNNNNNNN','SNNNNNNNNNNS','.NNNNNNNNNN.','.NNNNNNNNNN.','..NNNNNNNN..','..BB....BB..','..BB....BB..'],
@@ -559,11 +564,12 @@ const tangle=[
  ['M10.4 7.7 C11.3 8.3 12.5 8.0 12.9 7.1'],            /* 右腕に一巻き目 */
  ['M12.9 7.1 C13.3 6.7 13.1 6.4 12.7 6.3',1],          /* 腕の後ろへ */
  ['M10.4 6.6 C11.3 7.1 12.3 6.9 12.7 6.3'],            /* 右腕に二巻き目 */
- ['M-0.6 10.8 C3 11.7 8 12.3 12.5 11.8'],             /* 胸の前を斜めに */
- ['M12.5 11.8 C13.4 12.1 13.4 12.9 12.5 13.2',1],      /* 右脇から後ろへ */
- ['M-0.6 12.9 C-1.4 13.2 -1.4 13.8 -0.6 14.1',1],      /* 後ろから左脇へ戻る */
- ['M-0.6 14.1 C3 14.9 8.2 14.2 12.4 15.0'],            /* お腹の前をもう一度 */
- ['M12.4 15.0 C13.7 15.4 13.4 16.7 11.9 17.0 C10.6 17.3 10.5 16.3 11.4 16.0'] /* ほどけて垂れた輪 */
+ ['M-0.4 9.6 C2.6 9.9 6.4 12.6 12.6 14.0'],            /* 左肩から右の腰へ、斜めに */
+ ['M12.6 14.0 C13.6 14.4 13.5 15.3 12.4 15.5',1],      /* 右腰から後ろへ */
+ ['M12.4 15.5 C8.8 15.9 5.2 11.6 -0.5 12.7'],          /* 右下から左脇へ、さっきの糸と交差して */
+ ['M-0.5 12.7 C-1.6 13.0 -1.5 14.0 -0.4 14.3',1],      /* 左脇から後ろへ */
+ ['M-0.4 14.3 C2.4 14.6 4.6 13.4 6.3 11.4 C7.0 10.6 8.2 10.9 8.0 11.8'], /* 胸元で小さくよれる */
+ ['M3.6 15.0 C4.4 16.2 3.9 17.6 2.6 17.5 C1.6 17.4 1.8 16.4 2.7 16.5'] /* 左足のあたりに垂れた輪 */
 ].map(([d,b])=>strand(d,b)).join('');
 /* 紺の毛糸玉。ニッセの左側（画面上）に置く */
 const ballArt=['.NNNN.','NLLNNN','NNNLLN','NLLNNN','NNNLLN','.NNNN.'];
@@ -742,7 +748,10 @@ if(window.Intl&&Intl.Segmenter){
 ["contextmenu","dragstart"].forEach(t=>document.addEventListener(t,e=>{if(e.target instanceof Element&&e.target.closest("img"))e.preventDefault()}));</script>
 <script>/* 名前を押すと「Velkommen!」(ノルウェー語でようこそ)。2.6秒で消える。もう一度押すと出し直す */
 (()=>{const n=document.querySelector('.hi'),h=document.querySelector('.hey');if(!n||!h)return;let t;
-const show=()=>{h.classList.remove('on');void h.offsetWidth;h.classList.add('on');clearTimeout(t);t=setTimeout(()=>h.classList.remove('on'),2600)};
+/* 幅600px以下で、紺の毛糸玉に字がかかるときは、かからない所まで左へずらす(右上寄りに出すのが基本) */
+const fit=()=>{h.style.marginLeft='';if(!matchMedia('(max-width:600px)').matches)return;const b=document.getElementById('yball'),t=h.querySelector('.ht');if(!b||!t)return;
+  const br=b.getBoundingClientRect(),tr=t.getBoundingClientRect(),ov=tr.right+3-br.left;if(ov>0&&tr.bottom>br.top+1&&tr.top<br.bottom)h.style.marginLeft=-Math.min(ov,h.offsetLeft)+'px'};
+const show=()=>{h.classList.remove('on');void h.offsetWidth;h.style.transition='none';h.classList.add('on');fit();h.classList.remove('on');void h.offsetWidth;h.style.transition='';h.classList.add('on');clearTimeout(t);t=setTimeout(()=>h.classList.remove('on'),2600)};
 n.addEventListener('click',show);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}})})();</script>
 <script data-goatcounter="https://kaoruiwanaga.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
