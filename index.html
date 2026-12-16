@@ -121,6 +121,8 @@ header .yoke{-webkit-tap-highlight-color:transparent} /* スマホでタップ�
 @keyframes rise{from{transform:translateY(2px);opacity:0}20%{opacity:1}to{transform:translateY(-16px);opacity:0}}
 .top{padding-top:clamp(40px,5.5vw,64px);padding-bottom:clamp(36px,5vw,56px)}
 .top>*{position:relative;z-index:1}
+/* ヨーク柄(ニッセ)は名前・所属より手前に。柄そのものは pointer-events:none なので、文字の選択や名前を押すのは邪魔しない。下のニッセの足元が名前の欄に隠れて、帽子しか反応しなかったのを直す */
+header .yoke{z-index:2}
 /* 文字は柄の箱の左で折り返す（.aff の 34em より狭くなるときも効くように変数で渡す） */
 @media(min-width:601px){header .top{--tw:calc(100cqw - min(400px,46cqw) - max((100cqw - 920px)/2,0px) - max(5vw,16px) - 32px);min-height:min(392px,45cqw);box-sizing:border-box}header .top>.who{max-width:var(--tw)}}
 .who h1{font-size:clamp(36px,6vw,50px);letter-spacing:.1em;line-height:1.05;color:var(--head)}
