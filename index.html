@@ -92,11 +92,17 @@ header .yoke{right:0;top:0;width:min(400px,46cqw);height:min(400px,46cqw);transf
 @keyframes twist{to{stroke-dashoffset:-8.2}}
 .ni .hat{transform-origin:50% 100%}
 .ni .nd{transform-origin:50% 50%}
-.think .hat{animation:bob 3.2s ease-in-out infinite}
+.think .hat{animation:bob 1.6s ease-in-out infinite}
+/* 考えるニッセもほかの2人と同じくらいの速さで。編みながら体を小刻みにうなずかせ、編み棒は2本を互い違いに大きく振って先を交差させる */
+/* 行ったり来たり(alternate)だと端でカクッと折り返すので、一周がつながった波の形にしてなめらかに */
+.think .fig{transform-origin:50% 100%;animation:nod 1.6s ease-in-out infinite}
+@keyframes nod{0%,100%{transform:rotate(0)}50%{transform:rotate(-2.5deg)}}
+@keyframes knitA{0%,100%{transform:rotate(12deg)}50%{transform:translate(-1.5px,1.5px) rotate(-16deg)}}
+@keyframes knitB{0%,100%{transform:translate(1px,-1px) rotate(-14deg)}50%{transform:rotate(14deg)}}
 .think .nd{animation:none}
 .think .ndl,.think .ndr{transform-box:fill-box}
-.think .ndl{transform-origin:66% 65%;animation:wagS 1.8s ease-in-out infinite alternate}
-.think .ndr{transform-origin:59% 70%;animation:wagS 1.8s ease-in-out infinite alternate}
+.think .ndl{transform-origin:66% 65%;animation:knitA .8s ease-in-out infinite}
+.think .ndr{transform-origin:59% 70%;animation:knitB .8s ease-in-out infinite}
 .think .bulb{animation:blink 1.4s steps(1) infinite}
 .panic .fig{animation:shake .16s linear infinite alternate}
 .panic .nd{animation:none}
@@ -107,12 +113,19 @@ header .yoke{right:0;top:0;width:min(400px,46cqw);height:min(400px,46cqw);transf
 @keyframes wagL{to{transform:rotate(-12deg)}}@keyframes wagR{to{transform:rotate(12deg)}}
 @keyframes wagS{to{transform:rotate(-6deg)}}
 .panic .sweat{animation:drip .8s ease-out infinite}
-.joy .fig{transform-origin:50% 100%;animation:sway 1.6s ease-in-out infinite alternate}
+/* 楽しむニッセは大げさに：左右に大きく揺れ、真ん中を通るたびに小さく跳ねる */
+/* 揺れ(振り子)と跳ねを別々の動きに分けて重ねる。揺れは端でだけゆっくり折り返し、真ん中を通る瞬間に跳ねがいちばん高くなる */
+.joy .fig{transform-origin:50% 100%;animation:swayR .7s ease-in-out infinite alternate,hopJ .7s ease-in-out infinite}
+@keyframes swayR{from{rotate:-13deg}to{rotate:13deg}}
+@keyframes hopJ{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes joyL{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-18deg)}}
+@keyframes joyR{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(18deg)}}
+@keyframes riseJ{0%{transform:translateY(4px) scale(.6);opacity:0}20%{opacity:1}60%{transform:translate(4px,-14px) scale(1.3);opacity:1}100%{transform:translate(10px,-24px) scale(1.1);opacity:0}} /* 柄は左右反転なので +x は画面の左。柄から離れる方へ上がる */
 .joy .nd{animation:none}
 .joy .ndl,.joy .ndr{transform-box:fill-box}
-.joy .ndl{transform-origin:100% 0;animation:wagS .7s ease-in-out infinite alternate}
-.joy .ndr{transform-origin:0 0;animation:wagL .7s ease-in-out infinite alternate}
-.joy .heart{animation:rise 2.4s ease-out infinite}
+.joy .ndl{transform-origin:100% 0;animation:joyL .6s ease-in-out infinite}
+.joy .ndr{transform-origin:0 0;animation:joyR .6s ease-in-out infinite}
+.joy .heart{transform-origin:50% 50%;animation:riseJ 1.8s ease-out infinite}
 .ni{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
 header .yoke{-webkit-tap-highlight-color:transparent} /* スマホでタップしたとき、ニッセの後ろに色の四角（タップの印）を出さない */
 .ni .hit{fill:transparent;pointer-events:all}
@@ -174,6 +187,10 @@ section h2{position:relative;display:inline-block;font-size:clamp(21px,2.6vw,25p
 .hy{position:absolute;bottom:0;height:34px;overflow:visible;pointer-events:none;clip-path:inset(-24px 100% -24px 0);transition:clip-path 1.6s cubic-bezier(.3,.7,.3,1)}
 section h2.in .hy{clip-path:inset(-24px 0 -24px 0)}
 .hy path{fill:none}.hy .core{stroke:var(--kn);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* 広い画面では、見出しの少し左の毛糸玉から糸が伸びる(画面の端まで伸ばすと長すぎるため) */
+.hy .tl{stroke:var(--kn);stroke-width:2.6;stroke-linecap:round}.hy.hy3 .tl{stroke:var(--kr);stroke-width:2.2}
+.hy .ball .b{fill:var(--kn)}.hy .ball .sh{fill:var(--knS);opacity:.5}.hy .ball path{fill:none;stroke:var(--knH);stroke-width:1.2;stroke-linecap:round}.hy .ball path.d{stroke:var(--knS)}
+.hy.hy3 .ball .b{fill:var(--kr)}.hy.hy3 .ball .sh{fill:var(--krS)}.hy.hy3 .ball path{stroke:var(--krH);stroke-width:1}.hy.hy3 .ball path.d{stroke:var(--krS)}
 /* 小見出し：同じ撚り毛糸を、字の下に短く置くだけ(斜めの縞で撚りを表す)。画面に入ると左から伸びる */
 .lace{position:relative;font-size:17px;font-weight:700;color:var(--ink);padding-bottom:12px;margin-bottom:12px}
 /* 小見出しの赤い毛糸(JS で描く)：画面の左端から引き出され、字の頭の下で端がくるっと巻く */
@@ -445,6 +462,9 @@ footer p{margin:0;position:relative;z-index:1;font-size:14px;color:var(--sub)}
   transform-origin:50% calc(-1*var(--L));translate:0 calc(-100% - var(--L) - 24px);visibility:hidden;
   transition:translate .55s cubic-bezier(.5,0,.75,0),visibility 0s .55s;-webkit-tap-highlight-color:transparent;cursor:pointer;text-decoration:none}
 .hang.show{translate:0 0;visibility:visible;transition:translate .8s cubic-bezier(.3,1.45,.6,1),visibility 0s}
+/* 押したとき：一度ぐっと下へ沈み(dip)、反動で勢いよく上へしゅんと引き上げられる(up) */
+.hang.show.dip{translate:0 64px;transition:translate .36s cubic-bezier(.2,.7,.3,1),visibility 0s}
+.hang.show.up{translate:0 calc(-100% - var(--L) - 24px);transition:translate .42s cubic-bezier(.55,-.25,.85,.4),visibility 0s}
 .hang svg{display:block;width:100%;height:100%;overflow:visible}
 .hang .yr{fill:none;stroke:var(--kr);stroke-width:2.4;stroke-linecap:round}
 .hang .yr-h{fill:none;stroke:#f3aaa3;stroke-width:1;stroke-dasharray:1.5 2.6;stroke-linecap:round}
@@ -570,7 +590,7 @@ const N3={
   hat:['......R.....','.....RR.....','.....RRR....','....RRRR....','...RRRRRR...','..RRRRRRRR..'],
   body:['..GGGGGGGG..','..GGGGGGGG..','.NNWNWWNWNN.','NNWNNNNNNWNN','NNNNNNNNNNNN','SNNNNNNNNNNS','.NNNNNNNNNN.','.NNNNNNNNNN.','..NNNNNNNN..','..BB....BB..','..BB....BB..'],
   nd:`<g class="ndl">${stick(-1.5,13,1,10.5)+knob(-1.5,13)}</g><g class="ndr">${stick(13.5,13,11,10.5)+knob(13.5,13)}</g>`,
-  mark:[[13,-1,-.7],[15,4,-1.5]].map(([x,y,d])=>`<g class="heart" style="animation-delay:${d}s">${draw(heart,y,x)}</g>`).join(''),yarn:1,away:[0.4,11.6,'side']}
+  mark:[[13,-1,-.6],[15,4,-1.2],[10,2,-1.8]].map(([x,y,d])=>`<g class="heart" style="animation-delay:${d}s">${draw(heart,y,x)}</g>`).join(''),yarn:1,away:[0.4,11.6,'side']}
 };
 /* 撚りのある毛糸を一本描く。濃い色は体の後ろへ回り込むところ */
 const sc=d=>d.replace(/-?\d+(\.\d+)?/g,n=>(n*px).toFixed(1));
@@ -653,9 +673,10 @@ document.querySelectorAll('#y1 .panic .tw-h').forEach(e=>e.remove());
   const aff=document.querySelector('.aff').getBoundingClientRect(),nav=hd.querySelector('nav').getBoundingClientRect();
   const bx=b.left-H.left+b.width*.25,by=b.top-H.top+b.height*.7,lo=aff.bottom-H.top+18,hi=Math.max(lo,nav.top-H.top-16);
   const pts=[[bx,by]];let x=bx,i=0;
-  while(x>-30){const r=seed[i%seed.length],r2=seed[(i+5)%seed.length];x-=55+r*60;
-    const mid=(lo+hi)/2,amp=Math.min(hi-lo,46)/2,y=Math.min(hi,Math.max(lo,mid+(r2*2-1)*amp));pts.push([x,y]);
-    if(i===3&&x>140)[[-20,-6],[-12,-24],[6,-14],[-6,2]].forEach(([dx,dy])=>pts.push([x+dx,Math.max(lo-6,y+dy)])),x-=6; /* 途中で一度くるりと絡まる */
+  /* 見出しの糸と同じく、ほぼ等間隔の点を上・下と交互に振って、ゆったりふんわりうねらせる */
+  while(x>-30){const r=seed[i%seed.length],r2=seed[(i+5)%seed.length];x-=78+r*75;
+    const mid=(lo+hi)/2,amp=Math.min(hi-lo,40)/2,y=Math.min(hi,Math.max(lo,mid+(i%2?1:-1)*amp*(.3+.7*r2)));pts.push([x,y]);
+    if(i===3&&x>140){const sc=Math.min(1,(y-lo+8)/24);[[-10,-3],[-17,-11],[-14,-21],[-5,-24],[2,-17],[-3,-7],[-14,-1]].forEach(([dx,dy])=>pts.push([x+dx,y+dy*sc]));x-=14} /* 途中で一度、なめらかな輪を作ってくるりと絡まる */
     i++}
   /* 点を通るなめらかな線（Catmull-Rom を3次ベジェに直す） */
   let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
@@ -677,19 +698,33 @@ for(const h of document.querySelectorAll('.lace'))laceObs?laceObs.observe(h):h.c
  const cat=P=>{let d=`M${f(P[0][0])} ${f(P[0][1])}`;for(let k=0;k<P.length-1;k++){const p0=P[k-1]||P[k],p1=P[k],p2=P[k+1],p3=P[k+2]||p2;
    d+=` C${f(p1[0]+(p2[0]-p0[0])/6)} ${f(p1[1]+(p2[1]-p0[1])/6)} ${f(p2[0]-(p3[0]-p1[0])/6)} ${f(p2[1]-(p3[1]-p1[1])/6)} ${f(p2[0])} ${f(p2[1])}`}return d};
  /* x0からx1まで、間隔も高さも不揃いな点を並べる(終わりは高さyにそろえる) */
- const wob=(r,x0,x1,y,amp,gap)=>{const A=x=>typeof amp=='function'?amp(x):amp,D=x=>{const a=A(x);return a<0?r()*-a:(r()*2-1)*a} /* 振れ幅が負の所は下側にだけ揺らす(字に触れない) */,P=[[x0,y+D(x0)]];let x=x0+gap*(.5+r()*.8);while(x<x1-gap*.45){P.push([x,y+D(x)]);x+=gap*(.55+r()*.9)}P.push([x1,y]);return P};
- const mk=(h,cls)=>{const s=document.createElementNS(NS,'svg');s.setAttribute('class',cls);s.setAttribute('aria-hidden','true');s.innerHTML='<path class="core"/>';h.append(s);return h};
+ /* ゆったりふんわりうねらせる：点はほぼ等間隔で、上・下と交互に振る(大きさだけ少し不揃い)。振れ幅が負の所は下側にだけ揺らす(字に触れない) */
+ const wob=(r,x0,x1,y,amp,gap)=>{const A=x=>typeof amp=='function'?amp(x):amp;let sg=r()<.5?1:-1;
+   const D=x=>{const a=A(x);sg=-sg;return a<0?(sg>0?-a*(.55+.45*r()):-a*.08*r()):sg*a*(.45+.55*r())},P=[[x0,y+D(x0)]];
+   let x=x0+gap*(.7+r()*.5);while(x<x1-gap*.6){P.push([x,y+D(x)]);x+=gap*(.8+r()*.45)}P.push([x1,y]);return P};
+ const mk=(h,cls)=>{const s=document.createElementNS(NS,'svg');s.setAttribute('class',cls);s.setAttribute('aria-hidden','true');s.innerHTML='<g class="ball"></g><path class="tl"/><path class="core"/>';h.append(s);return h};
+ /* 字の左の余白が広いときだけ、字の頭から off だけ左に毛糸玉を置き、糸の出口を返す(狭いときは玉を消して null) */
+ /* 毛糸玉：巡った糸の筋を2方向に交差させ(明るい線)、右下に影を付ける */
+ let ybN=0;
+ const yball=(s,L,cy,R,off,w,c)=>{const g=s.querySelector('.ball'),t=s.querySelector('.tl');if(L<150){g.innerHTML='';t.setAttribute('d','');yarnify(t,w,c);return null}const cx=L-off,id='ybc'+(++ybN);
+   const arc=(a,k,c)=>{const hw=R*Math.sqrt(Math.max(0,1-k*k))*.97,yy=cy+k*R;return `<path${c?' class="d"':''} transform="rotate(${a} ${cx} ${cy})" d="M${f(cx-hw)} ${f(yy)} Q${f(cx)} ${f(yy+R*.32)} ${f(cx+hw)} ${f(yy)}"/>`};
+   g.innerHTML=`<clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath><circle class="b" cx="${cx}" cy="${cy}" r="${R}"/><g clip-path="url(#${id})"><circle class="sh" cx="${f(cx+R*.45)}" cy="${f(cy+R*.5)}" r="${f(R*.8)}"/>`+
+     [-.62,-.28,.06,.4].map(k=>arc(-35,k)).join('')+[-.5,-.12,.3].map(k=>arc(58,k)).join('')+arc(-35,.72,1)+`</g>`;
+   /* 玉の左下から、糸のもう一方の端を短く垂らす */
+   {const k=R/12,sx=cx-R*.9,sy=cy+R*.4;t.setAttribute('d',cat([[sx,sy],[sx-9*k,sy+6*k],[sx-21*k,sy+5*k],[sx-31*k,sy+10*k],[sx-37*k,sy+8*k]]));yarnify(t,w,c)}
+   return [cx+R*.8,cy+R*.55]};
+ const st=(P,B)=>{if(B)P[0]=B;return P};
  const heads=[...document.querySelectorAll('main section h2:not(.sr)')].map(h=>mk(h,'hy')),subs=[...document.querySelectorAll('.lace')].map(h=>mk(h,'hy hy3'));
  const layH=()=>{
-  heads.forEach((h,i)=>{const s=h.querySelector('.hy'),p=s.querySelector('.core'),L=Math.round(h.getBoundingClientRect().left+8),W=L+tw(h)+50,A=W-28,y=26,r=rnd(i+3);
-   s.style.left=-L+'px';s.style.width=W+'px';s.setAttribute('viewBox',`0 0 ${W} 34`);
+  heads.forEach((h,i)=>{const s=h.querySelector('.hy'),p=s.querySelector('.core'),L=Math.round(h.getBoundingClientRect().left+8),W=L+tw(h)+58,A=W-36,y=26,r=rnd(i+3);
+   s.style.left=-L+'px';s.style.width=W+'px';s.setAttribute('viewBox',`0 0 ${W} 34`);const B=yball(s,L,y-6,12,104,2.6,'n');
    /* 字のない左の余白では大きくうねらせ、字の下では控えめに(字に触れないように) */
-   p.setAttribute('d',cat(wob(r,-6,A-16,y,x=>x<L-24?11:-6,26))+` Q${A-5} ${y+1} ${A} ${y} A7.5 7.5 0 0 0 ${A} ${y-15} A7.5 7.5 0 0 0 ${A+3} ${y+1} Q${A+9} ${y+5} ${A+15} ${y+2} T${W-3} ${y+1}`);
+   p.setAttribute('d',cat(st(wob(r,B?B[0]:-6,A-16,y,x=>x<L-30?9:-6.5,46),B))+` Q${A-5} ${y+1} ${A} ${y} A7.5 7.5 0 0 0 ${A} ${y-15} A7.5 7.5 0 0 0 ${A+3} ${y+1} Q${A+11} ${y+5} ${A+18} ${y+2.5} T${W-3} ${y+1}`);
    yarnify(p,2.6,'n')});
-  subs.forEach((h,i)=>{const s=h.querySelector('.hy'),p=s.querySelector('.core'),L=Math.round(h.getBoundingClientRect().left+8),E=L+tw(h)+2,W=E+46,y=19,r=rnd(i+41);
-   s.style.left=-L+'px';s.style.width=W+'px';s.setAttribute('viewBox',`0 0 ${W} 28`);
+  subs.forEach((h,i)=>{const s=h.querySelector('.hy'),p=s.querySelector('.core'),L=Math.round(h.getBoundingClientRect().left+8),E=L+tw(h)+2,W=E+50,y=19,r=rnd(i+41);
+   s.style.left=-L+'px';s.style.width=W+'px';s.setAttribute('viewBox',`0 0 ${W} 28`);const B=yball(s,L,y-5,9,84,2.2,'r');
    /* 赤い糸は、左の余白でたるんで大きく垂れ下がり(紺の糸の細かなうねりと形を変える)、字の下ではほぼ平らに */
-   const P=[[-6,y-5]];let x=-6,k=0;while(x<L-120){x+=90+r()*70;P.push([Math.min(x,L-40),y+(k++%2?-2:7)+(r()-.5)*3])}P.push([L-6,y+2]);for(let u=L+12+r()*8;u<E-14;u+=18+r()*10)P.push([u,y+1.5+r()*5]);P.push([E,y],[E+11,y-3.4],[E+23,y+3.2],[E+34,y-1.2],[E+42,y+1.6]); /* 右端は、だんだん小さくふにゃふにゃと揺れて止まる */
+   const P=[B||[-6,y-5]];let x=B?B[0]:-6,k=0;while(x<L-60){x+=(B?32:90)+r()*(B?12:70);P.push([Math.min(x,L-40),y+(k++%2?-3.5:(B?5:9))+(r()-.5)*2])}P.push([L-6,y+2]);for(let u=L+20+r()*10;u<E-24;u+=34+r()*12)P.push([u,y+(k++%2?1:5.5)+r()*1.2]);P.push([E,y+.5],[E+17,y-2.8],[E+33,y+2.8],[E+46,y+.3]); /* 右端は、だんだん小さくふにゃふにゃと揺れて止まる */
    p.setAttribute('d',cat(P)); /* 端は巻かず、そのままふっと止める */
    yarnify(p,2.2,'r')})};
  layH();addEventListener('resize',layH);document.fonts&&document.fonts.ready.then(layH);
@@ -757,7 +792,7 @@ document.getElementById('y2').innerHTML=cells;
   const e=pts[pts.length-1],q=pts[pts.length-2],ta=Math.atan2(e[0]-q[0],e[1]-q[1])*-180/Math.PI;
   tag.setAttribute('transform',`translate(${e[0].toFixed(1)} ${e[1].toFixed(1)}) rotate(${(ta*.8).toFixed(1)}) translate(0 -1.8)`);
   /* 勢いよく揺れると、目をぎゅっとつぶって足をばたつかせる */
-  const fast=Math.abs(w)>1.1;eyes.forEach(r=>{r.setAttribute('height',fast?px*.45:px);r.setAttribute('y',(y0+10+(fast?.35:0))*px)});
+  const fast=Math.abs(w)>1.1||el.classList.contains('up');eyes.forEach(r=>{r.setAttribute('height',fast?px*.45:px);r.setAttribute('y',(y0+10+(fast?.35:0))*px)});
   lg.setAttribute('transform',fast?`translate(0 ${((y0+18)*px).toFixed(1)}) scale(1 ${(.82+.18*Math.abs(Math.sin(kick*18))).toFixed(2)}) translate(0 ${(-(y0+18)*px).toFixed(1)})`:'')};
  const step=now=>{const dt=Math.min(.033,(now-(last||now))/1000);last=now;t+=dt;kick+=dt;
   for(let s=0;s<3;s++){const h=dt/3,breeze=.05*Math.sin(t*.8)+.03*Math.sin(t*2.3+1);
@@ -775,10 +810,10 @@ document.getElementById('y2').innerHTML=cells;
     /* 先頭へ戻るときは、URL の末尾の #research などを消して、元のアドレスに戻す(履歴は増やさない) */
     if(location.hash)history.replaceState(null,'',location.pathname+location.search);
    if(still()){scrollTo(0,0);vis();return}
-   busy=true;w+=1.75;run();
-   /* 揺れ始めてから少しして、先頭へ戻り始める。着いて揺れが落ち着くと、ニッセは上へ引き上げられる */
-   setTimeout(()=>scrollTo({top:0,behavior:'smooth'}),700);
-   const t0=performance.now(),wait=()=>{const el2=performance.now()-t0;if((scrollY<4&&el2>2200)||el2>4500){busy=false;vis();el.blur();if(kb)document.querySelector('nav a').focus({preventScroll:true})}else requestAnimationFrame(wait)};
+   busy=true;w+=.3;run();el.classList.add('dip');
+   /* 一度下へ沈んでから、反動で上へしゅんと引き上げられ、同時に先頭へ戻り始める */
+   setTimeout(()=>{el.classList.remove('dip');el.classList.add('up');scrollTo({top:0,behavior:'smooth'})},380);
+   const t0=performance.now(),wait=()=>{const el2=performance.now()-t0;if((scrollY<4&&el2>800)||el2>3500){el.classList.remove('show','up','dip');el.tabIndex=-1;busy=false;vis();el.blur();if(kb)document.querySelector('nav a').focus({preventScroll:true})}else requestAnimationFrame(wait)};
    requestAnimationFrame(wait)});}
 /* 文字の並びだけを手直しして、折り返してはいけない所をつなぐ（要素は足さない。Safari は要素の境目で折り返してしまうため）
    ・開きかっこ・引用符の直後と、閉じかっこ・句読点の直前にワードジョイナー（U+2060）
