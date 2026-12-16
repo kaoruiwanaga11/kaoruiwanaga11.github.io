@@ -277,8 +277,8 @@ section h2{display:inline-block;font-size:clamp(24px,3.2vw,29px);font-weight:700
 .group h3{display:inline-block;min-width:8em}
 ol.list{list-style:none;padding:0;margin:0}
 /* 罫線はやめて箇条書きに。年(とラベル)の列と項目の列の間に、紺の短い縦線「｜」を置く。
-   年の列の幅は全部の一覧で同じ86px(ラベルは縦に積み、期間は〜の後で折り返す)。縦線の位置がどの欄でもそろう */
-.list li{position:relative;display:grid;grid-template-columns:86px minmax(0,1fr);gap:2px 25px;padding:11px 0}
+   年の列の幅は全部の一覧で同じ92px(「2026年12月〜」が1行に入る幅)(ラベルは縦に積み、期間は〜の後で折り返す)。縦線の位置がどの欄でもそろう */
+.list li{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);gap:2px 25px;padding:11px 0}
 .list li>div+div{position:relative}
 .list li>div+div::before{content:"";position:absolute;left:-13.5px;top:5.5px;width:2px;height:16px;border-radius:1px;background:var(--kn);opacity:.75}
 .list time{color:var(--sub);font-size:14.5px;line-height:27px;font-variant-numeric:tabular-nums}
@@ -497,10 +497,10 @@ fill('jobs',[
 ['2017年4月〜','伊東建築塾（NPOこれからの建築を考える）','講座の一般公開レポート作成']
 ]);
 fill('socs',[
+['2026年12月〜','日本建築史学会',''],
 ['2019年7月〜','National Association of Norwegian Architects（NAL）',''],
 ['2018年6月〜','北欧建築・デザイン協会',''],
-['2018年3月〜','日本建築学会',''],
-['','日本建築史学会','']
+['2018年3月〜','日本建築学会','']
 ]);
 
 
