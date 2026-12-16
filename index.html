@@ -43,6 +43,24 @@ h1,h2,h3{font-weight:700;line-height:1.35;margin:0;font-feature-settings:"palt"}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* 画像のうっかり保存を防ぐ：長押しメニュー・ドラッグ・選択を止める(スクショは防げない) */
 img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+
+/* 名前を押すと、名前の右上に2本線とノルウェー語の「ようこそ！」が出る。ヨーク柄やニッセに合わせて、編み目の升目(ドット)で描く */
+.who>div{position:relative;display:inline-block}
+.hi{cursor:pointer;border-radius:4px;-webkit-tap-highlight-color:transparent}
+.hi:focus-visible{outline:2px solid var(--kn);outline-offset:4px}
+.hey{--px:2.6px;position:absolute;left:calc(100% + 2px);bottom:calc(100% - 1.15em);pointer-events:none;line-height:0;
+  opacity:0;transform:translateY(6px) scale(.55) rotate(8deg);transform-origin:left bottom;
+  transition:opacity .28s ease,transform .5s cubic-bezier(.34,1.5,.6,1)}
+/* 無造作に、文字は右下がりに傾ける(2本線は傾けず、文字の書き出しへ向ける) */
+.hey svg{overflow:visible;width:calc(62*var(--px));height:calc(14*var(--px));}
+.hey .ht{transform-box:fill-box;transform-origin:0 0;transform:translate(2.4px,-1.6px) rotate(9deg)} /* 文字は2本線から少し離す(SVG の中なので px は升目の数) */
+.hey .ht{fill:var(--kn)}
+/* 2本線はドットにせず、なめらかな線で */
+.hey .hl{fill:none;stroke:var(--kr);stroke-width:.6;stroke-linecap:round}
+.hey.on{opacity:1;transform:none}
+/* 幅600px以下は名前の上にニッセと毛糸玉があるので、名前の右横に少し下げて出す */
+@media(max-width:600px){.hey{--px:2px;left:calc(100% + 4px);bottom:auto;top:.4em}}
+@media (prefers-reduced-motion:reduce){.hey{transition:opacity .25s}.hey,.hey.on{transform:none}}
 </style>
 </head>
 <body>
@@ -66,13 +84,25 @@ header .yoke{right:0;top:0;width:min(400px,46cqw);height:min(400px,46cqw);transf
 .ni .hat{transform-origin:50% 100%}
 .ni .nd{transform-origin:50% 50%}
 .think .hat{animation:bob 3.2s ease-in-out infinite}
-.think .nd{animation:knit 1.8s ease-in-out infinite alternate}
+.think .nd{animation:none}
+.think .ndl,.think .ndr{transform-box:fill-box}
+.think .ndl{transform-origin:66% 65%;animation:wagS 1.8s ease-in-out infinite alternate}
+.think .ndr{transform-origin:59% 70%;animation:wagS 1.8s ease-in-out infinite alternate}
 .think .bulb{animation:blink 1.4s steps(1) infinite}
 .panic .fig{animation:shake .16s linear infinite alternate}
-.panic .nd{animation:knit .22s linear infinite alternate}
+.panic .nd{animation:none}
+/* 焦るニッセの編み棒は、1本ずつ手元を軸に小刻みに振る(止まっているときはハの字) */
+.panic .ndl,.panic .ndr{transform-box:fill-box}
+.panic .ndl{transform-origin:29% 69%;animation:wagL .22s linear infinite alternate}
+.panic .ndr{transform-origin:71% 69%;animation:wagR .22s linear infinite alternate}
+@keyframes wagL{to{transform:rotate(-12deg)}}@keyframes wagR{to{transform:rotate(12deg)}}
+@keyframes wagS{to{transform:rotate(-6deg)}}
 .panic .sweat{animation:drip .8s ease-out infinite}
 .joy .fig{transform-origin:50% 100%;animation:sway 1.6s ease-in-out infinite alternate}
-.joy .nd{animation:knit .7s ease-in-out infinite alternate}
+.joy .nd{animation:none}
+.joy .ndl,.joy .ndr{transform-box:fill-box}
+.joy .ndl{transform-origin:100% 0;animation:wagS .7s ease-in-out infinite alternate}
+.joy .ndr{transform-origin:0 0;animation:wagL .7s ease-in-out infinite alternate}
 .joy .heart{animation:rise 2.4s ease-out infinite}
 .ni{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
 header .yoke{-webkit-tap-highlight-color:transparent} /* スマホでタップしたとき、ニッセの後ろに色の四角（タップの印）を出さない */
@@ -94,6 +124,8 @@ header .yoke{-webkit-tap-highlight-color:transparent} /* スマホでタップ�
 /* 文字は柄の箱の左で折り返す（.aff の 34em より狭くなるときも効くように変数で渡す） */
 @media(min-width:601px){header .top{--tw:calc(100cqw - min(400px,46cqw) - max((100cqw - 920px)/2,0px) - max(5vw,16px) - 32px);min-height:min(392px,45cqw);box-sizing:border-box}header .top>.who{max-width:var(--tw)}}
 .who h1{font-size:clamp(36px,6vw,50px);letter-spacing:.1em;line-height:1.05;color:var(--head)}
+/* 漢字の名前は字の左に少し空きがあるので、その分だけ左へ寄せ、ローマ字の名前と左端をそろえる */
+header h1{margin-left:-.03em}
 .roma{font-size:21px;letter-spacing:.06em;color:var(--sub);margin-top:6px}
 .aff{margin:22px 0 0;font-size:15.5px;line-height:1.8;max-width:min(34em,var(--tw,34em))}
 /* 狭い画面：柄を少し大きめに右上へ置き、ニッセも残す。名前と所属は柄の下へ回す。ほどけた糸は出さない */
@@ -109,7 +141,8 @@ nav a:hover,nav a:focus-visible{text-decoration:underline}
   <div class="wrap top">
     <div class="who">
       <div>
-        <h1>岩永 薫</h1>
+        <h1><span class="hi" role="button" tabindex="0" aria-label="岩永 薫（押すとノルウェー語のあいさつが出ます）">岩永 薫</span></h1>
+        <span class="hey" role="status"><span class="sr" lang="no">Velkommen!</span><svg viewBox="0 0 62 14" aria-hidden="true"><g class="hl"><path d="M1 12.6 L2.9 5.6"/><path d="M3.6 13.4 L8.6 9.2"/></g><g class="ht"><rect x="7" y="0" width=".88" height=".88"/><rect x="11" y="0" width=".88" height=".88"/><rect x="7" y="1" width=".88" height=".88"/><rect x="11" y="1" width=".88" height=".88"/><rect x="7" y="2" width=".88" height=".88"/><rect x="11" y="2" width=".88" height=".88"/><rect x="7" y="3" width=".88" height=".88"/><rect x="11" y="3" width=".88" height=".88"/><rect x="7" y="4" width=".88" height=".88"/><rect x="11" y="4" width=".88" height=".88"/><rect x="8" y="5" width=".88" height=".88"/><rect x="10" y="5" width=".88" height=".88"/><rect x="9" y="6" width=".88" height=".88"/><rect x="14" y="2" width=".88" height=".88"/><rect x="15" y="2" width=".88" height=".88"/><rect x="16" y="2" width=".88" height=".88"/><rect x="13" y="3" width=".88" height=".88"/><rect x="17" y="3" width=".88" height=".88"/><rect x="13" y="4" width=".88" height=".88"/><rect x="14" y="4" width=".88" height=".88"/><rect x="15" y="4" width=".88" height=".88"/><rect x="16" y="4" width=".88" height=".88"/><rect x="17" y="4" width=".88" height=".88"/><rect x="13" y="5" width=".88" height=".88"/><rect x="14" y="6" width=".88" height=".88"/><rect x="15" y="6" width=".88" height=".88"/><rect x="16" y="6" width=".88" height=".88"/><rect x="20" y="0" width=".88" height=".88"/><rect x="21" y="0" width=".88" height=".88"/><rect x="21" y="1" width=".88" height=".88"/><rect x="21" y="2" width=".88" height=".88"/><rect x="21" y="3" width=".88" height=".88"/><rect x="21" y="4" width=".88" height=".88"/><rect x="21" y="5" width=".88" height=".88"/><rect x="20" y="6" width=".88" height=".88"/><rect x="21" y="6" width=".88" height=".88"/><rect x="22" y="6" width=".88" height=".88"/><rect x="25" y="0" width=".88" height=".88"/><rect x="25" y="1" width=".88" height=".88"/><rect x="25" y="2" width=".88" height=".88"/><rect x="28" y="2" width=".88" height=".88"/><rect x="25" y="3" width=".88" height=".88"/><rect x="27" y="3" width=".88" height=".88"/><rect x="25" y="4" width=".88" height=".88"/><rect x="26" y="4" width=".88" height=".88"/><rect x="25" y="5" width=".88" height=".88"/><rect x="27" y="5" width=".88" height=".88"/><rect x="25" y="6" width=".88" height=".88"/><rect x="28" y="6" width=".88" height=".88"/><rect x="32" y="2" width=".88" height=".88"/><rect x="33" y="2" width=".88" height=".88"/><rect x="34" y="2" width=".88" height=".88"/><rect x="31" y="3" width=".88" height=".88"/><rect x="35" y="3" width=".88" height=".88"/><rect x="31" y="4" width=".88" height=".88"/><rect x="35" y="4" width=".88" height=".88"/><rect x="31" y="5" width=".88" height=".88"/><rect x="35" y="5" width=".88" height=".88"/><rect x="32" y="6" width=".88" height=".88"/><rect x="33" y="6" width=".88" height=".88"/><rect x="34" y="6" width=".88" height=".88"/><rect x="37" y="2" width=".88" height=".88"/><rect x="38" y="2" width=".88" height=".88"/><rect x="40" y="2" width=".88" height=".88"/><rect x="37" y="3" width=".88" height=".88"/><rect x="39" y="3" width=".88" height=".88"/><rect x="41" y="3" width=".88" height=".88"/><rect x="37" y="4" width=".88" height=".88"/><rect x="39" y="4" width=".88" height=".88"/><rect x="41" y="4" width=".88" height=".88"/><rect x="37" y="5" width=".88" height=".88"/><rect x="39" y="5" width=".88" height=".88"/><rect x="41" y="5" width=".88" height=".88"/><rect x="37" y="6" width=".88" height=".88"/><rect x="39" y="6" width=".88" height=".88"/><rect x="41" y="6" width=".88" height=".88"/><rect x="43" y="2" width=".88" height=".88"/><rect x="44" y="2" width=".88" height=".88"/><rect x="46" y="2" width=".88" height=".88"/><rect x="43" y="3" width=".88" height=".88"/><rect x="45" y="3" width=".88" height=".88"/><rect x="47" y="3" width=".88" height=".88"/><rect x="43" y="4" width=".88" height=".88"/><rect x="45" y="4" width=".88" height=".88"/><rect x="47" y="4" width=".88" height=".88"/><rect x="43" y="5" width=".88" height=".88"/><rect x="45" y="5" width=".88" height=".88"/><rect x="47" y="5" width=".88" height=".88"/><rect x="43" y="6" width=".88" height=".88"/><rect x="45" y="6" width=".88" height=".88"/><rect x="47" y="6" width=".88" height=".88"/><rect x="50" y="2" width=".88" height=".88"/><rect x="51" y="2" width=".88" height=".88"/><rect x="52" y="2" width=".88" height=".88"/><rect x="49" y="3" width=".88" height=".88"/><rect x="53" y="3" width=".88" height=".88"/><rect x="49" y="4" width=".88" height=".88"/><rect x="50" y="4" width=".88" height=".88"/><rect x="51" y="4" width=".88" height=".88"/><rect x="52" y="4" width=".88" height=".88"/><rect x="53" y="4" width=".88" height=".88"/><rect x="49" y="5" width=".88" height=".88"/><rect x="50" y="6" width=".88" height=".88"/><rect x="51" y="6" width=".88" height=".88"/><rect x="52" y="6" width=".88" height=".88"/><rect x="55" y="2" width=".88" height=".88"/><rect x="57" y="2" width=".88" height=".88"/><rect x="58" y="2" width=".88" height=".88"/><rect x="55" y="3" width=".88" height=".88"/><rect x="56" y="3" width=".88" height=".88"/><rect x="59" y="3" width=".88" height=".88"/><rect x="55" y="4" width=".88" height=".88"/><rect x="59" y="4" width=".88" height=".88"/><rect x="55" y="5" width=".88" height=".88"/><rect x="59" y="5" width=".88" height=".88"/><rect x="55" y="6" width=".88" height=".88"/><rect x="59" y="6" width=".88" height=".88"/><rect x="61" y="0" width=".88" height=".88"/><rect x="61" y="1" width=".88" height=".88"/><rect x="61" y="2" width=".88" height=".88"/><rect x="61" y="3" width=".88" height=".88"/><rect x="61" y="4" width=".88" height=".88"/><rect x="61" y="6" width=".88" height=".88"/></g></svg></span>
         <div class="roma en">Kaoru Iwanaga</div>
       </div>
     </div>
@@ -121,8 +154,9 @@ nav a:hover,nav a:focus-visible{text-decoration:underline}
 </header>
 
 <style>
-section{padding-block:clamp(44px,6vw,76px)}
-main>section:not(:first-of-type){padding-top:clamp(130px,14vw,170px)} /* 区切り線から次の見出しまでを、担当授業の欄と同じ広さにそろえる */
+/* 欄の上下の余白をそろえる(区切り線→見出しと、最後の行→次の区切り線を同じ広さに) */
+section{padding-block:clamp(72px,9vw,112px)}
+main>section .wrap>:last-child{margin-bottom:0} /* 区切り線から次の見出しまでを、担当授業の欄と同じ広さにそろえる */
 main>section:not(:first-of-type){border-top:1px solid var(--line)}
 section h2{display:inline-block;font-size:clamp(24px,3.2vw,29px);font-weight:700;color:var(--ink);margin-bottom:30px;letter-spacing:.08em;border:2px solid var(--ink);border-radius:12px;padding:4px 18px 5px}
 .lace{position:relative;font-size:19px;font-weight:700;color:var(--ink);padding-bottom:13px;margin-bottom:12px}
@@ -141,7 +175,8 @@ section h2{display:inline-block;font-size:clamp(24px,3.2vw,29px);font-weight:700
 .me.yel .pwrap{grid-area:2/1/3/2;margin-top:-6px}
 .me.yel .hw.tw{width:76%}
 .me.yel .d1{left:156px;top:auto;bottom:-30px}.me.yel .d2{left:150px;top:auto;bottom:-56px}}
-#teaching{padding-top:clamp(130px,14vw,170px)}
+/* 担当授業は、広い画面で黄色い雲が見出しより上へはみ出すので、その分だけ上を足して、区切り線→雲の上端をほかの欄と同じ広さにする */
+@media(min-width:821px){#teaching{padding-top:calc(clamp(72px,9vw,112px) + 56px)}}
 /* 広い画面：写真と吹き出しのまとまりを右端（業績の一覧と同じ右端）にそろえ、文字の列は残りの幅いっぱいに使う */
 @media(min-width:821px){
 #research .rs{grid-template-columns:minmax(0,1fr) 354px;column-gap:64px} /* 焚き火の絵が左へ50pxはみ出すので、文字との間は64px取る */
@@ -492,25 +527,28 @@ for(let i=0;i<N;i++)for(let j=0;j<N;j++){
 const px=3.2,col={R:'#B8322A',S:'#f0c7a4',P:'#d98b6a',G:'#d4d4d4',N:'#1E3A6E',W:'#ffffff',B:'#5a3a2a',K:'#1b2233',Y:'#f4c430',g:'#9a9a9a',H:'#e0607a',D:'#7cc4e8'};
 const draw=(rows,y0,x0)=>rows.map((row,j)=>[...row].map((k,i)=>col[k]?`<rect x="${(x0+i)*px}" y="${(y0+j)*px}" width="${px}" height="${px}" fill="${col[k]}"/>`:'').join('')).join('');
 const stick=(x1,y1,x2,y2)=>`<path d="M${x1*px} ${y1*px} L${x2*px} ${y2*px}" stroke="#8a5a2b" stroke-width="1.8" stroke-linecap="round"/>`;
+const knob=(x,y)=>`<circle cx="${x*px}" cy="${y*px}" r="${.62*px}" fill="#6b4320"/>`;
 const heart=['.H.H.','HHHHH','.HHH.','..H..'];
 const N3={
  think:{ /* 横向き。あごに手を当てて考えている。頭の上に電球 */
   hat:['........RR..','.......RRR..','......RRRR..','.....RRRRRR.','....RRRRRRR.','...RRRRRRRR.'],
-  body:['..SSSSSSRR..','.PSSSSSSS...','..GGGGSSS...','..GGGGGNN...','.SGGGGNNNN..','.NNGGNNNNN..','..NNNNNNNNN.','..NWNNWNNWN.','..NNNNNNNNN.','.BBNNNNNNN..','.BB.........'],
-  nd:stick(5,15.5,12,12.5)+stick(6,16,12.5,14),
+  body:['..SSSSSSRR..','.PSSSSSSS...','..GGGGSSS...','..GGGGGNN...','.SGGGGNNNN..','.NNGGNNNNN..','.SNNNNNNNNN.','..NWNNWNNWN.','..NNNNNNNNN.','.BBNNNNNNN..','.BB.........'],
+  /* 編み棒は1本ずつ両手に(胸の前の上下の手)。先を体の前で交差させて編んでいる角度。手元の後ろの端に丸い玉 */
+  nd:`<g class="ndl">${stick(4,12,-3.4,8.0)+knob(4,12)}</g><g class="ndr">${stick(4.2,14.9,-2.4,6.9)+knob(4.2,14.9)}</g>`,
   mark:`<g class="bulb">${draw(['.YYY.','YYYYY','YYYYY','.YYY.','..g..'],-1,13)}</g>`,yarn:1,
   R:352,navy:1,loop:1,ball:1,hitW:22}, /* 柄から少し離れて座り、紺の毛糸をくるりと一巻きさせる。毛糸玉と電球は左側（SVGは左右反転しているので +x 側） */
  panic:{ /* 正面。両手を上げて焦っている。汗が飛び、糸が絡まる */
   hat:['.....R......','.....RR.....','....RRRR....','....RRRR....','...RRRRRR...','S.RRRRRRRR.S'],
   body:['N.SSSSSSSS.N','N.SKSPPSKS.N','NGGGGGGGGGGN','.GGGGGGGGGG.','..GGGGGGGG..','.NNNGGGGNNN.','.NWNNWNNWNN.','.NNNNNNNNNN.','.NNNNNNNNNN.','..NN....NN..','..BB....BB..'],
-  nd:stick(-1,1,3,6)+stick(13,1,9,6),
+  /* 編み棒は手に握って上へ。ハの字に開き、下の端に丸い玉(編み棒の頭) */
+  nd:`<g class="ndl">${stick(-0.4,7.8,2.7,0.3)+knob(-0.4,7.8)}</g><g class="ndr">${stick(12.4,7.8,9.3,0.3)+knob(12.4,7.8)}</g>`,
   mark:[[-2,4],[13,3],[-1,9],[12,8]].map(([x,y],i)=>`<g class="sweat" style="animation-delay:${-i*.2}s">${draw(['D','D'],y,x)}</g>`).join(''),
-  tangle:1,yarn:1,ys:[-0.6,10.8]},
+  tangle:1,yarn:1,ys:[-0.6,10.8],messy:1,away:[11.6,5.6,'up']},
  joy:{ /* 後ろ姿。体を揺らして楽しそうに編んでいる。ハートが浮かぶ */
   hat:['......R.....','.....RR.....','.....RRR....','....RRRR....','...RRRRRR...','..RRRRRRRR..'],
   body:['..GGGGGGGG..','..GGGGGGGG..','.NNWNWWNWNN.','NNWNNNNNNWNN','NNNNNNNNNNNN','SNNNNNNNNNNS','.NNNNNNNNNN.','.NNNNNNNNNN.','..NNNNNNNN..','..BB....BB..','..BB....BB..'],
-  nd:stick(-1.5,13,1,10.5)+stick(13.5,13,11,10.5),
-  mark:[[13,-1,-.7],[15,4,-1.5]].map(([x,y,d])=>`<g class="heart" style="animation-delay:${d}s">${draw(heart,y,x)}</g>`).join(''),yarn:1}
+  nd:`<g class="ndl">${stick(-1.5,13,1,10.5)+knob(-1.5,13)}</g><g class="ndr">${stick(13.5,13,11,10.5)+knob(13.5,13)}</g>`,
+  mark:[[13,-1,-.7],[15,4,-1.5]].map(([x,y,d])=>`<g class="heart" style="animation-delay:${d}s">${draw(heart,y,x)}</g>`).join(''),yarn:1,away:[0.4,11.6,'side']}
 };
 /* 撚りのある毛糸を一本描く。濃い色は体の後ろへ回り込むところ */
 const sc=d=>d.replace(/-?\d+(\.\d+)?/g,n=>(n*px).toFixed(1));
@@ -533,9 +571,24 @@ const loopYarn=(hx,hy,tx,ty)=>{const D=Math.hypot(tx-hx,ty-hy),r=8.5,A=.4*D;
   const f=v=>v.toFixed(1),deg=Math.atan2(ty-hy,tx-hx)*180/Math.PI;
   return {tf:`translate(${f(hx)} ${f(hy)}) rotate(${f(deg)})`,
     d:`M0 0 Q${f(.2*D)} -3 ${f(A)} 0 A${r} ${r} 0 0 0 ${f(A)} ${f(-2*r)} A${r} ${r} 0 0 0 ${f(A+3)} 1 Q${f(.75*D)} 6 ${f(D)} 0`}};
+/* 始点から終点へ、横へのずれを付けた点をなめらかにつなぐ(無造作な毛糸) */
+const wig=(hx,hy,tx,ty,offs)=>{const dx=tx-hx,dy=ty-hy,D=Math.hypot(dx,dy),ux=dx/D,uy=dy/D,vx=-uy,vy=ux,f=v=>v.toFixed(1);
+  const P=[[0,0],...offs,[1,0]].map(([t,o])=>[hx+ux*t*D+vx*o,hy+uy*t*D+vy*o]);let d=`M${f(P[0][0])} ${f(P[0][1])}`;
+  for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;
+    d+=` C${f(p1[0]+(p2[0]-p0[0])/6)} ${f(p1[1]+(p2[1]-p0[1])/6)} ${f(p2[0]-(p3[0]-p1[0])/6)} ${f(p2[1]-(p3[1]-p1[1])/6)} ${f(p2[0])} ${f(p2[1])}`}
+  return d};
 const nisse=([a,k])=>{const n=N3[k],R=n.R||314,cx=R*Math.cos(a),cy=R*Math.sin(a),ox=cx-6*px,oy=cy-8.5*px;
   const hx=n.ys?ox+n.ys[0]*px:n.loop?ox+1.5*px:cx,hy=n.ys?oy+n.ys[1]*px:n.loop?oy+10.5*px:oy+12*px,tx=272*Math.cos(a),ty=272*Math.sin(a);
-  const yarn=!n.yarn?'':`${n.loop?(l=>`<path class="yarn navy" transform="${l.tf}" d="${l.d}"/>`)(loopYarn(hx,hy,tx,ty)):`<path class="yarn" d="M${hx} ${hy} Q${(hx+tx)/2-8} ${(hy+ty)/2+10} ${tx} ${ty}"/>`}`;
+  /* 絡まったニッセの毛糸は、まっすぐ柄へ行かず、無造作にうねって伸びる */
+  const messy=()=>{const dx=tx-hx,dy=ty-hy,D=Math.hypot(dx,dy),ux=dx/D,uy=dy/D,vx=-uy,vy=ux;
+    const P=[[0,0],[.22,10],[.5,-7],[.78,5],[1,0]].map(([t,o])=>[hx+ux*t*D+vx*o,hy+uy*t*D+vy*o]);
+    let d=`M${P[0][0].toFixed(1)} ${P[0][1].toFixed(1)}`;for(let i=0;i<P.length-1;i++){const p0=P[i-1]||P[i],p1=P[i],p2=P[i+1],p3=P[i+2]||p2;
+      d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
+    return `<path class="yarn" d="${d}"/>`};
+  /* 上と下のニッセからは、もう一本、画面の外へ無造作に伸びる毛糸 */
+  const away=!n.away?'':(()=>{const [ax,ay,dir]=n.away,sx=ox+ax*px,sy=oy+ay*px,ex=dir==='up'?sx+26:-24,ey=dir==='up'?-24:sy+30;
+    return `<path class="yarn away" d="${wig(sx,sy,ex,ey,[[.2,-9],[.45,11],[.7,-7],[.88,6]])}"/>`})();
+  const yarn=away+(!n.yarn?'':n.messy?messy():`${n.loop?(l=>`<path class="yarn navy" transform="${l.tf}" d="${l.d}"/>`)(loopYarn(hx,hy,tx,ty)):`<path class="yarn" d="M${hx} ${hy} Q${(hx+tx)/2-8} ${(hy+ty)/2+10} ${tx} ${ty}"/>`}`);
   const ball=n.ball?`<path class="yarn navy" d="M${12.3*px} ${13.4*px} Q${15.5*px} ${19.8*px} ${20.6*px} ${18.2*px}"/><g id="yball">${draw(ballArt,16,20)}</g>`:'';
 
   return `<g class="ni ${k}">${yarn}<g transform="translate(${ox} ${oy})">${ball}<g class="pop"><rect class="hit" x="${-3*px}" y="${-8*px}" width="${(n.hitW||19)*px}" height="${26*px}"/>${n.mark}<g class="fig"><g class="hat">${draw(n.hat,0,0)}</g>${draw(n.body,6,0)}${n.tangle?tangle:''}<g class="nd">${n.nd}</g></g></g></g></g>`};
@@ -685,6 +738,10 @@ if(window.Intl&&Intl.Segmenter){
 </script>
 <script>/* 画像の右クリックメニューとドラッグを止める */
 ["contextmenu","dragstart"].forEach(t=>document.addEventListener(t,e=>{if(e.target instanceof Element&&e.target.closest("img"))e.preventDefault()}));</script>
+<script>/* 名前を押すと「Velkommen!」(ノルウェー語でようこそ)。2.6秒で消える。もう一度押すと出し直す */
+(()=>{const n=document.querySelector('.hi'),h=document.querySelector('.hey');if(!n||!h)return;let t;
+const show=()=>{h.classList.remove('on');void h.offsetWidth;h.classList.add('on');clearTimeout(t);t=setTimeout(()=>h.classList.remove('on'),2600)};
+n.addEventListener('click',show);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}})})();</script>
 <script data-goatcounter="https://kaoruiwanaga.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
