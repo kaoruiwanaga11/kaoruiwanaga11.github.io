@@ -638,6 +638,8 @@ document.getElementById('y2').innerHTML=cells;
  /* マウスが触れると、ちょんとつつかれたように少し揺れる */
  el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!busy)w+=.45*(Math.random()<.5?-1:1)});
  el.addEventListener('click',e=>{e.preventDefault();if(busy)return;const kb=el.matches(':focus-visible');
+    /* 先頭へ戻るときは、URL の末尾の #research などを消して、元のアドレスに戻す(履歴は増やさない) */
+    if(location.hash)history.replaceState(null,'',location.pathname+location.search);
    if(still()){scrollTo(0,0);vis();return}
    busy=true;w+=1.75;run();
    /* 揺れ始めてから少しして、先頭へ戻り始める。着いて揺れが落ち着くと、ニッセは上へ引き上げられる */
