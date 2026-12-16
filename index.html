@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>岩永 薫 | Kaoru Iwanaga</title>
+<meta name="description" content="岩永 薫（Kaoru Iwanaga）。東京大学大学院工学系研究科建築学専攻 博士課程、日本学術振興会特別研究員（DC1）。近現代ノルウェーの住まいの歴史を研究しています。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Shippori+Mincho:wght@400;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"岩永 薫","alternateName":"Kaoru Iwanaga","jobTitle":"博士課程学生、日本学術振興会特別研究員（DC1）","affiliation":{"@type":"CollegeOrUniversity","name":"東京大学大学院工学系研究科 建築学専攻"},"knowsAbout":["建築史","近現代ノルウェー建築","住宅史"],"email":"kaoruiwanaga@g.ecc.u-tokyo.ac.jp","sameAs":["https://kaken.nii.ac.jp/ja/grant/KAKENHI-PROJECT-22KJ0498/"]}
+</script>
+<style>
+:root{color-scheme:light dark;--navy:#1E3A6E;--red:#B8322A;--kn:light-dark(#1E3A6E,#b9cbed);--kr:light-dark(#B8322A,#e07a70);--bg:light-dark(#ffffff,#0f1a30);--mint:#e2eee3;--butter:#f6efcf;--butter-ink:light-dark(#5b4a1e,#efe3b8);--mint-ink:light-dark(#2f4a3a,#d5e8da);--ink:light-dark(#1b2233,#e8ecf4);--sub:light-dark(#4f586b,#aab3c6);--line:light-dark(#dcdfe5,#2b3a58);--soft:light-dark(#f1f2f4,#16233f);--link:light-dark(#1E3A6E,#a9c1ee);--head:var(--ink)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.9 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;overflow-x:clip}
+/* 日本語は文節（単語のまとまり）の区切りで折り返す。Chrome・Edge は auto-phrase で、
+   ほかのブラウザは下のスクリプトが文節の切れ目に印（ゼロ幅スペース）を入れ、keep-all で印の所だけで折り返す */
+body{word-break:auto-phrase;line-break:strict}
+.seg body{word-break:keep-all;overflow-wrap:break-word}
+x-ph{white-space:nowrap}
+[lang=en]{word-break:normal}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+h1,h2,h3{font-weight:700;line-height:1.35;margin:0;font-feature-settings:"palt"}
+.en,[lang=en]{font-family:"EB Garamond",Georgia,serif}
+.wrap{max-width:920px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:relative;overflow:hidden;container-type:inline-size} /* 幅はスクロールバーを含まないヘッダーの幅（cqw）で測る */
+.yoke{position:absolute;pointer-events:none}
+.yoke .n{fill:var(--kn)}.yoke .r{fill:var(--kr)}
+header .yoke{right:0;top:0;width:min(400px,46cqw);height:min(400px,46cqw);transform:scaleX(-1)}
+
+.trail{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.trail path{fill:none;stroke:var(--kn);stroke-width:1.5;stroke-dasharray:5 3;stroke-linecap:round}
+.ni g{transform-box:fill-box}
+.ni .yarn{fill:none;stroke:var(--kr);stroke-width:1.4;stroke-dasharray:5 3;animation:pull 1.4s linear infinite}
+.ni .yarn.navy{stroke:var(--kn)}
+.ni .tw{fill:none;stroke:#B8322A;stroke-width:2.7;stroke-linecap:round}
+.ni .tw.back{stroke:#7d1f1a}
+.ni .tw-h{fill:none;stroke:#f3aaa3;stroke-width:1.05;stroke-dasharray:1.5 2.6;stroke-linecap:round}
+.panic .tw-h{animation:twist .7s linear infinite}
+@keyframes twist{to{stroke-dashoffset:-8.2}}
+.ni .hat{transform-origin:50% 100%}
+.ni .nd{transform-origin:50% 50%}
+.think .hat{animation:bob 3.2s ease-in-out infinite}
+.think .nd{animation:knit 1.8s ease-in-out infinite alternate}
+.think .bulb{animation:blink 1.4s steps(1) infinite}
+.panic .fig{animation:shake .16s linear infinite alternate}
+.panic .nd{animation:knit .22s linear infinite alternate}
+.panic .sweat{animation:drip .8s ease-out infinite}
+.joy .fig{transform-origin:50% 100%;animation:sway 1.6s ease-in-out infinite alternate}
+.joy .nd{animation:knit .7s ease-in-out infinite alternate}
+.joy .heart{animation:rise 2.4s ease-out infinite}
+.ni{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+header .yoke{-webkit-tap-highlight-color:transparent} /* スマホでタップしたとき、ニッセの後ろに色の四角（タップの印）を出さない */
+.ni .hit{fill:transparent;pointer-events:all}
+.ni .pop{transform-origin:50% 60%;transition:transform .25s ease}
+.ni:hover .pop,.ni.on .pop{transform:scale(1.35)}
+.ni *{animation-play-state:paused!important}
+.ni:hover *,.ni.on *{animation-play-state:running!important}
+@keyframes knit{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@keyframes bob{50%{transform:rotate(-7deg)}}
+@keyframes pull{to{stroke-dashoffset:-16}}
+@keyframes blink{50%{opacity:.2}}
+@keyframes shake{to{transform:translateX(1.6px)}}
+@keyframes drip{from{transform:translateY(-2px);opacity:1}to{transform:translateY(7px);opacity:0}}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes rise{from{transform:translateY(2px);opacity:0}20%{opacity:1}to{transform:translateY(-16px);opacity:0}}
+.top{padding-top:clamp(40px,5.5vw,64px);padding-bottom:clamp(36px,5vw,56px)}
+.top>*{position:relative;z-index:1}
+/* 文字は柄の箱の左で折り返す（.aff の 34em より狭くなるときも効くように変数で渡す） */
+@media(min-width:601px){header .top{--tw:calc(100cqw - min(400px,46cqw) - max((100cqw - 920px)/2,0px) - max(5vw,16px) - 32px);min-height:min(392px,45cqw);box-sizing:border-box}header .top>.who{max-width:var(--tw)}}
+.who h1{font-size:clamp(36px,6vw,50px);letter-spacing:.1em;line-height:1.05;color:var(--head)}
+.roma{font-size:21px;letter-spacing:.06em;color:var(--sub);margin-top:6px}
+.aff{margin:22px 0 0;font-size:15.5px;line-height:1.8;max-width:min(34em,var(--tw,34em))}
+/* 狭い画面：柄を少し大きめに右上へ置き、ニッセも残す。名前と所属は柄の下へ回す。ほどけた糸は出さない */
+@media(max-width:600px){header .yoke{width:min(300px,70cqw);height:min(300px,70cqw)}header .top{padding-top:calc(min(300px,70cqw)*.8 + max(0px,(420px - 100cqw)*.45))}.aff{font-size:15px}.trail{display:none}.aff .ln{display:block}.aff .gap,.aff br{display:none}} /* 狭い画面では所属を4行に分ける */
+nav{border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;z-index:1;background:var(--bg)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:0 22px;padding-block:4px}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 0}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+</style>
+<header>
+  <svg class="trail" id="trail" aria-hidden="true"><path/></svg>
+  <svg class="yoke" id="y1" viewBox="0 0 360 360" aria-hidden="true"></svg>
+  <div class="wrap top">
+    <div class="who">
+      <div>
+        <h1>岩永 薫</h1>
+        <div class="roma en">Kaoru Iwanaga</div>
+      </div>
+    </div>
+    <p class="aff"><span class="ln">東京大学大学院 工学系研究科 建築学専攻</span> <span class="ln">博士課程</span><br><span class="ln">日本学術振興会 特別研究員（DC1）</span><span class="gap">　</span><span class="ln">建築史が専門です</span></p>
+  </div>
+  <nav aria-label="ページ内の項目"><div class="wrap">
+    <a href="#research">研究</a><a href="#works">業績</a><a href="#cv">学歴・職歴</a><a href="#teaching">授業</a><a href="#notes">ノート</a><a href="#english" class="en">English</a><a href="#contact">連絡先</a>
+  </div></nav>
+</header>
+
+<style>
+section{padding-block:clamp(44px,6vw,76px)}
+main>section:not(:first-of-type){padding-top:clamp(130px,14vw,170px)} /* 区切り線から次の見出しまでを、担当授業の欄と同じ広さにそろえる */
+main>section:not(:first-of-type){border-top:1px solid var(--line)}
+section h2{display:inline-block;font-size:clamp(24px,3.2vw,29px);font-weight:700;color:var(--ink);margin-bottom:30px;letter-spacing:.08em;border:2px solid var(--ink);border-radius:12px;padding:4px 18px 5px}
+.lace{position:relative;font-size:19px;font-weight:700;color:var(--ink);padding-bottom:13px;margin-bottom:12px}
+.lace::after{content:"";opacity:.42;position:absolute;left:0;bottom:0;height:9px;width:100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cg fill='none' stroke='%231E3A6E' stroke-width='1.15'%3E%3Cpath d='M0 1H14'/%3E%3Cpath d='M0 1A7 6.5 0 0 0 14 1'/%3E%3Ccircle cx='7' cy='4' r='1.5'/%3E%3C/g%3E%3C/svg%3E") left bottom/14px 9px repeat-x;transition:width 1.2s cubic-bezier(.3,.7,.3,1)}
+.js .lace::after{width:0}.js .lace.in::after{width:100%}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lace::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cg fill='none' stroke='%23b9cbed' stroke-width='1.15'%3E%3Cpath d='M0 1H14'/%3E%3Cpath d='M0 1A7 6.5 0 0 0 14 1'/%3E%3Ccircle cx='7' cy='4' r='1.5'/%3E%3C/g%3E%3C/svg%3E")}}
+:root[data-theme=dark] .lace::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cg fill='none' stroke='%23b9cbed' stroke-width='1.15'%3E%3Cpath d='M0 1H14'/%3E%3Cpath d='M0 1A7 6.5 0 0 0 14 1'/%3E%3Ccircle cx='7' cy='4' r='1.5'/%3E%3C/g%3E%3C/svg%3E")}
+.intro{max-width:44em}
+.rs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(28px,5vw,64px);align-items:start}
+.nw{font-style:normal;white-space:nowrap;display:inline-block}
+
+.rs.tight{grid-template-columns:calc(14em + 64px) minmax(300px,500px);gap:clamp(24px,3vw,36px);justify-content:start}
+@media(min-width:821px){
+.me.yel{grid-template-columns:180px minmax(0,1fr);grid-template-rows:auto auto;align-items:start;margin-top:0}
+.me.yel .bubble{grid-area:1/1/2/3;justify-self:start;width:425px;margin-left:0;margin-top:-130px;min-height:0;aspect-ratio:1.72/1;padding:32px 26px 36px}
+.me.yel .pwrap{grid-area:2/1/3/2;margin-top:-6px}
+.me.yel .hw.tw{width:76%}
+.me.yel .d1{left:156px;top:auto;bottom:-30px}.me.yel .d2{left:150px;top:auto;bottom:-56px}}
+#teaching{padding-top:clamp(130px,14vw,170px)}
+/* 広い画面：写真と吹き出しのまとまりを右端（業績の一覧と同じ右端）にそろえ、文字の列は残りの幅いっぱいに使う */
+@media(min-width:821px){
+#research .rs{grid-template-columns:minmax(0,1fr) 354px;column-gap:64px} /* 焚き火の絵が左へ50pxはみ出すので、文字との間は64px取る */
+#research .me{justify-self:end;width:354px}
+#teaching .rs.tight{grid-template-columns:minmax(calc(14em + 48px),1fr) 425px;justify-content:stretch}
+#teaching .me.yel{justify-self:end;width:425px}}
+.fire.desk{width:118px;left:auto;right:-84px;bottom:-20px;transform:none}
+@media(max-width:820px){.fire.desk{left:auto;right:-64px;bottom:-26px;width:104px}}
+.desk .sl{opacity:0;animation:slides 9s infinite}
+.desk .sl1{opacity:1}
+.desk .sl2{animation-delay:3s}.desk .sl3{animation-delay:6s}
+@keyframes slides{0%,33.2%{opacity:1}33.3%,100%{opacity:0}}
+@media(max-width:820px){.rs,.rs.tight{grid-template-columns:minmax(0,1fr)}
+.rs .me,.rs .me.yel{width:100%;max-width:420px;margin-inline:auto;grid-template-columns:minmax(0,1fr);justify-items:center}
+.rs .me .bubble{grid-area:1/1/2/2;margin-left:0;justify-self:center;width:min(290px,96%)}
+.rs .me.yel{max-width:560px}
+.rs .me.yel .bubble{aspect-ratio:1.72/1;padding:32px 26px 36px;width:min(425px,100%)}
+.rs .me.yel .hw.tw{width:76%}
+.rs .me .pwrap{grid-area:2/1/3/2;justify-self:center;width:170px;margin-top:26px}
+.rs .me .d1{left:44%;bottom:-8px;top:auto}.rs .me .d2{left:38%;bottom:-28px;top:auto}}
+
+.me{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto auto;margin-top:8px}
+.pwrap{grid-area:2/1/3/2;margin-top:18px;position:relative}
+.me .photo{display:block;width:100%;height:auto;object-fit:cover;background:none}
+.bubble{grid-area:1/1/2/3;position:relative;z-index:1;justify-self:start;width:min(290px,calc(100% - 80px));aspect-ratio:1.38/1;margin-left:64px;padding:26px 22px 22px;transform:translateY(calc(var(--ty,0px) + var(--lift,0px))) rotate(calc(var(--rot,-3.5deg) + var(--tilt,0deg))) scale(var(--sc,1));transition:transform .45s cubic-bezier(.3,.8,.3,1);display:flex;align-items:center;justify-content:center;min-height:0}
+.cloud{position:absolute;inset:0;width:100%;height:100%;fill:var(--bub,var(--mint));filter:drop-shadow(2px 5px 6px rgba(20,30,50,.16));z-index:0}
+.hw{position:relative;z-index:1;width:62%}
+.hw.tw{width:70%}
+.me.yel{--bub:var(--butter)}
+.hw img{display:block;width:100%;height:auto}
+.dot{position:absolute;border-radius:50%;background:var(--bub,var(--mint));filter:drop-shadow(1px 3px 3px rgba(20,30,50,.15))}
+.d1{width:20px;height:20px;left:22px;bottom:-2px}.d2{width:12px;height:12px;left:4px;bottom:-20px}
+.fire{position:absolute;width:108px;height:auto;left:-50px;bottom:-24px;transform:rotate(-7deg);overflow:visible;filter:drop-shadow(1px 3px 3px rgba(20,30,50,.18))}
+.fire .fa{animation:flick .5s steps(1) infinite}
+.fire .fb{animation:flick .5s steps(1) infinite reverse;opacity:0}
+.fire .fl{transform-box:fill-box;transform-origin:50% 100%;animation:sway2 1.3s ease-in-out infinite alternate}
+.fire .glow{animation:glow 1.1s ease-in-out infinite alternate}
+.fire .stm{fill:none;stroke:#b8c2cc;stroke-width:1.4;stroke-linecap:round;animation:steam 2.6s ease-out infinite}
+@keyframes flick{0%{opacity:1}50%{opacity:0}}
+@keyframes sway2{from{transform:scale(1,.94) skewX(-3deg)}to{transform:scale(1,1.06) skewX(3deg)}}
+@keyframes glow{from{opacity:.18}to{opacity:.34}}
+@keyframes steam{0%{transform:translateY(3px);opacity:0}25%{opacity:.9}100%{transform:translateY(-9px);opacity:0}}
+@media(max-width:560px){.fire{width:78px;left:-30px}}
+.me:hover .bubble{--lift:-7px;--tilt:2deg;--sc:1.03}
+.me:hover .cloud{filter:drop-shadow(3px 10px 10px rgba(20,30,50,.2))}
+.cloud{transition:filter .45s}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lead{font-size:clamp(20px,2.6vw,24px);line-height:1.75;font-weight:600;margin:0 0 20px;font-feature-settings:"palt"}
+.intro p{max-width:36em}
+.photo{aspect-ratio:4/5;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:14px;border-radius:12px}
+.todo{border-left:2px dashed var(--line);padding:2px 0 2px 14px;color:var(--sub);font-size:15px}
+.clues-h{display:inline-block;margin-top:8px;margin-bottom:18px}
+.clues{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:14px}
+.clues li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+.clues svg{width:34px;height:34px;padding:5px;border-radius:50%;background:var(--soft);fill:none;stroke:var(--kn);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+/* 太字は行の高さ27px、補足は少し詰めて23〜24px。太字と補足の間だけ少し空ける */
+.clues strong{display:block;font-weight:700;line-height:27px}
+.clues span{display:block;color:var(--sub);font-size:15.5px;line-height:24px;margin-top:5px}
+
+</style>
+<main>
+<section id="research"><div class="wrap">
+  <h2>研究</h2>
+  <div class="intro">
+      <p class="lead">人々は、建築とどのような関係を結んできたのでしょうか。</p>
+      <p>使う人も住む人も、建築の歴史の重要な担い手です。生活者を可視化する近現代建築史を、北欧の国ノルウェーを対象地として研究しています。</p>
+  </div>
+  <div class="rs">
+    <div class="clue-col">
+      <h3 class="clues-h lace">これまで注目してきた手がかり</h3>
+      <ul class="clues"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L12 4 L20 20 Z"/><path d="M8 20 L12 12 L16 20"/><path d="M3 20 H21"/></svg><div><strong>建築家と建築教育</strong><span>C.ノルベルグ＝シュルツ、クヌート・クヌッツン</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 L12 4 L20 11"/><path d="M6 10 V20 H18 V10"/><path d="M10 20 V14 H14 V20"/></svg><div><strong>住まいをよくする運動</strong><span>住宅改革運動、ウストカント展（1923年〜1950年代）</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4 L20 10 L17 13 L11 7 Z"/><path d="M12.5 8.5 L4 17 L7 20 L15.5 11.5"/></svg><div><strong>住み手の手と共同作業</strong><span>共同体で手を貸しあう「ドゥグナド（dugnad）」、休暇小屋（ヒュッテ）の手入れの作法</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 L6 12 H9 L5 18 H19 L15 12 H18 Z"/><path d="M12 18 V21"/></svg><div><strong>場所と自然</strong><span>場所論、だれもが自然に立ち入れる「自然享受権」</span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12 H21"/><path d="M18 12 V15"/><path d="M21 12 V15"/></svg><div><strong>建物を受け継ぐしくみ</strong><span>遺産保護、建築ストックに関わる市民の当事者意識</span></div></li></ul>
+    </div>
+    <div class="me">
+      <div class="bubble"><svg class="cloud" viewBox="0 0 420 260" preserveAspectRatio="none" overflow="visible" aria-hidden="true"><ellipse cx="210" cy="130" rx="168" ry="92"/><circle cx="376.1" cy="143.7" r="34"/><circle cx="348.8" cy="181.9" r="40"/><circle cx="293.9" cy="209.7" r="34"/><circle cx="222.5" cy="221.7" r="40"/><circle cx="148.6" cy="215.6" r="34"/><circle cx="86.8" cy="192.5" r="40"/><circle cx="49.4" cy="157.1" r="34"/><circle cx="43.9" cy="116.3" r="40"/><circle cx="71.2" cy="78.1" r="34"/><circle cx="126.1" cy="50.3" r="40"/><circle cx="197.5" cy="38.3" r="34"/><circle cx="271.4" cy="44.4" r="40"/><circle cx="333.2" cy="67.5" r="34"/><circle cx="370.6" cy="102.9" r="40"/></svg>
+        <div class="hw"><img src="intro.png" width="900" height="814" alt="2027年の目標は、ジョギングの再開と博論の完成！ 好きな食べものはワッフル。（手書き、笑顔の絵つき）"></div>
+        
+        <span class="dot d1"></span><span class="dot d2"></span>
+      </div>
+      <div class="pwrap"><img class="photo" src="photo.jpg" width="480" height="600" alt="岩永 薫。冬のノルウェーで、焚き火のそばの丸太のベンチに座り、笑顔で軽食を手にしている"><svg class="fire" id="fire" viewBox="0 0 68 82" aria-hidden="true"></svg></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.group+.group{margin-top:40px}
+.group h3{display:inline-block;min-width:8em}
+ol.list{list-style:none;padding:0;margin:0}
+.list li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:2px 20px;padding:13px 0;border-bottom:1px solid var(--line)}
+.list time{color:var(--sub);font-size:14.5px;line-height:27px;font-variant-numeric:tabular-nums}
+/* 業績の種類のラベル：日付の下に、細い線の四角で囲んだ小さな字で並べる。査読ありだけ紺の線 */
+.list .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.list .tag{display:inline-block;border:1px solid color-mix(in srgb,var(--sub) 45%,transparent);border-radius:2px;font-size:12px;line-height:18px;padding:0 5px;color:var(--sub);white-space:nowrap}
+.list .new{color:var(--kr);font-weight:500;font-size:14px;letter-spacing:.02em;margin-right:8px}
+.list .tag.rv{border-color:color-mix(in srgb,var(--kn) 70%,transparent);color:var(--kn)}
+@media(max-width:520px){.list .when{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}.list .tags{margin-top:0}}
+.list li>div{line-height:27px}
+.list .t{font-weight:600}
+.list .m{display:block;color:var(--sub);font-size:14.5px;line-height:23px;margin-top:6px}
+.list .prize{color:var(--red);font-size:13.5px;margin-left:8px;white-space:nowrap}
+@media(max-width:520px){.list li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="works"><div class="wrap">
+  <h2>業績</h2>
+  <div class="group"><h3 class="lace">受賞</h3><ol class="list" id="awards"></ol></div>
+  <div class="group"><h3 class="lace">論文・著作</h3><ol class="list" id="papers"></ol></div>
+  <div class="group"><h3 class="lace">研究費・フェローシップ</h3><ol class="list" id="funds"></ol></div>
+  <div class="group"><h3 class="lace">講演・登壇</h3><ol class="list" id="talks"></ol></div>
+</div></section>
+
+<section id="cv"><div class="wrap">
+  <h2>学歴・職歴</h2>
+  <div class="group"><h3 class="lace">学歴</h3><ol class="list" id="edu"></ol></div>
+  <div class="group"><h3 class="lace">職歴</h3><ol class="list" id="jobs"></ol></div>
+  <div class="group"><h3 class="lace">所属学会</h3><ol class="list" id="socs"></ol></div>
+</div></section>
+
+<section id="teaching"><div class="wrap">
+  <h2>担当授業</h2>
+  <div class="rs tight">
+    <div class="clue-col">
+      <ul class="clues"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7 H20"/><path d="M5 4.5 H19 L20 7"/><path d="M4 7 L5 4.5"/><path d="M7 9 V18"/><path d="M12 9 V18"/><path d="M17 9 V18"/><path d="M4 20.5 H20"/><path d="M5 18 H19"/></svg><div><strong>西洋建築史A</strong><span><i class="nw">東京造形大学（非常勤講師）、</i><i class="nw">2026年4月〜</i></span></div></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20.5 V6 H14 V20.5"/><path d="M14 11 H19 V20.5"/><path d="M3.5 20.5 H20.5"/><path d="M7.5 9 H11.5"/><path d="M7.5 12.5 H11.5"/><path d="M7.5 16 H11.5"/><path d="M16 14 H17.5"/><path d="M16 17 H17.5"/></svg><div><strong>建築史１（近代）</strong><span><i class="nw">京都芸術大学（非常勤講師）、</i><i class="nw">2022年7月〜</i></span></div></li></ul>
+    </div>
+    <div class="me yel">
+      <div class="bubble" data-rot="4"><svg class="cloud" viewBox="0 0 420 260" preserveAspectRatio="none" overflow="visible" aria-hidden="true"><ellipse cx="210" cy="130" rx="168" ry="92"/><circle cx="376.1" cy="143.7" r="34"/><circle cx="348.8" cy="181.9" r="40"/><circle cx="293.9" cy="209.7" r="34"/><circle cx="222.5" cy="221.7" r="40"/><circle cx="148.6" cy="215.6" r="34"/><circle cx="86.8" cy="192.5" r="40"/><circle cx="49.4" cy="157.1" r="34"/><circle cx="43.9" cy="116.3" r="40"/><circle cx="71.2" cy="78.1" r="34"/><circle cx="126.1" cy="50.3" r="40"/><circle cx="197.5" cy="38.3" r="34"/><circle cx="271.4" cy="44.4" r="40"/><circle cx="333.2" cy="67.5" r="34"/><circle cx="370.6" cy="102.9" r="40"/></svg>
+        <div class="hw tw"><img src="teaching-note.png" width="1000" height="541" alt="ピラミッドにもゴシック教会にも親しみを感じられるように。「建築やその細部から社会文化をよみとくのって面白い！」をテーマに授業しています。（手書き）"></div>
+        <span class="dot d1"></span><span class="dot d2"></span>
+      </div>
+      <div class="pwrap"><img class="photo" src="teaching.jpg" width="480" height="600" alt="岩永 薫。マイクを手に、聴き手の方を向いて話している"><svg class="fire desk" id="desk" viewBox="0 0 88 72" aria-hidden="true"></svg></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,40px);align-items:start}
+@media(max-width:640px){.feat{grid-template-columns:minmax(0,1fr)}}
+.feat .img{aspect-ratio:3/2;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:14px}
+.meta{font-size:14px;color:var(--sub)}
+.feat h3{font-size:18px;margin:4px 0 10px}
+/* 研究ノート：縦長の写真を左に縦に重ね、本文は右に段落で組む */
+.note{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,48px)}
+.note .img{aspect-ratio:auto;background:none;margin:0;display:grid;gap:16px}
+.note .img img{display:block;width:100%;height:auto;border-radius:12px} /* 写真2枚を縦に重ねる。狭い画面では横に2枚並べる */
+.note h3{font-size:20px;margin:6px 0 16px}
+.note+.note{margin-top:clamp(56px,7vw,88px);padding-top:clamp(56px,7vw,88px);border-top:1px solid var(--line)}
+.note .body p{color:var(--ink);font-size:15.5px;line-height:1.95;margin:0 0 1.1em}
+.note .body p:last-child{margin-bottom:0}
+.note .body{word-break:normal;line-break:strict;text-align:justify;text-justify:inter-character} /* 長い本文は、行末の空きが出ないよう、ふつうの日本語の組み方（禁則つき）で詰めて両端をそろえる */
+@media(max-width:640px){.note{grid-template-columns:minmax(0,1fr)}.note .img{grid-template-columns:1fr 1fr;gap:10px}.note .img img{aspect-ratio:3/4;object-fit:cover}.note .img img.wide{grid-column:1/-1;aspect-ratio:4/3}}
+.feat p,.more p{margin:0;color:var(--sub);font-size:15.5px;line-height:24px}
+.more p{margin-top:5px}
+.more{list-style:none;padding:0;margin:32px 0 0;border-top:1px solid var(--line)}
+.more li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:2px 20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.more h3{font-size:16px;margin:0;line-height:27px}
+.more .meta{line-height:27px}
+@media(max-width:520px){.more li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="notes"><div class="wrap">
+  <h2>研究ノート</h2>
+  <article class="feat note">
+    <figure class="img"><img src="note-dugnad.jpg" width="769" height="1024" loading="lazy" alt="夏の夕方、海辺の赤い木造の小屋が並ぶ前に長い机が出され、山盛りのゆでエビとパン、皿やグラスが並ぶ。周りでは大人たちが席に着いたり料理を運んだりしている（人の顔はぼかしている）"><img src="note-shrimp.jpg" width="769" height="1024" loading="lazy" alt="紙皿の上に、バターを塗った食パンに剥いたエビをのせ、黒こしょうをふったもの。手前に剥いたエビ、奥に殻つきのエビとレモン"></figure>
+    <div>
+      <div class="meta"><time datetime="2023-07-08">2023年7月8日</time></div>
+      <h3>エビの洗礼</h3>
+      <div class="body">
+        <p>オスロから南に車で2時間ほど。海辺の町にある夏のヒュッテにお邪魔した。その日は、年に一度行われる、共同作業「ドゥグナド（dugnad）」の日。そのエリアにヒュッテを持つ十数家族が集まり、手分けして船着場の大掃除と手直しをする。「久しぶりね、どうしてたの」「あそこのご夫婦、ついにひ孫が産まれたってね」などなど、近況報告に花が咲く。</p>
+        <p>大人が力仕事をする横で、子供達も大活躍。時には真剣な表情で、時にはふざけながら、出来る作業をお手伝いしている。赤ちゃんたちだって負けていない。日陰でお昼寝をしたり飼い犬にじゃれついたり愛嬌を振りまいて場を和やかにしたり。北欧の夏の柔らかな日差しで満たされた、活気と安寧が入り混じるお昼時。</p>
+        <p>作業がひと段落すると、おもむろに人々が机と椅子を並べ始めた。そこにざざっと出されたのは、これまでの人生では見たことがない量の、エビ・エビ・エビ！それがこの一枚、夏の伝統行事、ドゥグナド後のエビパーティだ。エビを剥く→パンにバターを塗る→エビを乗せてレモン汁とスパイスを少々→食べる。エビを食べ尽くすまでひたすらこの工程を繰り返す。</p>
+        <p>ノルウェーの人たちは、人とのコミュニケーションを円滑にする作法に長けている、と、常々思う。このエビもその一つだ。ドゥグナドは、横並びで一緒に作業をするからこそ、話がはずむ。打ち解け合える。エビパーティも、エビの皮を剥く、スパイスを机から机へ回し合う、そうした共有される手作業の時間が介在するからこそ、不思議な親密さが漂う。あなたと私の境目が溶け合って、個々が曖昧になる。</p>
+        <p>酒を飲む。ぐびぐび。エビエビ。うむ、これこそフィールドワークの醍醐味なり。</p>
+      </div>
+    </div>
+  </article>
+  <article class="feat note">
+    <figure class="img"><img class="wide" src="note-lodge.jpg" width="1000" height="750" loading="lazy" alt="冬の夜、霧氷をまとった白い木々の向こうに、明かりのともる赤い木造の山荘が建つ。煙突から湯気が立ちのぼる"><img src="note-breakfast.jpg" width="900" height="1200" loading="lazy" alt="石の暖炉の前の木のテーブルで、パンやハム、果物、ワッフルが並ぶ朝食を前に、岩永がパンにバターを塗っている"><img src="note-lounge.jpg" width="900" height="1200" loading="lazy" alt="板張りの天井と壁の食堂。赤く塗られた彫刻入りの椅子と木のテーブル、壁には織物の飾りと写真が並ぶ（奥の人の顔はぼかしている）"></figure>
+    <div>
+      <div class="meta"><time datetime="2021-12-31">2021年12月31日</time></div>
+      <h3>年越し、雪山の山荘にて</h3>
+      <div class="body">
+        <p>特別な年越しを経験できるよ、と言われて向かった先は、雪に閉ざされた山荘だった。道中は猛吹雪、ホワイトアウトで何も見えない中、割となスピードですいすい運転するノルウェー人たちは本当にすごい。</p>
+        <p>到着した先は、なんとも素敵な場所だった。ノスタルジックでメルヘンチックでロマンティシズム。伝統的な簡素さが美しい。でも、良い材が使われ、手をしっかりかけられてきたことが端々から伝わるような、贅沢さも感じられる。そんな場所で2泊3日、過ごすことができた。</p>
+        <p>昼間には、フロントでスキー板を借りてクロスカントリーに出かける。夕飯時には、ノルウェーのジビエ肉を使ったコース料理に舌鼓をうつ。夜は、リビングで他の旅人たちと和やかでゆったりとした時を過ごす。ああなんて豊かな時間。</p>
+        <p>年越しの瞬間は宿泊客全員で屋外へ。ろうそくを手に持ち何やら歌を歌いながら山荘の周りを歩き回る。そのまま、大きな薪木が組まれた裏庭へ。そこで燃え盛る焚き火を囲んでまた歌う。楽しいけれど、不思議。年が明けるねえ。浮き足立つ年越しムードの後ろに漂う、カルトの村に迷い込んだようなそこはかとない不穏さ。独特の時空間に少し戸惑った。そういえば、クリスマスにも、みんなで手をつなぎ合ってクリスマスツリーの周りを囲み、ぐるぐる回りながらひたすら歌を歌うという、その名も「クリスマスツリー祭（Juletrefest）」なるものを経験した。それの年越しバージョンだろうか。ノルウェーの人は求心的な空間で歌を歌うのが好きなのかしら。</p>
+        <p>場の一体感に酔いしれながら、カウントダウンへ。Tre, to, en – godt nytt år!<br>ハグをして、キスをして。花火を振り回して、酒を飲み交わして。そうして、私の2022年は始まった。</p>
+      </div>
+    </div>
+  </article>
+  <article class="feat note">
+    <figure class="img"><img src="note-cliff.jpg" width="800" height="1067" loading="lazy" alt="夏の夕方、水辺からそびえる大きな灰色の岩の崖。上には松の木が立ち、崖の上で水着姿の岩永がピースをしている"><img src="note-tube.jpg" width="800" height="1316" loading="lazy" alt="船に引かれた緑色の浮き輪に腹ばいで乗り、白い波しぶきの中で笑っている岩永。遠くに島と家並みが見える"></figure>
+    <div>
+      <div class="meta"><time datetime="2015-08-11">2015年8月11日</time></div>
+      <h3>自然に飛び込む</h3>
+      <div class="body">
+        <p>字のごとく。体を投げ出し飛び込むことを強要される。水の中に。森の中に。体全部で、マザーアース母なるノルウェーの大地を経験せよ、とのことらしい。</p>
+        <p>2015年、初めてのノルウェー旅行（まだ建築の勉強を始めたばかりの頃。どの地域の建築を対象に研究するか考えたくて、友達と二人、欧州貧乏旅行を決行）。案内人のノルウェー人から、フィヨルドを見せてあげるよ、と船上へ誘われた。わあ、楽しそう、これが地理で習ったあのフィヨルド。るんるん。</p>
+        <p>船がエンジンを止めた先に見えたのが、この写真に写る、崖である。「じゃあ登ろうか」えっ？「ここから飛び込むんだよ、水の中に」えっ？？「大丈夫、フィヨルドだから底にぶつかるなんてありえないから」「手足は開かないで、ちゃんと縮めるんだよ」</p>
+        <p>皆さんは、はいわかりました、と、飛べますか？これ、想像以上に高いのですよ。めっちゃ半端なく怖いです。</p>
+        <p>さて、どう展開したか。</p>
+        <p>崖の上でチキること30分、私の目の前を、人が大勢乗った観光船が通り過ぎました。そこから、私を好奇の眼差しで見つめる観光客たち。ワーワー何か言っています。飛べ、頑張れ、と、言っているのでしょう。そんなに大勢の人に煽られたらもうどうしようもない。飛ぶしかない。意識もふわふわ、全ての状況を、まるで他人事のように感じながら、体を前へ思いっきり傾けます。</p>
+        <p>えいっ！！<br>ふおぉおおーっ！！（遠くからの歓声）</p>
+        <p>極度の興奮と緊張が一気に解けた体はガタガタ震えている。震えて思うように動かない手足に鞭打ち、必死の想いで船に上がると、血がポタポタ....え、え、何どこから垂れてくるの、え鼻だ。左の小鼻がザックリ切れていた。どうやら、指2本で鼻をつまんでいたのが間違いだったらしい。鼻血を生贄に、この国へお邪魔するための儀礼を通過した、思い出深い午後でした。</p>
+      </div>
+    </div>
+  </article>
+</div></section>
+
+<style>
+#english p{max-width:64ch;font-size:18.5px;line-height:1.6}
+</style>
+<section id="english" lang="en"><div class="wrap">
+  <h2>Profile</h2>
+  <p><strong>Kaoru Iwanaga</strong> is a Ph.D. student in the Department of Architecture at The University of Tokyo and a JSPS Research Fellow (DC1). Her work begins with a broad question: what kinds of relationships have people formed with architecture? She approaches architectural history through those who use and inhabit buildings, making visible their part in shaping it. Focusing on modern Norway, she explores how shared, hands-on work sustains ties within communities, how cultures of caring for buildings take root, and where today’s practices regarded as sustainable come from historically.</p>
+  <p>She teaches Western architectural history at Tokyo Zokei University and modern architectural history at Kyoto University of the Arts.</p>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>連絡先</h2>
+  <p>講演・執筆・授業のご相談は、メールでお知らせください。</p>
+  <p class="en" style="font-size:clamp(18px,2.4vw,21px);word-break:break-all"><a href="mailto:kaoruiwanaga@g.ecc.u-tokyo.ac.jp">kaoruiwanaga@g.ecc.u-tokyo.ac.jp</a></p>
+  <p style="color:var(--sub);font-size:15px">東京大学大学院 工学系研究科 建築学専攻（〒113-8654 東京都文京区本郷7-3-1）</p>
+</div></section>
+</main>
+
+<style>
+footer{position:relative;overflow:hidden;border-top:1px solid var(--line);padding-block:44px 96px}
+footer .yoke{right:0;bottom:0;width:160px;height:160px;transform:scale(-1,-1)}
+footer p{margin:0;position:relative;z-index:1;font-size:14px;color:var(--sub)}
+</style>
+<style>
+/* 先頭へ戻るボタン：画面の上の端から、毛糸につかまったニッセがぶら下がって下りてくる。
+   毛糸はニッセの手から体の後ろを通り、足の下へふにょふにょと垂れて、先に「TOP」の札が付く。
+   揺れは小さな振り子の計算で動かす（糸・体・垂れた糸が少しずつ遅れて揺れる）。押すとプラーンと揺れてから先頭へ戻る */
+.hang{--L:84px;position:fixed;z-index:20;top:var(--L);right:clamp(10px,3vw,40px);display:block;width:52px;height:124px;
+  transform-origin:50% calc(-1*var(--L));translate:0 calc(-100% - var(--L) - 24px);visibility:hidden;
+  transition:translate .55s cubic-bezier(.5,0,.75,0),visibility 0s .55s;-webkit-tap-highlight-color:transparent;cursor:pointer;text-decoration:none}
+.hang.show{translate:0 0;visibility:visible;transition:translate .8s cubic-bezier(.3,1.45,.6,1),visibility 0s}
+.hang svg{display:block;width:100%;height:100%;overflow:visible}
+.hang .yr{fill:none;stroke:var(--kr);stroke-width:2.4;stroke-linecap:round}
+.hang .yr-h{fill:none;stroke:#f3aaa3;stroke-width:1;stroke-dasharray:1.5 2.6;stroke-linecap:round}
+.hang .tag rect{fill:var(--bg);stroke:var(--kn);stroke-width:1}
+.hang .tag text{fill:var(--kn);font:500 10.5px "EB Garamond",Georgia,serif;letter-spacing:.14em}
+.hang:focus-visible{outline:none}.hang:focus-visible .tag rect{stroke-width:2.2}
+@media(max-width:600px){.hang{--L:40px;width:44px;height:105px}}
+@media(prefers-reduced-motion:reduce){.hang,.hang.show{transition:visibility 0s;translate:0 0}}
+</style>
+<a class="hang" id="hang" href="#" aria-label="ページの先頭へ戻る（TOP）" title="ページの先頭へ戻る" tabindex="-1"><svg viewBox="0 0 52 124" aria-hidden="true"></svg></a>
+
+<footer><svg class="yoke" id="y2" viewBox="0 0 288 288" aria-hidden="true"></svg>
+  <div class="wrap"><p>© 岩永 薫 <span class="en">Kaoru Iwanaga</span></p><p style="margin-top:4px">最終更新 2026年12月</p></div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const row=([d,t,m,prize,url,tags])=>{const nw=tags&&tags.includes('New!');if(nw)tags=tags.filter(g=>g!=='New!');return `<li><div class="when"><time>${esc(d)}</time>${tags&&tags.length?`<span class="tags">${tags.map(g=>`<span class="tag${g==='査読あり'?' rv':''}">${esc(g)}</span>`).join('')}</span>`:''}</div><div>${nw?'<span class="new" lang="en">New!</span>':''}<span class="t">${url?`<a href="${esc(url)}">${esc(t)}</a>`:esc(t)}</span>${prize?`<span class="prize">${esc(prize)}</span>`:''}${m?`<span class="m">${esc(m)}</span>`:''}</div></li>`};
+const fill=(id,a)=>{document.getElementById(id).innerHTML=a.map(row).join('')};
+
+fill('awards',[
+['2026年10月','ISAIA 2026 Best Paper Award','第15回アジア建築交流国際シンポジウム（大韓建築学会・中国建築学会・日本建築学会共催、韓国・大田）。“From Scarcity to Possibility: Interior Norms in Norwegian Hytte Handbooks”','','https://isaia2026.aik.or.kr/download/2026/ISAIA2026_Best_Paper_Award_A3.pdf'],
+['2025年1月','第10回SDGs学生小論文アワード by 住友理工 大賞','「「いえそだて」リビングラボ：市民との共創の「場」で実現する、市民主体型建築ストックマネジメント」','','https://www.kyoai.ac.jp/wp-content/uploads/2024/11/cd401a09aaaa10f75a47b4066aa37b6d.pdf'],
+['2024年9月','エディテージ・グラント2024 大賞','「近代ノルウェーにおける市民主体型建築ストックマネジメントの成立史」','','https://cactusglobal.com/media-center/overview-of-the-2024-editage-grant-program-in-japan/'],
+['2020年2月','2019年度日本建築学会大会学術講演会 建築歴史・意匠部門 若手優秀発表賞','「1960年代における『教育者』C.ノルベルグ＝シュルツの危機意識」'],
+['2018年2月','Award for Best Innovative Idea','University of Tokyo and University of Abomey-Calavi Joint Workshop, Benin. “Industrial Innovation for the next 10-20 years in Africa”'],
+['2017年3月','東京大学工学部建築学科 卒業論文 伊東忠太賞（歴史・意匠系卒業論文最優秀賞）','「北欧における風景の展示：風景を取り巻く『自然』『アクティビティ』『建築』のダイナミズム」']
+]);
+fill('papers',[
+['2026年10月','From Scarcity to Possibility: Interior Norms in Norwegian Hytte Handbooks','Kaoru Iwanaga. Proceedings of the 15th International Symposium on Architectural Interchanges in Asia, 15th ISAIA 2026（大韓建築学会）','Best Paper Award','',['国際会議','査読あり']],
+['2025年9月','建築作品解説「物質循環」「プレイスメイキング」','『新建築』2025年9月号「建築100年 part2」、pp. 124–125, 140–143、新建築社','','',['解説記事']],
+['2025年8月','建築作品解説「モダニズムの展開」「素材と地域性」「土地への応答」','『新建築』2025年8月号「建築100年 part1」、pp. 62–63, 76–77, 126–127、新建築社','','',['解説記事']],
+['2022年11月','Dugnad: How Voluntary Collaboration Within Communities Shapes Well-Being of Architectural Practice in Norway','Kaoru Iwanaga. Proceedings of the 13th International Symposium on Architectural Interchanges in Asia, pp. 603–609','','',['国際会議','査読あり']],
+['2020年9月','C.ノルベルグ＝シュルツが追求した建築教育の理想：1960年代ノルウェーでの言説に着目して','2020年度日本建築学会大会学術講演会梗概集、pp. 429–430、日本建築学会','','',['国内学会']],
+['2020年1月','現代ノルウェー建築文化の形成：1990年代におけるC.ノルベルグ＝シュルツの活動に着目して','修士論文（東京大学）','','',['学位論文']],
+['2019年9月','1960年代における『教育者』C.ノルベルグ＝シュルツの危機意識','2019年度日本建築学会大会学術講演会梗概集、pp. 955–956、日本建築学会','若手優秀発表賞','',['国内学会']],
+['2018年9月','戦後ノルウェー建築界にC.ノルベルグ＝シュルツが与えた影響について','2018年度日本建築学会大会学術講演会梗概集、pp. 285–286、日本建築学会','','',['国内学会']],
+['2016年11月','北欧における風景の展示：風景を取り巻く『自然』『アクティビティ』『建築』のダイナミズム','卒業論文（東京大学）','伊東忠太賞','',['学位論文']]
+]);
+fill('funds',[
+['2024年7月','日本学術振興会 研究奨励金特別手当 支給対象者',''],
+['2023年度','特別研究員奨励費「近現代ノルウェー建築文化の特性に関する史的研究」（22KJ0498）','研究代表者','','https://kaken.nii.ac.jp/ja/grant/KAKENHI-PROJECT-22KJ0498/'],
+['2020年4月〜','日本学術振興会 特別研究員（DC1）','研究題目「近現代ノルウェー建築文化の特性に関する史的研究」']
+]);
+fill('talks',[
+['2027年9月','Architectural Salvage: Histories of Commerce and Guardianship','EAHN Thematic Conference（ゲント大学・リエージュ大学主催、ベルギー・ゲント、2027年9月15〜18日）にて発表','','https://architecturalsalvage.ugent.be/en',['New!','国際会議','発表予定']],
+['2026年9月','園児向け平和講話「みんなの遊び場、被爆地の遊び場」','目黒区内の保育園。場所論に基づいた平和教育'],
+['2025年1月','CACTUS Fireside Chat – Editage Grant（ゲストパネリスト）','カクタス・コミュニケーションズ社内勉強会、オンライン','','',['招待']]
+]);
+fill('edu',[
+['2020年4月','東京大学大学院 工学系研究科 建築学専攻 博士課程 進学',''],
+['2020年3月','東京大学大学院 工学系研究科 建築学専攻 修士課程 修了','修士（工学）'],
+['2017年3月','東京大学 工学部 建築学科 卒業','学士（工学）']
+]);
+fill('jobs',[
+['2026年4月〜','東京造形大学 非常勤講師','西洋建築史A'],
+['2022年7月〜','京都芸術大学 非常勤講師','建築史１（近代）'],
+['2020年4月〜','日本学術振興会 特別研究員（DC1）',''],
+['2018年11月','Owlinspace（英国）','AI・ロボット工学と人間性をテーマとした動画制作に係る書類翻訳・取次'],
+['2018年3月','Studio Fountainhead（デンマーク）','“Moving Together”プロジェクト 日本調査・インタビューの逐次通訳（英語⇄日本語）'],
+['2018年1月〜2021年12月','一般社団法人 東京建築アクセスポイント','建築ツアー通訳補助、YouTube配信動画の翻訳（英語・日本語）'],
+['2017年4月〜','伊東建築塾（NPOこれからの建築を考える）','講座の一般公開レポート作成']
+]);
+fill('socs',[
+['2019年7月〜','National Association of Norwegian Architects（NAL）',''],
+['2018年6月〜','北欧建築・デザイン協会',''],
+['2018年3月〜','日本建築学会',''],
+['','日本建築史学会','']
+]);
+
+
+/* 夫のおばあさまが編んだマリウスセーターのヨークに倣った求心柄。
+   1目＝1マスの升目で描き、白い目は地のまま残す。中心はSVGの左上の角（襟） */
+const C=4,N=72,K=2,Q=Math.PI/2;
+/* 角度で区切る：四分の一の弧にn個の模様をちょうど収め、対角線で左右対称にする */
+const ang=(th,n,half)=>{const D=Q/n;let a=((th%D)+D)%D;return half?Math.abs(a-D/2):Math.min(a,D-a)};
+let cells='';
+for(let i=0;i<N;i++)for(let j=0;j<N;j++){
+  const x=(i+.5)/K,y=(j+.5)/K,r=Math.hypot(x,y),th=Math.atan2(y,x);
+  let c=null;
+  if(r<6.4){c='r';}                                                        /* 赤い襟 */
+  else if(r<6.9){}
+  else if(r<8.5){const u=ang(th,8,1)*r,v=Math.abs(r-7.7);if(u+v<.75)c='n';}  /* 紺の点 */
+  else if(r<9.7){c='r';}                                                   /* 赤い線 */
+  else if(r<10.4){}
+  else if(r<14.6){const u=ang(th,4,1)*r,v=Math.abs(r-12.5);               /* 十字と赤い点 */
+    if((u<.65&&v<1.7)||(v<.65&&u<1.7))c='n';
+    else if(ang(th,4,0)*r+v<.8)c='r';}
+  else if(r<15.8){c='n';}                                                  /* 紺の線 */
+  else if(r<16.6){}
+  else if(r<28.4){const n=3,P=Q/n*r,u=ang(th,n,1)*r,v=Math.abs(r-22.5),d=u+v; /* 大きな菱形と、その間のX */
+    if(Math.abs(d-5.4)<.65||Math.abs(d-3)<.6)c='n';
+    else if(d<1.1)c='n';
+    else if(d>6.4&&Math.abs((P/2-u)-v)<.65)c='n';}
+  else if(r<29.2){}
+  else if(r<31.8){const v=Math.abs(r-30.5);c=(v<.55&&ang(th,22,1)*r<.55)?null:'n';} /* 白い点の入った紺の帯 */
+  else if(r<35.2){const u=ang(th,12,1)*r,P=Q/12*r,h=3.2*(1-u/(P/2));if(r-31.8<h)c='n';} /* 外へ向かう三角 */
+  if(c)cells+=`<rect class="${c}" x="${i*C+.3}" y="${j*C+.3}" width="${C-.6}" height="${C-.6}"/>`;
+}
+/* 編み物をするニッセ（ノルウェーの小人）三人。向きと気分を変えている。動くのはマウスを乗せたときだけ */
+const px=3.2,col={R:'#B8322A',S:'#f0c7a4',P:'#d98b6a',G:'#d4d4d4',N:'#1E3A6E',W:'#ffffff',B:'#5a3a2a',K:'#1b2233',Y:'#f4c430',g:'#9a9a9a',H:'#e0607a',D:'#7cc4e8'};
+const draw=(rows,y0,x0)=>rows.map((row,j)=>[...row].map((k,i)=>col[k]?`<rect x="${(x0+i)*px}" y="${(y0+j)*px}" width="${px}" height="${px}" fill="${col[k]}"/>`:'').join('')).join('');
+const stick=(x1,y1,x2,y2)=>`<path d="M${x1*px} ${y1*px} L${x2*px} ${y2*px}" stroke="#8a5a2b" stroke-width="1.8" stroke-linecap="round"/>`;
+const heart=['.H.H.','HHHHH','.HHH.','..H..'];
+const N3={
+ think:{ /* 横向き。あごに手を当てて考えている。頭の上に電球 */
+  hat:['........RR..','.......RRR..','......RRRR..','.....RRRRRR.','....RRRRRRR.','...RRRRRRRR.'],
+  body:['..SSSSSSRR..','.PSSSSSSS...','..GGGGSSS...','..GGGGGNN...','.SGGGGNNNN..','.NNGGNNNNN..','..NNNNNNNNN.','..NWNNWNNWN.','..NNNNNNNNN.','.BBNNNNNNN..','.BB.........'],
+  nd:stick(5,15.5,12,12.5)+stick(6,16,12.5,14),
+  mark:`<g class="bulb">${draw(['.YYY.','YYYYY','YYYYY','.YYY.','..g..'],-1,13)}</g>`,yarn:1,
+  R:352,navy:1,loop:1,ball:1,hitW:22}, /* 柄から少し離れて座り、紺の毛糸をくるりと一巻きさせる。毛糸玉と電球は左側（SVGは左右反転しているので +x 側） */
+ panic:{ /* 正面。両手を上げて焦っている。汗が飛び、糸が絡まる */
+  hat:['.....R......','.....RR.....','....RRRR....','....RRRR....','...RRRRRR...','S.RRRRRRRR.S'],
+  body:['N.SSSSSSSS.N','N.SKSPPSKS.N','NGGGGGGGGGGN','.GGGGGGGGGG.','..GGGGGGGG..','.NNNGGGGNNN.','.NWNNWNNWNN.','.NNNNNNNNNN.','.NNNNNNNNNN.','..NN....NN..','..BB....BB..'],
+  nd:stick(-1,1,3,6)+stick(13,1,9,6),
+  mark:[[-2,4],[13,3],[-1,9],[12,8]].map(([x,y],i)=>`<g class="sweat" style="animation-delay:${-i*.2}s">${draw(['D','D'],y,x)}</g>`).join(''),
+  tangle:1,yarn:1,ys:[-0.6,10.8]},
+ joy:{ /* 後ろ姿。体を揺らして楽しそうに編んでいる。ハートが浮かぶ */
+  hat:['......R.....','.....RR.....','.....RRR....','....RRRR....','...RRRRRR...','..RRRRRRRR..'],
+  body:['..GGGGGGGG..','..GGGGGGGG..','.NNWNWWNWNN.','NNWNNNNNNWNN','NNNNNNNNNNNN','SNNNNNNNNNNS','.NNNNNNNNNN.','.NNNNNNNNNN.','..NNNNNNNN..','..BB....BB..','..BB....BB..'],
+  nd:stick(-1.5,13,1,10.5)+stick(13.5,13,11,10.5),
+  mark:[[13,-1,-.7],[15,4,-1.5]].map(([x,y,d])=>`<g class="heart" style="animation-delay:${d}s">${draw(heart,y,x)}</g>`).join(''),yarn:1}
+};
+/* 撚りのある毛糸を一本描く。濃い色は体の後ろへ回り込むところ */
+const sc=d=>d.replace(/-?\d+(\.\d+)?/g,n=>(n*px).toFixed(1));
+const strand=(d,back)=>`<path class="tw${back?' back':''}" d="${sc(d)}"/>${back?'':`<path class="tw-h" d="${sc(d)}"/>`}`;
+const tangle=[
+ ['M10.4 7.7 C11.3 8.3 12.5 8.0 12.9 7.1'],            /* 右腕に一巻き目 */
+ ['M12.9 7.1 C13.3 6.7 13.1 6.4 12.7 6.3',1],          /* 腕の後ろへ */
+ ['M10.4 6.6 C11.3 7.1 12.3 6.9 12.7 6.3'],            /* 右腕に二巻き目 */
+ ['M-0.6 10.8 C3 11.7 8 12.3 12.5 11.8'],             /* 胸の前を斜めに */
+ ['M12.5 11.8 C13.4 12.1 13.4 12.9 12.5 13.2',1],      /* 右脇から後ろへ */
+ ['M-0.6 12.9 C-1.4 13.2 -1.4 13.8 -0.6 14.1',1],      /* 後ろから左脇へ戻る */
+ ['M-0.6 14.1 C3 14.9 8.2 14.2 12.4 15.0'],            /* お腹の前をもう一度 */
+ ['M12.4 15.0 C13.7 15.4 13.4 16.7 11.9 17.0 C10.6 17.3 10.5 16.3 11.4 16.0'] /* ほどけて垂れた輪 */
+].map(([d,b])=>strand(d,b)).join('');
+/* 紺の毛糸玉。ニッセの左側（画面上）に置く */
+const ballArt=['.NNNN.','NLLNNN','NNNLLN','NLLNNN','NNNLLN','.NNNN.'];
+col.L='#5f7fb8';
+/* 手元から柄へ向かう毛糸に、途中でくるりと輪を一つ作る */
+const loopYarn=(hx,hy,tx,ty)=>{const D=Math.hypot(tx-hx,ty-hy),r=8.5,A=.4*D;
+  const f=v=>v.toFixed(1),deg=Math.atan2(ty-hy,tx-hx)*180/Math.PI;
+  return {tf:`translate(${f(hx)} ${f(hy)}) rotate(${f(deg)})`,
+    d:`M0 0 Q${f(.2*D)} -3 ${f(A)} 0 A${r} ${r} 0 0 0 ${f(A)} ${f(-2*r)} A${r} ${r} 0 0 0 ${f(A+3)} 1 Q${f(.75*D)} 6 ${f(D)} 0`}};
+const nisse=([a,k])=>{const n=N3[k],R=n.R||314,cx=R*Math.cos(a),cy=R*Math.sin(a),ox=cx-6*px,oy=cy-8.5*px;
+  const hx=n.ys?ox+n.ys[0]*px:n.loop?ox+1.5*px:cx,hy=n.ys?oy+n.ys[1]*px:n.loop?oy+10.5*px:oy+12*px,tx=272*Math.cos(a),ty=272*Math.sin(a);
+  const yarn=!n.yarn?'':`${n.loop?(l=>`<path class="yarn navy" transform="${l.tf}" d="${l.d}"/>`)(loopYarn(hx,hy,tx,ty)):`<path class="yarn" d="M${hx} ${hy} Q${(hx+tx)/2-8} ${(hy+ty)/2+10} ${tx} ${ty}"/>`}`;
+  const ball=n.ball?`<path class="yarn navy" d="M${12.3*px} ${13.4*px} Q${15.5*px} ${19.8*px} ${20.6*px} ${18.2*px}"/><g id="yball">${draw(ballArt,16,20)}</g>`:'';
+
+  return `<g class="ni ${k}">${yarn}<g transform="translate(${ox} ${oy})">${ball}<g class="pop"><rect class="hit" x="${-3*px}" y="${-8*px}" width="${(n.hitW||19)*px}" height="${26*px}"/>${n.mark}<g class="fig"><g class="hat">${draw(n.hat,0,0)}</g>${draw(n.body,6,0)}${n.tangle?tangle:''}<g class="nd">${n.nd}</g></g></g></g></g>`};
+document.getElementById('y1').innerHTML=cells+[[.3,'panic'],[Math.PI/4,'think'],[Math.PI/2-.3,'joy']].map(nisse).join('');
+/* 毛糸玉からほどけた糸が、名前と所属の下を、画面の左端までふにゃふにゃと横切る */
+{const hd=document.querySelector('header'),tp=document.getElementById('trail').firstElementChild,ball=document.getElementById('yball');
+ const seed=[.62,.18,.91,.37,.74,.05,.48,.86,.29,.67,.12,.55,.95,.33,.79,.22];
+ const lay=()=>{const H=hd.getBoundingClientRect(),b=ball.getBoundingClientRect();if(!b.width){tp.removeAttribute('d');return}
+  const aff=document.querySelector('.aff').getBoundingClientRect(),nav=hd.querySelector('nav').getBoundingClientRect();
+  const bx=b.left-H.left+b.width*.25,by=b.top-H.top+b.height*.7,lo=aff.bottom-H.top+18,hi=Math.max(lo,nav.top-H.top-16);
+  const pts=[[bx,by]];let x=bx,i=0;
+  while(x>-30){const r=seed[i%seed.length],r2=seed[(i+5)%seed.length];x-=55+r*60;
+    const mid=(lo+hi)/2,amp=Math.min(hi-lo,46)/2,y=Math.min(hi,Math.max(lo,mid+(r2*2-1)*amp));pts.push([x,y]);
+    if(i===3&&x>140)[[-20,-6],[-12,-24],[6,-14],[-6,2]].forEach(([dx,dy])=>pts.push([x+dx,Math.max(lo-6,y+dy)])),x-=6; /* 途中で一度くるりと絡まる */
+    i++}
+  /* 点を通るなめらかな線（Catmull-Rom を3次ベジェに直す） */
+  let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+  for(let k=0;k<pts.length-1;k++){const p0=pts[k-1]||pts[k],p1=pts[k],p2=pts[k+1],p3=pts[k+2]||p2;
+    d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
+  tp.setAttribute('d',d)};
+ lay();addEventListener('resize',lay);document.fonts&&document.fonts.ready.then(lay);}
+/* 見出し2が画面に入ったら、レース編みの下線を左から右へ伸ばす */
+document.documentElement.classList.add('js');
+const laceObs='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');laceObs.unobserve(e.target)}},{rootMargin:'0px 0px -12% 0px'}):null;
+for(const h of document.querySelectorAll('.lace'))laceObs?laceObs.observe(h):h.classList.add('in');
+/* 写真の左下の焚き火：三脚に吊るした鍋から湯気が立ち、炎がゆらぐ */
+{const u=3.4,fc={Y:'#f6c945',O:'#ee8a2c',R:'#c9372c',K:'#2b2f38',B:'#6b4226',L:'#c89a63'};
+ const dr=(rows,y0,x0)=>rows.map((r,j)=>[...r].map((k,i)=>fc[k]?`<rect x="${((x0+i)*u).toFixed(1)}" y="${((y0+j)*u).toFixed(1)}" width="${u}" height="${u}" fill="${fc[k]}"/>`:'').join('')).join('');
+ const A=['....Y....','...YY..Y.','..YOY.YY.','.YOOROYO.','.OORRROO.','ORRRRRROO'];
+ const Bf=['......Y..','.Y...YY..','.YY.YOY..','.OYOROOY.','.OORRROO.','OORRRRRRO'];
+ const st=[[8.6,8],[10.4,7.2],[12,8.2]].map(([x,y],i)=>`<path class="stm" style="animation-delay:${-i*.85}s" d="M${x*u} ${y*u} q${-1.2*u} ${-1.5*u} 0 ${-3*u} q${1.2*u} ${-1.5*u} 0 ${-3*u}"/>`).join('');
+ document.getElementById('fire').innerHTML=
+  `<ellipse class="glow" cx="${10*u}" cy="${20*u}" rx="${8*u}" ry="${3*u}" fill="#ee8a2c"/>`+
+  `<path d="M${3*u} ${23.5*u} L${10*u} ${1.5*u} L${17*u} ${23.5*u}" fill="none" stroke="#2b2f38" stroke-width="2.2" stroke-linejoin="round"/>`+
+  `<path d="M${10*u} ${1.5*u} V${9*u}" stroke="#5b606b" stroke-width="1.2" stroke-dasharray="2 1.4"/>`+
+  dr(['.KKKKK.','KKKKKKK','KKKKKKK','.KKKKK.'],9,6.5)+st+
+  `<g class="fl"><g class="fa">${dr(A,14,5.5)}</g><g class="fb">${dr(Bf,14,5.5)}</g></g>`+
+  dr(['.BBBBBBBL.','LBBB.BBBBB','.BBBBBBB..'],20,5);}
+/* 授業の写真の右下：ノートパソコンの画面でスライドが切り替わり、横のマグカップから湯気が立つ */
+{const u=3.4,c={K:'#3a3f4a',k:'#5b616d',G:'#c9ced6',g:'#aab1bc',S:'#bfe0f2',R:'#B8322A',r:'#8f2420',W:'#ffffff',N:'#1E3A6E',n:'#7d93bd',T:'#7aa37a',Y:'#f6c945'};
+ const dr=(rows,y0,x0)=>rows.map((r,j)=>[...r].map((k,i)=>c[k]?`<rect x="${((x0+i)*u).toFixed(1)}" y="${((y0+j)*u).toFixed(1)}" width="${u}" height="${u}" fill="${c[k]}"/>`:'').join('')).join('');
+ const frame=['KKKKKKKKKKKKKKKK','K..............K','K..............K','K..............K','K..............K','K..............K','K..............K','K..............K','K..............K','KKKKKKKKKKKKKKKK'];
+ const base=['.GGGGGGGGGGGGGGGGGG.','GgGgGgGgGgGgGgGgGgGG','GGGGGGGGGGGGGGGGGGGG','.gggggggggggggggggg.'];
+ /* スライド1：北欧の赤い家の写真 / 2：平面図 / 3：年表 */
+ const s1=['SSSSSSSSSSSSSS','SSSSSSRSSSSSSS','SSSSSRRRSSSSSS','SSSSRRRRRSSSSS','SSSRRRRRRRSSSS','SSSSRWRRWRSSSS','SSSSRRRRRRSSSS','TTTTRRrrRRTTTT'];
+ const s2=['WWWWWWWWWWWWWW','WNNNNNNNNNNNNW','WNWWWWNWWWWWNW','WNWWWWNWWWWWNW','WNNNWNNNNWNNNW','WNWWWWWWWNWWNW','WNNNNNNNNNNNNW','WWWWWWWWWWWWWW'];
+ const s3=['WWWWWWWWWWWWWW','WnnnnnnWWWWWWW','WWWWWWWWWWWWWW','WWNWWWNWWWRWWW','WNNNNNNNNNNNNW','WWNWWWNWWWRWWW','WWnnWWnnWWnnWW','WWWWWWWWWWWWWW'];
+ const mug=['.NNNN..','NWNWNNN','NNNNN.N','NWNWNNN','NNNNN..','.NNNN..'];
+ const st=[[22,10.6],[23.9,10]].map(([x,y],i)=>`<path class="stm" style="animation-delay:${-i*1.2}s" d="M${x*u} ${y*u} q${-1.1*u} ${-1.4*u} 0 ${-2.8*u} q${1.1*u} ${-1.4*u} 0 ${-2.8*u}"/>`).join('');
+ document.getElementById('desk').innerHTML=
+  dr(frame,3,1)+`<rect x="${2*u}" y="${4*u}" width="${14*u}" height="${8*u}" fill="#ffffff"/>`+[s1,s2,s3].map((sl,i)=>`<g class="sl sl${i+1}">${dr(sl,4,2)}</g>`).join('')+dr(base,13,0)+dr(mug,11,20.5)+st;}
+/* スクロールに合わせて、吹き出しが少し浮き沈みし、傾きを変える */
+for(const bub of document.querySelectorAll('.bubble'))if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let tick=0;
+  const move=()=>{tick=0;const r=bub.getBoundingClientRect(),h=innerHeight,o=Math.max(-1,Math.min(1,((r.top+r.height/2)-h/2)/(h/2)));
+    bub.style.setProperty('--ty',(o*14).toFixed(1)+'px');bub.style.setProperty('--rot',(parseFloat(bub.dataset.rot||-3.5)+o*2.2).toFixed(2)+'deg')};
+  addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(move)}},{passive:true});addEventListener('resize',move);move()}
+/* 指で触れたときも、触れたニッセだけが大きくなって動く */
+for(const g of document.querySelectorAll('#y1 .ni'))g.addEventListener('click',()=>{const on=!g.classList.contains('on');document.querySelectorAll('#y1 .ni.on').forEach(x=>x.classList.remove('on'));if(on)g.classList.add('on')});
+document.getElementById('y2').innerHTML=cells;
+/* 先頭へ戻るボタン：毛糸につかまってぶら下がるニッセ（正面、両手を上げて毛糸を握る） */
+{const el=document.getElementById('hang'),svg=el.firstElementChild,x0=2.125,y0=1,hx=(x0+6)*px,hy=(y0+1.5)*px;
+ const up=['.....SS.....','....NSSN....','...N.RR.N...','...N.RR.N...','..N.RRRR.N..','..N.RRRR.N..','.N.RRRRRR.N.','.N.RRRRRR.N.','N.RRRRRRRR.N','N.SSSSSSSS.N','N.SSSPPSSS.N','NGGGGGGGGGGN','.GGGGGGGGGG.','..GGGGGGGG..','.NNNGGGGNNN.','.NWNNWNNWNN.','.NNNNNNNNNN.','..NNNNNNNN..'];
+ const legs=['..NN....NN..','..BB....BB..'];
+ const eye=c=>`<rect class="eye" x="${(x0+c)*px}" y="${(y0+10)*px}" width="${px}" height="${px}" fill="#1b2233"/>`;
+ /* 上の糸：画面の上の端の向こうから手元まで。少しだけ撚れた線 */
+ let d=`M${hx} -700`;for(let y=-700;y<hy;y+=14)d+=` Q${hx+(y/14%2?1.4:-1.4)} ${y+7} ${hx} ${Math.min(y+14,hy)}`;
+ svg.innerHTML=`<path class="yr" d="${d}"/><path class="yr-h" d="${d}"/>`+
+  `<g class="bod"><path class="yr tail"/><path class="yr-h tail"/><g class="tag"><rect x="-15" y="0" width="30" height="13.5" rx="2.5"/><text x="0.8" y="10.4" text-anchor="middle">TOP</text></g>`+
+  `<g class="fig">${draw(up,y0,x0)}${eye(3)}${eye(8)}<g class="legs">${draw(legs,y0+up.length,x0)}</g></g></g>`;
+ const bod=svg.querySelector('.bod'),tails=svg.querySelectorAll('.tail'),tag=svg.querySelector('.tag'),eyes=svg.querySelectorAll('.eye'),lg=svg.querySelector('.legs');
+ const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ /* 振り子：th＝糸の傾き、ph＝手元を軸にした体の傾き、dg＝垂れた糸の遅れ */
+ let th=0,w=0,ph=0,pw=0,dg=0,t=0,last=0,raf=0,busy=false,kick=0;
+ const W0=2*Math.PI/1.45,C=.55,K=(2*Math.PI/.5)**2,PC=5.5;
+ const tailTop=(y0+20)*px-6,N=7,SEG=7;
+ const render=()=>{el.style.rotate=th.toFixed(4)+'rad';
+  bod.setAttribute('transform',`rotate(${(ph*180/Math.PI).toFixed(2)} ${hx} ${hy})`);
+  /* 垂れた糸：手元から体の後ろを通って足の間へ出て、ふにょふにょと下へ。速く揺れるほど外へなびく */
+  const pts=[[hx,hy],[hx,tailTop]];
+  for(let i=1;i<=N;i++){const f=i/N;pts.push([hx+(-dg*10*f**1.6)+Math.sin(t*2.2-i*1.05)*(1.1+1.6*f)+Math.sin(t*.9+i*.6)*.6*f,tailTop+i*SEG])}
+  let p=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)} L${pts[1][0].toFixed(1)} ${pts[1][1].toFixed(1)}`;
+  for(let k=1;k<pts.length-1;k++){const p0=pts[k-1],p1=pts[k],p2=pts[k+1],p3=pts[k+2]||p2;
+   p+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
+  tails.forEach(e=>e.setAttribute('d',p));
+  const e=pts[pts.length-1],q=pts[pts.length-2],ta=Math.atan2(e[0]-q[0],e[1]-q[1])*-180/Math.PI;
+  tag.setAttribute('transform',`translate(${e[0].toFixed(1)} ${e[1].toFixed(1)}) rotate(${(ta*.8).toFixed(1)}) translate(0 -1.8)`);
+  /* 勢いよく揺れると、目をぎゅっとつぶって足をばたつかせる */
+  const fast=Math.abs(w)>1.1;eyes.forEach(r=>{r.setAttribute('height',fast?px*.45:px);r.setAttribute('y',(y0+10+(fast?.35:0))*px)});
+  lg.setAttribute('transform',fast?`translate(0 ${((y0+18)*px).toFixed(1)}) scale(1 ${(.82+.18*Math.abs(Math.sin(kick*18))).toFixed(2)}) translate(0 ${(-(y0+18)*px).toFixed(1)})`:'')};
+ const step=now=>{const dt=Math.min(.033,(now-(last||now))/1000);last=now;t+=dt;kick+=dt;
+  for(let s=0;s<3;s++){const h=dt/3,breeze=.05*Math.sin(t*.8)+.03*Math.sin(t*2.3+1);
+   const a=-W0*W0*Math.sin(th)-C*w+breeze*W0*W0*.08;w+=a*h;th+=w*h;
+   const pa=-K*ph-PC*pw-.5*a;pw+=pa*h;ph+=pw*h;
+   dg+=(w+pw*.4-dg)*Math.min(1,h*5)}
+  render();raf=el.classList.contains('show')||busy?requestAnimationFrame(step):0;if(!raf)last=0};
+ const run=()=>{if(!raf&&!still())raf=requestAnimationFrame(step)};
+ const vis=()=>{if(busy)return;const on=scrollY>Math.max(document.querySelector('header').offsetHeight,innerHeight*.7);
+   if(on!==el.classList.contains('show')){el.classList.toggle('show',on);el.tabIndex=on?0:-1;if(on){th=-.12;w=0;run()}}};
+ render();addEventListener('scroll',vis,{passive:true});addEventListener('resize',vis);vis();
+ /* マウスが触れると、ちょんとつつかれたように少し揺れる */
+ el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!busy)w+=.45*(Math.random()<.5?-1:1)});
+ el.addEventListener('click',e=>{e.preventDefault();if(busy)return;const kb=el.matches(':focus-visible');
+   if(still()){scrollTo(0,0);vis();return}
+   busy=true;w+=1.75;run();
+   /* 揺れ始めてから少しして、先頭へ戻り始める。着いて揺れが落ち着くと、ニッセは上へ引き上げられる */
+   setTimeout(()=>scrollTo({top:0,behavior:'smooth'}),700);
+   const t0=performance.now(),wait=()=>{const el2=performance.now()-t0;if((scrollY<4&&el2>2200)||el2>4500){busy=false;vis();el.blur();if(kb)document.querySelector('nav a').focus({preventScroll:true})}else requestAnimationFrame(wait)};
+   requestAnimationFrame(wait)});}
+/* 文字の並びだけを手直しして、折り返してはいけない所をつなぐ（要素は足さない。Safari は要素の境目で折り返してしまうため）
+   ・開きかっこ・引用符の直後と、閉じかっこ・句読点の直前にワードジョイナー（U+2060）
+   ・「pp. 124–125」は pp. と数字の間を改行しない空白にし、ダッシュの前後もつなぐ */
+{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>!n.parentElement.closest('script,style,svg')?1:3}),ns=[];
+ while(w.nextNode())ns.push(w.currentNode);
+ for(const n of ns){const t=n.data
+   .replace(/(pp?\.)\s+(?=\d)/g,'$1 ').replace(/(\d)​?([–-])​?(?=\d)/g,'$1⁠$2⁠')
+   .replace(/([（「『【〈《“‘［])​?(?!⁠)/g,'$1⁠')
+   .replace(/([^\s⁠])​?(?=[）」』】〉》”’］、。，．])/g,'$1⁠');
+  if(t!==n.data)n.data=t}}
+/* 文を語のまとまりに分け、まとまりごとに折り返さない要素（x-ph。ほかのCSSが当たらない名前）で包む。
+   Safari は keep-all のもとでワードジョイナーやかっこの禁則を守らないため、文字ではなく要素の境目だけで折り返させる。
+   助詞・記号・閉じかっこは前に、開きかっこ・数字・pp. は後ろにつなげる。
+   ・ふつうの文（fine=false）：auto-phrase が使えないブラウザでだけ、文節ほどの大きさに分ける
+   ・研究ノートの本文は対象外（CSSで、禁則つきのふつうの組み方にして両端をそろえる） */
+if(window.Intl&&Intl.Segmenter){
+  const sg=new Intl.Segmenter('ja',{granularity:'word'}),jp=/[぀-ヿ㐀-鿿]/,hira=/^[ぁ-ゟー]+$/,open=/^[「『（(【〈《“‘［]/,glue=/([「『（(【〈《“‘［⁠ ]|pp?\.|[0-9０-９])$/,
+    small=/^(から|まで|ので|のに|など|だけ|しか|こそ|でも|って|ながら|ように|ような|けど|けれど|ほど|より|です|ます|でした|ました|ません|ない|たい|られ|させ|れる|られる|ている|ていた|てい|して|した|する)$/;
+  const isK=c=>/[㐀-鿿]/.test(c),isKa=c=>/[゠-ヿ]/.test(c);
+  const wrap=(ns,fine)=>{for(const n of ns){const ph=[];let cur='';
+    for(const p of sg.segment(n.data)){const t=p.segment,tt=t.replace(/⁠/g,''),run=cur.replace(/^.*[^㐀-鿿゠-ヿ]/,'');
+      const cmp=(isK(cur.slice(-1))&&isK(tt[0]||''))||(isKa(cur.slice(-1))&&isKa(tt[0]||''));        /* 漢字どうし・カタカナどうしの続き */
+      const keep=cmp&&run.length<(isKa(cur.slice(-1))?14:(fine?4:8));                                   /* 続きは一定の長さまで離さない */
+      const word=p.isWordLike&&(fine?!(hira.test(tt)&&(tt.length<=2||small.test(tt))):!hira.test(tt)); /* ここで切ってよい語の頭か */
+      if(cur&&!glue.test(cur)&&!keep&&(/\s$/.test(cur)||word||open.test(tt))){ph.push(cur);cur=''}
+      cur+=t}
+    if(cur)ph.push(cur);
+    if(ph.length<2)continue;
+    const f=document.createDocumentFragment();
+    ph.forEach((x,i)=>{if(i)f.append('​');const m=x.match(/^(.*?)(\s*)$/s);const sp=document.createElement('x-ph');sp.textContent=m[1];f.append(sp);if(m[2])f.append(m[2])});
+    n.replaceWith(f)}};
+  const pick=(root,skip)=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>(jp.test(n.data)||/[（「『【〈《“‘［(]|pp?\./.test(n.data))&&!n.parentElement.closest(skip)?1:3}),ns=[];while(w.nextNode())ns.push(w.currentNode);return ns};
+  if(!CSS.supports('word-break','auto-phrase')||location.hash==='#seg'){
+    wrap(pick(document.body,'script,style,svg,[lang=en],.nw,x-ph,.note .body'),false);
+    document.documentElement.classList.add('seg')}}
+}
+</script>
+</body>
+</html>
