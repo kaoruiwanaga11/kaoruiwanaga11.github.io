@@ -25,11 +25,11 @@
 {"@context":"https://schema.org","@type":"Person","name":"岩永 薫","alternateName":"Kaoru Iwanaga","url":"https://kaoruiwanaga.com/","jobTitle":"博士課程学生、日本学術振興会特別研究員（DC1）","affiliation":{"@type":"CollegeOrUniversity","name":"東京大学大学院工学系研究科 建築学専攻"},"knowsAbout":["建築史","近現代ノルウェー建築","住宅史"],"email":"kaoruiwanaga@g.ecc.u-tokyo.ac.jp","sameAs":["https://kaken.nii.ac.jp/ja/grant/KAKENHI-PROJECT-22KJ0498/"]}
 </script>
 <style>
-:root{color-scheme:light dark;--navy:#1E3A6E;--red:#B8322A;--kn:light-dark(#1E3A6E,#b9cbed);--kr:light-dark(#B8322A,#e07a70);--bg:light-dark(#ffffff,#0f1a30);--mint:#e2eee3;--butter:#f6efcf;--butter-ink:light-dark(#5b4a1e,#efe3b8);--mint-ink:light-dark(#2f4a3a,#d5e8da);--ink:light-dark(#1b2233,#e8ecf4);--sub:light-dark(#4f586b,#aab3c6);--line:light-dark(#dcdfe5,#2b3a58);--soft:light-dark(#f1f2f4,#16233f);--link:light-dark(#1E3A6E,#a9c1ee);--head:var(--ink)}
+:root{color-scheme:light dark;--navy:#1E3A6E;--red:#B8322A;--kn:light-dark(#1E3A6E,#b9cbed);--kr:light-dark(#B8322A,#e07a70);--bg:light-dark(#ffffff,#0f1a30);--mint:#e2eee3;--butter:#f6efcf;--butter-ink:light-dark(#5b4a1e,#efe3b8);--mint-ink:light-dark(#2f4a3a,#d5e8da);--ink:light-dark(#1b2233,#e8ecf4);--sub:light-dark(#4f586b,#aab3c6);--line:light-dark(#dcdfe5,#2b3a58);--soft:light-dark(#f1f2f4,#16233f);--link:light-dark(#1E3A6E,#a9c1ee);--head:var(--ink);--knH:light-dark(#7d9bd0,#eef3ff);--knS:light-dark(#0f2246,#7690c2);--krH:light-dark(#f0a59c,#ffd6d0);--krS:light-dark(#7d1f1a,#a9433c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.9 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.9 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;overflow-x:clip}
 /* 日本語は文節（単語のまとまり）の区切りで折り返す。Chrome・Edge は auto-phrase で、
    ほかのブラウザは下のスクリプトが文節の切れ目に印（ゼロ幅スペース）を入れ、keep-all で印の所だけで折り返す */
 body{word-break:auto-phrase;line-break:strict}
@@ -75,9 +75,15 @@ header{position:relative;overflow:hidden;container-type:inline-size} /* 幅は�
 header .yoke{right:0;top:0;width:min(400px,46cqw);height:min(400px,46cqw);transform:scaleX(-1)}
 
 .trail{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.trail path{fill:none;stroke:var(--kn);stroke-width:1.5;stroke-dasharray:5 3;stroke-linecap:round}
+.trail path{fill:none}
+.trail>path:not(.ply){stroke:var(--kn);stroke-width:3;stroke-linecap:round;stroke-linejoin:round} /* 芯の線(撚り目の部品が前に入るので first-child では選ばない) */
+/* 毛糸の撚り：芯の線の上に、斜めの撚り目(明るい線と影の線)と毛羽を重ねる(JS の yarnify) */
+.ply{fill:none;stroke-linecap:round;pointer-events:none}
+.ply.pn.h{stroke:var(--knH)}.ply.pn.s{stroke:var(--knS)}.ply.pn.z{stroke:var(--kn);opacity:.45}.ply.pn.f{stroke:var(--kn);opacity:.1}
+.ply.pb.h{stroke:#a9433c}.ply.pb.s{stroke:#4f1210}.ply.pb.z,.ply.pb.f{stroke:#7d1f1a}
+.ply.pr.h{stroke:var(--krH)}.ply.pr.s{stroke:var(--krS)}.ply.pr.z{stroke:var(--kr);opacity:.45}.ply.pr.f{stroke:var(--kr);opacity:.1}
 .ni g{transform-box:fill-box}
-.ni .yarn{fill:none;stroke:var(--kr);stroke-width:1.4;stroke-dasharray:5 3;animation:pull 1.4s linear infinite}
+.ni .yarn{fill:none;stroke:var(--kr);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .ni .yarn.navy{stroke:var(--kn)}
 .ni .tw{fill:none;stroke:#B8322A;stroke-width:2.7;stroke-linecap:round}
 .ni .tw.back{stroke:#7d1f1a}
@@ -163,17 +169,24 @@ nav a:hover,nav a:focus-visible{text-decoration:underline}
 section{padding-block:clamp(72px,9vw,112px)}
 main>section .wrap>:last-child{margin-bottom:0} /* 区切り線から次の見出しまでを、担当授業の欄と同じ広さにそろえる */
 main>section:not(:first-of-type){border-top:1px solid var(--line)}
-section h2{display:inline-block;font-size:clamp(24px,3.2vw,29px);font-weight:700;color:var(--ink);margin-bottom:30px;letter-spacing:.08em;border:2px solid var(--ink);border-radius:12px;padding:4px 18px 5px}
-.lace{position:relative;font-size:19px;font-weight:700;color:var(--ink);padding-bottom:13px;margin-bottom:12px}
-.lace::after{content:"";opacity:.42;position:absolute;left:0;bottom:0;height:9px;width:100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cg fill='none' stroke='%231E3A6E' stroke-width='1.15'%3E%3Cpath d='M0 1H14'/%3E%3Cpath d='M0 1A7 6.5 0 0 0 14 1'/%3E%3Ccircle cx='7' cy='4' r='1.5'/%3E%3C/g%3E%3C/svg%3E") left bottom/14px 9px repeat-x;transition:width 1.2s cubic-bezier(.3,.7,.3,1)}
-.js .lace::after{width:0}.js .lace.in::after{width:100%}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lace::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cg fill='none' stroke='%23b9cbed' stroke-width='1.15'%3E%3Cpath d='M0 1H14'/%3E%3Cpath d='M0 1A7 6.5 0 0 0 14 1'/%3E%3Ccircle cx='7' cy='4' r='1.5'/%3E%3C/g%3E%3C/svg%3E")}}
-:root[data-theme=dark] .lace::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cg fill='none' stroke='%23b9cbed' stroke-width='1.15'%3E%3Cpath d='M0 1H14'/%3E%3Cpath d='M0 1A7 6.5 0 0 0 14 1'/%3E%3Ccircle cx='7' cy='4' r='1.5'/%3E%3C/g%3E%3C/svg%3E")}
+/* 欄の見出し：画面の左端から、撚りのある紺の毛糸が字の下を通り、字の終わりでくるりと輪を作って止まる(糸は JS で描く)。画面に入ると左から伸びる */
+section h2{position:relative;display:inline-block;font-size:clamp(21px,2.6vw,25px);font-weight:700;color:var(--ink);margin-bottom:34px;letter-spacing:.08em;padding-bottom:16px}
+.hy{position:absolute;bottom:0;height:34px;overflow:visible;pointer-events:none;clip-path:inset(-24px 100% -24px 0);transition:clip-path 1.6s cubic-bezier(.3,.7,.3,1)}
+section h2.in .hy{clip-path:inset(-24px 0 -24px 0)}
+.hy path{fill:none}.hy .core{stroke:var(--kn);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* 小見出し：同じ撚り毛糸を、字の下に短く置くだけ(斜めの縞で撚りを表す)。画面に入ると左から伸びる */
+.lace{position:relative;font-size:17px;font-weight:700;color:var(--ink);padding-bottom:12px;margin-bottom:12px}
+/* 小見出しの赤い毛糸(JS で描く)：画面の左端から引き出され、字の頭の下で端がくるっと巻く */
+.hy.hy3{height:28px}
+.hy.hy3 .core{stroke:var(--kr);stroke-width:2.2}
+.lace.in .hy{clip-path:inset(-24px 0 -24px 0)}
 .intro{max-width:44em}
+/* 研究の欄は見出しを画面に出さない(問いから始める)。読み上げとメニューのために見出しの要素は残す */
+section h2.sr{border:0;padding:0;margin:0}
 /* 研究の問いは、スマホでは「関係を」の後で改行する(広い画面では1行) */
 .lead br.sp{display:none}@media(max-width:600px){.lead br.sp{display:inline}}@media(max-width:350px){#research .lead{font-size:18.5px}}
 /* 研究の問いと説明のあとを広めに空けて、問いを際立たせる(手がかりの一覧は少し下から) */
-#research .intro{margin-bottom:clamp(38px,5vw,58px)}
+#research .intro{margin-bottom:clamp(54px,7vw,84px)} /* 12-16 17:07 著者「手がかりをもう少し下げて」(以前は clamp(38px,5vw,58px)) */
 .rs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(28px,5vw,64px);align-items:start}
 .nw{font-style:normal;white-space:nowrap;display:inline-block}
 
@@ -251,7 +264,7 @@ section h2{display:inline-block;font-size:clamp(24px,3.2vw,29px);font-weight:700
 </style>
 <main>
 <section id="research"><div class="wrap">
-  <h2>研究</h2>
+  <h2 class="sr">研究</h2>
   <div class="intro">
       <p class="lead">人々は、建築とどのような関係を<br class="sp">結んできたのでしょうか。</p>
       <p>使う人も住む人も、建築の歴史の重要な担い手です。生活者を可視化する近現代建築史を、北欧の国ノルウェーを対象地として研究しています。</p>
@@ -278,10 +291,10 @@ section h2{display:inline-block;font-size:clamp(24px,3.2vw,29px);font-weight:700
 ol.list{list-style:none;padding:0;margin:0}
 /* 罫線はやめて箇条書きに。年(とラベル)の列と項目の列の間に、紺の短い縦線「｜」を置く。
    年の列の幅は全部の一覧で同じ92px(「2026年12月〜」が1行に入る幅)(ラベルは縦に積み、期間は〜の後で折り返す)。縦線の位置がどの欄でもそろう */
-.list li{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);gap:2px 25px;padding:11px 0}
+.list li{position:relative;display:grid;grid-template-columns:92px minmax(0,1fr);gap:2px 25px;padding:17px 0} /* 広い画面の項目の間は上下17pxずつ(計34px)。幅520px以下は下の指定で15pxずつ */
 .list li>div+div{position:relative}
-.list li>div+div::before{content:"";position:absolute;left:-13.5px;top:5.5px;width:2px;height:16px;border-radius:1px;background:var(--kn);opacity:.75}
-.list time{color:var(--sub);font-size:14.5px;line-height:27px;font-variant-numeric:tabular-nums}
+/* 縦線「｜」は外した(12-16、著者「うるさい」) */
+.list time{color:var(--sub);font-size:14px;line-height:27px;font-variant-numeric:tabular-nums}
 /* 業績の種類のラベル：日付の下に、細い線の四角で囲んだ小さな字で並べる。査読ありだけ紺の線 */
 .list .tags{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:4px}
 .list .tag{display:inline-block;border:1px solid color-mix(in srgb,var(--sub) 45%,transparent);border-radius:2px;font-size:12px;line-height:18px;padding:0 5px;color:var(--sub);white-space:nowrap}
@@ -290,11 +303,11 @@ ol.list{list-style:none;padding:0;margin:0}
 @media(max-width:520px){.list .when{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}.list .tags{margin-top:0;flex-direction:row;align-items:center}}
 .list li>div{line-height:27px}
 .list .t{font-weight:600}
-.list .m{display:block;color:var(--sub);font-size:14.5px;line-height:23px;margin-top:6px}
+.list .m{display:block;color:var(--sub);font-size:14px;line-height:23px;margin-top:6px}
 .list .prize{color:var(--red);font-size:13.5px;margin-left:8px;white-space:nowrap}
 /* 幅520px以下：年を上、項目を下に。縦線は左に置き、年と項目の1行目にまたがる */
 /* 項目の中は詰め(年22px・題25px・補足21pxの行、間2〜3px)、項目の間は上下15pxずつ(計30px)でゆったり */
-@media(max-width:520px){.list li{display:block;padding:15px 0 15px 15px}.list li>div+div{margin-top:1px;line-height:25px}.list li>div+div::before{display:none}.list time{line-height:22px}.list .m{margin-top:3px;line-height:21px}.list li::before{content:"";position:absolute;left:0;top:20px;width:2px;height:40px;border-radius:1px;background:var(--kn);opacity:.75}}
+@media(max-width:520px){.list li{display:block;padding:15px 0}.list li>div+div{margin-top:1px;line-height:25px}.list time{line-height:22px}.list .m{margin-top:3px;line-height:21px}}
 </style>
 <section id="works"><div class="wrap">
   <h2>業績</h2>
@@ -588,7 +601,7 @@ const wig=(hx,hy,tx,ty,offs)=>{const dx=tx-hx,dy=ty-hy,D=Math.hypot(dx,dy),ux=dx
     d+=` C${f(p1[0]+(p2[0]-p0[0])/6)} ${f(p1[1]+(p2[1]-p0[1])/6)} ${f(p2[0]-(p3[0]-p1[0])/6)} ${f(p2[1]-(p3[1]-p1[1])/6)} ${f(p2[0])} ${f(p2[1])}`}
   return d};
 const nisse=([a,k])=>{const n=N3[k],R=n.R||314,cx=R*Math.cos(a),cy=R*Math.sin(a),ox=cx-6*px,oy=cy-8.5*px;
-  const hx=n.ys?ox+n.ys[0]*px:n.loop?ox+1.5*px:cx,hy=n.ys?oy+n.ys[1]*px:n.loop?oy+10.5*px:oy+12*px,tx=272*Math.cos(a),ty=272*Math.sin(a);
+  const hx=n.ys?ox+n.ys[0]*px:n.loop?ox+1.5*px:cx,hy=n.ys?oy+n.ys[1]*px:n.loop?oy+10.5*px:oy+12*px,te=n.loop?250:272,tx=te*Math.cos(a),ty=te*Math.sin(a); /* 考えるニッセの糸は、柄の紺の帯の上まで届かせる(太い糸では柄の手前で切れて見えた) */
   /* 絡まったニッセの毛糸は、まっすぐ柄へ行かず、無造作にうねって伸びる */
   const messy=()=>{const dx=tx-hx,dy=ty-hy,D=Math.hypot(dx,dy),ux=dx/D,uy=dy/D,vx=-uy,vy=ux;
     const P=[[0,0],[.22,10],[.5,-7],[.78,5],[1,0]].map(([t,o])=>[hx+ux*t*D+vx*o,hy+uy*t*D+vy*o]);
@@ -599,14 +612,44 @@ const nisse=([a,k])=>{const n=N3[k],R=n.R||314,cx=R*Math.cos(a),cy=R*Math.sin(a)
   const away=!n.away?'':(()=>{const [ax,ay,dir]=n.away,sx=ox+ax*px,sy=oy+ay*px,ex=dir==='up'?sx+26:-24,ey=dir==='up'?-24:sy+30;
     return `<path class="yarn away" d="${wig(sx,sy,ex,ey,[[.2,-9],[.45,11],[.7,-7],[.88,6]])}"/>`})();
   const yarn=away+(!n.yarn?'':n.messy?messy():`${n.loop?(l=>`<path class="yarn navy" transform="${l.tf}" d="${l.d}"/>`)(loopYarn(hx,hy,tx,ty)):`<path class="yarn" d="M${hx} ${hy} Q${(hx+tx)/2-8} ${(hy+ty)/2+10} ${tx} ${ty}"/>`}`);
-  const ball=n.ball?`<path class="yarn navy" d="M${12.3*px} ${13.4*px} Q${15.5*px} ${19.8*px} ${20.6*px} ${18.2*px}"/><g id="yball">${draw(ballArt,16,20)}</g>`:'';
+  const ball=n.ball?`<path class="yarn navy" d="M${9.4*px} ${13.6*px} Q${15.5*px} ${20.6*px} ${20.6*px} ${18.2*px}"/><g id="yball">${draw(ballArt,16,20)}</g>`:'';
 
   return `<g class="ni ${k}">${yarn}<g transform="translate(${ox} ${oy})">${ball}<g class="pop"><rect class="hit" x="${-3*px}" y="${-8*px}" width="${(n.hitW||19)*px}" height="${26*px}"/>${n.mark}<g class="fig"><g class="hat">${draw(n.hat,0,0)}</g>${draw(n.body,6,0)}${n.tangle?tangle:''}<g class="nd">${n.nd}</g></g></g></g></g>`};
+/* 毛糸は、点線(縫い目に見える)ではなく、撚りの見える太い糸として描く。
+   芯の線に、斜めの撚り目(明るい線と、半目ずらした影の線)を一定の間隔で重ね、ところどころ毛羽を飛び出させる。ph をずらすと撚り目が糸に沿って流れる */
+const yarnify=(p,w,c,ph=0,o)=>{o=p._o||(p._o=o||{});p._w=w; /* o: fd=毛羽の多さ, fl=長さ, zo=毛羽の濃さ, zw=太さ, fo=けば立ちの濃さ */
+  if(!p._ply){const fz=document.createElementNS('http://www.w3.org/2000/svg','path');fz.setAttribute('class',`ply f p${c}`);fz.setAttribute('stroke-width',(w*1.45).toFixed(2));{const t=p.getAttribute('transform');if(t)fz.setAttribute('transform',t)}p.before(fz);p._fz=fz;let last=p;p._ply=['s','h','z'].map(k=>{const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('class',`ply ${k} p${c}`);
+    const t=p.getAttribute('transform');if(t)e.setAttribute('transform',t);e.setAttribute('stroke-width',(w*({s:.3,h:.32,z:o.zw||.2}[k])).toFixed(2));last.after(e);last=e;return e});if(o.zo)p._ply[2].style.opacity=o.zo;if(o.fo)fz.style.opacity=o.fo}
+  p._ply.forEach((e,i)=>e.setAttribute('stroke-width',(w*[.3,.32,o.zw||.2][i]).toFixed(2)));p._fz.setAttribute('stroke-width',(w*1.45).toFixed(2)); /* 太さが変わったときも合わせる */
+  p._c=c;const L=p.getAttribute('d')?p.getTotalLength():0;if(!L){p._ply.forEach(e=>e.removeAttribute('d'));p._fz.removeAttribute('d');return}
+  if(!ph)p._fz.setAttribute('d',p.getAttribute('d')); /* 糸の周りの淡いけば立ち */
+  const st=w*1.3,h=w*.5,k=w*.5*(o.flip?-1:1),f=v=>v.toFixed(2),P=s=>p.getPointAtLength(Math.max(0,Math.min(L,s)));let H='',S='',Z='';
+  const at=s=>{const a=P(s),b=P(s+.6),o=P(s-.6);let tx=b.x-o.x,ty=b.y-o.y;const m=Math.hypot(tx,ty)||1;return [a.x,a.y,tx/m,ty/m]};
+  const seg=(x,y,tx,ty,r)=>{const nx=-ty,ny=tx;return `M${f(x+nx*h*r-tx*k*r)} ${f(y+ny*h*r-ty*k*r)}L${f(x-nx*h*r+tx*k*r)} ${f(y-ny*h*r+ty*k*r)}`};
+  for(let s=((ph%st)+st)%st;s<L;s+=st){const [x,y,tx,ty]=at(s);H+=seg(x,y,tx,ty,.78);S+=seg(x+tx*st*.48,y+ty*st*.48,tx,ty,.72)}
+  p._ply[0].setAttribute('d',S);p._ply[1].setAttribute('d',H);
+  if(!ph){for(let s=w*1.5;s<L-w;s+=w*1.9/(o.fd||1)){const r=Math.abs(Math.sin(s*12.9898+w*7.1)*43758.5)%1;if(r<(o.fd?.38:.62))continue;
+    const [x,y,tx,ty]=at(s),sd=r>.75?1:-1,nx=-ty*sd,ny=tx*sd,len=w*(.28+((r*7)%1)*.38)*(o.fl||1),lean=((r*13)%1-.5)*w*.9,bx=x+nx*h*.85,by=y+ny*h*.85;
+    Z+=`M${f(bx)} ${f(by)}Q${f(bx+nx*len*.6+tx*lean*.3)} ${f(by+ny*len*.6+ty*lean*.3)} ${f(bx+nx*len+tx*lean)} ${f(by+ny*len+ty*lean)}`}
+   p._ply[2].setAttribute('d',Z)}};
 document.getElementById('y1').innerHTML=cells+[[.3,'panic'],[Math.PI/4,'think'],[Math.PI/2-.3,'joy']].map(nisse).join('');
+/* 焦るニッセに巻きついた糸も撚り糸にし、毛羽を多く長めに立たせる(体の後ろへ回る所は濃い赤) */
+for(const t of document.querySelectorAll('#y1 .panic .tw'))yarnify(t,2.7,t.classList.contains('back')?'b':'r',0,{fd:4.5,fl:.85,zo:.5,zw:.12,fo:.2,flip:1});
+document.querySelectorAll('#y1 .panic .tw-h').forEach(e=>e.remove());
+/* ニッセの毛糸も撚り糸に。触れているニッセの毛糸だけ、撚り目が糸に沿って流れる(手繰り寄せている感じ) */
+{const nis=[...document.querySelectorAll('#y1 .ni')].map(g=>({g,ys:[...g.querySelectorAll('.yarn,.tw'),...(g.classList.contains('think')?[document.querySelector('#trail>path')]:[])] /* 考えるニッセに触れると、毛糸玉から左端へ伸びる糸も一緒に撚り目が流れる */,ph:0}));
+ /* 柄は左右反転してあるので、撚り目の向きも反転して(flip)、画面ではほかの毛糸と同じ向きに見せる */
+ nis.forEach(o=>o.ys.forEach(p=>p._ply||!p.closest('#y1')||yarnify(p,2.6,p.classList.contains('navy')?'n':'r',0,{flip:1})));
+ let raf=0,last=0;const still=matchMedia('(prefers-reduced-motion: reduce)');
+ const tick=now=>{const dt=Math.min(.05,(now-(last||now))/1000);last=now;let any=0;
+   for(const o of nis)if(o.g.matches(':hover')||o.g.classList.contains('on')){any=1;o.ph+=dt*11;o.ys.forEach(p=>yarnify(p,p._w,p._c,o.ph))}
+   raf=any?requestAnimationFrame(tick):0;if(!raf)last=0};
+ const go=()=>{if(!raf&&!still.matches)raf=requestAnimationFrame(tick)};
+ nis.forEach(o=>{o.g.addEventListener('pointerenter',go);o.g.addEventListener('click',()=>setTimeout(go))});}
 /* 毛糸玉からほどけた糸が、名前と所属の下を、画面の左端までふにゃふにゃと横切る */
 {const hd=document.querySelector('header'),tp=document.getElementById('trail').firstElementChild,ball=document.getElementById('yball');
  const seed=[.62,.18,.91,.37,.74,.05,.48,.86,.29,.67,.12,.55,.95,.33,.79,.22];
- const lay=()=>{const H=hd.getBoundingClientRect(),b=ball.getBoundingClientRect();if(!b.width){tp.removeAttribute('d');return}
+ const lay=()=>{const H=hd.getBoundingClientRect(),b=ball.getBoundingClientRect();if(!b.width){tp.removeAttribute('d');yarnify(tp,3,'n');return}
   const aff=document.querySelector('.aff').getBoundingClientRect(),nav=hd.querySelector('nav').getBoundingClientRect();
   const bx=b.left-H.left+b.width*.25,by=b.top-H.top+b.height*.7,lo=aff.bottom-H.top+18,hi=Math.max(lo,nav.top-H.top-16);
   const pts=[[bx,by]];let x=bx,i=0;
@@ -618,12 +661,39 @@ document.getElementById('y1').innerHTML=cells+[[.3,'panic'],[Math.PI/4,'think'],
   let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
   for(let k=0;k<pts.length-1;k++){const p0=pts[k-1]||pts[k],p1=pts[k],p2=pts[k+1],p3=pts[k+2]||p2;
     d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
-  tp.setAttribute('d',d)};
+  tp.setAttribute('d',d);const w=+(2.6*document.getElementById('y1').getBoundingClientRect().width/360).toFixed(2);tp.style.strokeWidth=w+'px';yarnify(tp,w,'n')}; /* 柄へ伸びる毛糸と同じ太さ(柄の拡大率を掛ける) */
  lay();addEventListener('resize',lay);document.fonts&&document.fonts.ready.then(lay);}
 /* 見出し2が画面に入ったら、レース編みの下線を左から右へ伸ばす */
 document.documentElement.classList.add('js');
 const laceObs='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');laceObs.unobserve(e.target)}},{rootMargin:'0px 0px -12% 0px'}):null;
 for(const h of document.querySelectorAll('.lace'))laceObs?laceObs.observe(h):h.classList.add('in');
+/* 見出しの毛糸。どちらも画面の左端の外から、不規則にうねって(無造作に)伸びる。
+   欄の見出し：紺の毛糸が字の下を通り、字の終わりの少し先でくるりと輪を作って、短い端で止まる
+   小見出し：赤い毛糸が引き出され、字の終わりの先でふにゃふにゃと揺れて止まる(輪も巻きも作らない) */
+{const NS='http://www.w3.org/2000/svg',f=v=>v.toFixed(1);
+ /* 見出しの字そのものの幅(小見出しは最小幅 8em の箱なので、箱ではなく字を測る) */
+ const tw=h=>{const r=document.createRange(),s=h.querySelector('.hy');r.setStart(h,0);s?r.setEndBefore(s):r.setEnd(h,h.childNodes.length);return Math.round(r.getBoundingClientRect().width)};
+ const rnd=n=>{let x=(n*7919+17)%233280;return()=>(x=(x*9301+49297)%233280)/233280};
+ const cat=P=>{let d=`M${f(P[0][0])} ${f(P[0][1])}`;for(let k=0;k<P.length-1;k++){const p0=P[k-1]||P[k],p1=P[k],p2=P[k+1],p3=P[k+2]||p2;
+   d+=` C${f(p1[0]+(p2[0]-p0[0])/6)} ${f(p1[1]+(p2[1]-p0[1])/6)} ${f(p2[0]-(p3[0]-p1[0])/6)} ${f(p2[1]-(p3[1]-p1[1])/6)} ${f(p2[0])} ${f(p2[1])}`}return d};
+ /* x0からx1まで、間隔も高さも不揃いな点を並べる(終わりは高さyにそろえる) */
+ const wob=(r,x0,x1,y,amp,gap)=>{const A=x=>typeof amp=='function'?amp(x):amp,D=x=>{const a=A(x);return a<0?r()*-a:(r()*2-1)*a} /* 振れ幅が負の所は下側にだけ揺らす(字に触れない) */,P=[[x0,y+D(x0)]];let x=x0+gap*(.5+r()*.8);while(x<x1-gap*.45){P.push([x,y+D(x)]);x+=gap*(.55+r()*.9)}P.push([x1,y]);return P};
+ const mk=(h,cls)=>{const s=document.createElementNS(NS,'svg');s.setAttribute('class',cls);s.setAttribute('aria-hidden','true');s.innerHTML='<path class="core"/>';h.append(s);return h};
+ const heads=[...document.querySelectorAll('main section h2:not(.sr)')].map(h=>mk(h,'hy')),subs=[...document.querySelectorAll('.lace')].map(h=>mk(h,'hy hy3'));
+ const layH=()=>{
+  heads.forEach((h,i)=>{const s=h.querySelector('.hy'),p=s.querySelector('.core'),L=Math.round(h.getBoundingClientRect().left+8),W=L+tw(h)+50,A=W-28,y=26,r=rnd(i+3);
+   s.style.left=-L+'px';s.style.width=W+'px';s.setAttribute('viewBox',`0 0 ${W} 34`);
+   /* 字のない左の余白では大きくうねらせ、字の下では控えめに(字に触れないように) */
+   p.setAttribute('d',cat(wob(r,-6,A-16,y,x=>x<L-24?11:-6,26))+` Q${A-5} ${y+1} ${A} ${y} A7.5 7.5 0 0 0 ${A} ${y-15} A7.5 7.5 0 0 0 ${A+3} ${y+1} Q${A+9} ${y+5} ${A+15} ${y+2} T${W-3} ${y+1}`);
+   yarnify(p,2.6,'n')});
+  subs.forEach((h,i)=>{const s=h.querySelector('.hy'),p=s.querySelector('.core'),L=Math.round(h.getBoundingClientRect().left+8),E=L+tw(h)+2,W=E+46,y=19,r=rnd(i+41);
+   s.style.left=-L+'px';s.style.width=W+'px';s.setAttribute('viewBox',`0 0 ${W} 28`);
+   /* 赤い糸は、左の余白でたるんで大きく垂れ下がり(紺の糸の細かなうねりと形を変える)、字の下ではほぼ平らに */
+   const P=[[-6,y-5]];let x=-6,k=0;while(x<L-120){x+=90+r()*70;P.push([Math.min(x,L-40),y+(k++%2?-2:7)+(r()-.5)*3])}P.push([L-6,y+2]);for(let u=L+12+r()*8;u<E-14;u+=18+r()*10)P.push([u,y+1.5+r()*5]);P.push([E,y],[E+11,y-3.4],[E+23,y+3.2],[E+34,y-1.2],[E+42,y+1.6]); /* 右端は、だんだん小さくふにゃふにゃと揺れて止まる */
+   p.setAttribute('d',cat(P)); /* 端は巻かず、そのままふっと止める */
+   yarnify(p,2.2,'r')})};
+ layH();addEventListener('resize',layH);document.fonts&&document.fonts.ready.then(layH);
+ for(const h of heads)laceObs?laceObs.observe(h):h.classList.add('in');}
 /* 写真の左下の焚き火：三脚に吊るした鍋から湯気が立ち、炎がゆらぐ */
 {const u=3.4,fc={Y:'#f6c945',O:'#ee8a2c',R:'#c9372c',K:'#2b2f38',B:'#6b4226',L:'#c89a63'};
  const dr=(rows,y0,x0)=>rows.map((r,j)=>[...r].map((k,i)=>fc[k]?`<rect x="${((x0+i)*u).toFixed(1)}" y="${((y0+j)*u).toFixed(1)}" width="${u}" height="${u}" fill="${fc[k]}"/>`:'').join('')).join('');
@@ -665,9 +735,10 @@ document.getElementById('y2').innerHTML=cells;
  const eye=c=>`<rect class="eye" x="${(x0+c)*px}" y="${(y0+10)*px}" width="${px}" height="${px}" fill="#1b2233"/>`;
  /* 上の糸：画面の上の端の向こうから手元まで。少しだけ撚れた線 */
  let d=`M${hx} -700`;for(let y=-700;y<hy;y+=14)d+=` Q${hx+(y/14%2?1.4:-1.4)} ${y+7} ${hx} ${Math.min(y+14,hy)}`;
- svg.innerHTML=`<path class="yr" d="${d}"/><path class="yr-h" d="${d}"/>`+
-  `<g class="bod"><path class="yr tail"/><path class="yr-h tail"/><g class="tag"><rect x="-15" y="0" width="30" height="13.5" rx="2.5"/><text x="0.8" y="10.4" text-anchor="middle">TOP</text></g>`+
+ svg.innerHTML=`<path class="yr up" d="${d}"/>`+
+  `<g class="bod"><path class="yr tail"/><g class="tag"><rect x="-15" y="0" width="30" height="13.5" rx="2.5"/><text x="0.8" y="10.4" text-anchor="middle">TOP</text></g>`+
   `<g class="fig">${draw(up,y0,x0)}${eye(3)}${eye(8)}<g class="legs">${draw(legs,y0+up.length,x0)}</g></g></g>`;
+ yarnify(svg.querySelector('.up'),2.4,'r'); /* ぶら下がる糸も、ヘッダーや見出しと同じ撚り毛糸に */
  const bod=svg.querySelector('.bod'),tails=svg.querySelectorAll('.tail'),tag=svg.querySelector('.tag'),eyes=svg.querySelectorAll('.eye'),lg=svg.querySelector('.legs');
  const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  /* 振り子：th＝糸の傾き、ph＝手元を軸にした体の傾き、dg＝垂れた糸の遅れ */
@@ -682,7 +753,7 @@ document.getElementById('y2').innerHTML=cells;
   let p=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)} L${pts[1][0].toFixed(1)} ${pts[1][1].toFixed(1)}`;
   for(let k=1;k<pts.length-1;k++){const p0=pts[k-1],p1=pts[k],p2=pts[k+1],p3=pts[k+2]||p2;
    p+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
-  tails.forEach(e=>e.setAttribute('d',p));
+  tails.forEach(e=>{e.setAttribute('d',p);yarnify(e,2.4,'r')});
   const e=pts[pts.length-1],q=pts[pts.length-2],ta=Math.atan2(e[0]-q[0],e[1]-q[1])*-180/Math.PI;
   tag.setAttribute('transform',`translate(${e[0].toFixed(1)} ${e[1].toFixed(1)}) rotate(${(ta*.8).toFixed(1)}) translate(0 -1.8)`);
   /* 勢いよく揺れると、目をぎゅっとつぶって足をばたつかせる */
