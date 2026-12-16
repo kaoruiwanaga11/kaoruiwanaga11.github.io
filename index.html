@@ -637,6 +637,29 @@ const nisse=([a,k])=>{const n=N3[k],R=n.R||314,cx=R*Math.cos(a),cy=R*Math.sin(a)
   return `<g class="ni ${k}">${yarn}<g transform="translate(${ox} ${oy})">${ball}<g class="pop"><rect class="hit" x="${-3*px}" y="${-8*px}" width="${(n.hitW||19)*px}" height="${26*px}"/>${n.mark}<g class="fig"><g class="hat">${draw(n.hat,0,0)}</g>${draw(n.body,6,0)}${n.tangle?tangle:''}<g class="nd">${n.nd}</g></g></g></g></g>`};
 /* 毛糸は、点線(縫い目に見える)ではなく、撚りの見える太い糸として描く。
    芯の線に、斜めの撚り目(明るい線と、半目ずらした影の線)を一定の間隔で重ね、ところどころ毛羽を飛び出させる。ph をずらすと撚り目が糸に沿って流れる */
+/* 糸を一本の線につなぐ：まばらな点を Catmull-Rom で約2pxおきに細かくたどり(crDense)、
+   途中でハートの形にくるりと回し(heartAt。下の先端で糸が交差して先へ続く)、全体をらして(smooth)つなぎ目を消す */
+const crDense=(P,step=2)=>{const out=[];for(let k=0;k<P.length-1;k++){const p0=P[k-1]||P[k],p1=P[k],p2=P[k+1],p3=P[k+2]||p2,n=Math.max(2,Math.ceil(Math.hypot(p2[0]-p1[0],p2[1]-p1[1])/step));
+  for(let j=0;j<n;j++){const t=j/n,t2=t*t,t3=t2*t;out.push([0,1].map(a=>.5*(2*p1[a]+(-p0[a]+p2[a])*t+(2*p0[a]-5*p1[a]+4*p2[a]-p3[a])*t2+(-p0[a]+3*p1[a]-3*p2[a]+p3[a])*t3)))}}out.push(P[P.length-1]);return out};
+/* 毛糸で作ったような、無造作で不完全なハート：左右のふくらみを不揃いにし、少し傾け、ゆるくゆがませ、
+   上のくぼみは浅く、戻ってくる糸は先端から少しずれて交差する。sd でハートごとに癖を変える */
+const heartAt=(D,tipX,dir,k,minY,sd=1,off=5)=>{const i=D.findIndex((p,j)=>j&&(p[0]-tipX)*dir>=0);if(i<1)return D;let ty=D[i][1];if(minY!=null)k=Math.max(.7,Math.min(k,(ty-minY)/30));
+  ty+=off*k; /* 交差する所は、伸びてくる糸より少し下にずらす */
+  const a=-.26*dir*(.6+.4*Math.sin(sd*7.1)),ca=Math.cos(a),sa=Math.sin(a),H=[],n=Math.ceil(170*k),w1=t=>Math.sin(3*t+sd)-Math.sin(3*Math.PI+sd),w2=t=>Math.sin(2*t+sd*1.7)-Math.sin(2*Math.PI+sd*1.7);
+  for(let j=0;j<=n;j++){const u=j/n,t=Math.PI+2*Math.PI*u,s=Math.sin(t),sx=1.01+.17*Math.cos(Math.PI*u),sy=.99+.12*Math.cos(Math.PI*u);
+    /* 上のくぼみは深めに(ハートと分かるように)、ゆがみと不揃いは強めに */
+    const hx=-dir*16*s*s*s*sx+2.2*w1(t)+dir*4.5*u,hy=-(13*Math.cos(t)-6.5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)+18.5)*sy+1.8*w2(t)-2.4*u;
+    H.push([tipX+k*(hx*ca-hy*sa),ty+k*(hx*sa+hy*ca)])}
+  /* ハートの手前と後ろは、糸の向きとハートの向きをそろえたベジェ曲線でつなぐ(つなぎ目でカクッと曲がらないように) */
+  const un=(p,q)=>{const x=q[0]-p[0],y=q[1]-p[1],m=Math.hypot(x,y)||1;return [x/m,y/m]},
+    bez=(A,ta,B,tb)=>{const L=Math.hypot(B[0]-A[0],B[1]-A[1]),c1=[A[0]+ta[0]*L*.42,A[1]+ta[1]*L*.42],c2=[B[0]-tb[0]*L*.42,B[1]-tb[1]*L*.42],m=Math.max(4,Math.ceil(L/1.5)),o=[];
+      for(let j=1;j<m;j++){const t=j/m,v=1-t;o.push([0,1].map(a=>v*v*v*A[a]+3*v*v*t*c1[a]+3*v*t*t*c2[a]+t*t*t*B[a]))}return o};
+  const Lin=24*k+12,Lout=30*k+12,ia=D.findIndex(p=>(p[0]-(tipX-dir*Lin))*dir>=0),ib=D.findIndex(p=>(p[0]-(tipX+dir*Lout))*dir>=0);
+  if(ia<2||ib<0||ib>=D.length-1)return D.slice(0,i).concat(H,D.slice(i));
+  const A=D[ia-1],B=D[ib],n2=H.length-1;
+  return D.slice(0,ia).concat(bez(A,un(D[ia-2],A),H[0],un(H[0],H[3])),H,bez(H[n2],un(H[n2-3],H[n2]),B,un(B,D[ib+1])),D.slice(ib))};
+const smooth=(D,r=4)=>D.map((p,i)=>{if(i<r||i>=D.length-r)return p;let x=0,y=0;for(let j=-r;j<=r;j++){x+=D[i+j][0];y+=D[i+j][1]}return [x/(2*r+1),y/(2*r+1)]});
+const poly=D=>'M'+D.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
 const yarnify=(p,w,c,ph=0,o)=>{o=p._o||(p._o=o||{});p._w=w; /* o: fd=毛羽の多さ, fl=長さ, zo=毛羽の濃さ, zw=太さ, fo=けば立ちの濃さ */
   if(!p._ply){const fz=document.createElementNS('http://www.w3.org/2000/svg','path');fz.setAttribute('class',`ply f p${c}`);fz.setAttribute('stroke-width',(w*1.45).toFixed(2));{const t=p.getAttribute('transform');if(t)fz.setAttribute('transform',t)}p.before(fz);p._fz=fz;let last=p;p._ply=['s','h','z'].map(k=>{const e=document.createElementNS('http://www.w3.org/2000/svg','path');e.setAttribute('class',`ply ${k} p${c}`);
     const t=p.getAttribute('transform');if(t)e.setAttribute('transform',t);e.setAttribute('stroke-width',(w*({s:.3,h:.32,z:o.zw||.2}[k])).toFixed(2));last.after(e);last=e;return e});if(o.zo)p._ply[2].style.opacity=o.zo;if(o.fo)fz.style.opacity=o.fo}
@@ -657,7 +680,7 @@ document.getElementById('y1').innerHTML=cells+[[.3,'panic'],[Math.PI/4,'think'],
 for(const t of document.querySelectorAll('#y1 .panic .tw'))yarnify(t,2.7,t.classList.contains('back')?'b':'r',0,{fd:4.5,fl:.85,zo:.5,zw:.12,fo:.2,flip:1});
 document.querySelectorAll('#y1 .panic .tw-h').forEach(e=>e.remove());
 /* ニッセの毛糸も撚り糸に。触れているニッセの毛糸だけ、撚り目が糸に沿って流れる(手繰り寄せている感じ) */
-{const nis=[...document.querySelectorAll('#y1 .ni')].map(g=>({g,ys:[...g.querySelectorAll('.yarn,.tw'),...(g.classList.contains('think')?[document.querySelector('#trail>path')]:[])] /* 考えるニッセに触れると、毛糸玉から左端へ伸びる糸も一緒に撚り目が流れる */,ph:0}));
+{const nis=[...document.querySelectorAll('#y1 .ni')].map(g=>({g,ys:[...g.querySelectorAll('.yarn,.tw')] /* ヘッダーの長い糸は毎コマ描き直すと重く、動きがカクつくので含めない */,ph:0}));
  /* 柄は左右反転してあるので、撚り目の向きも反転して(flip)、画面ではほかの毛糸と同じ向きに見せる */
  nis.forEach(o=>o.ys.forEach(p=>p._ply||!p.closest('#y1')||yarnify(p,2.6,p.classList.contains('navy')?'n':'r',0,{flip:1})));
  let raf=0,last=0;const still=matchMedia('(prefers-reduced-motion: reduce)');
@@ -672,17 +695,17 @@ document.querySelectorAll('#y1 .panic .tw-h').forEach(e=>e.remove());
  const lay=()=>{const H=hd.getBoundingClientRect(),b=ball.getBoundingClientRect();if(!b.width){tp.removeAttribute('d');yarnify(tp,3,'n');return}
   const aff=document.querySelector('.aff').getBoundingClientRect(),nav=hd.querySelector('nav').getBoundingClientRect();
   const bx=b.left-H.left+b.width*.25,by=b.top-H.top+b.height*.7,lo=aff.bottom-H.top+18,hi=Math.max(lo,nav.top-H.top-16);
-  const pts=[[bx,by]];let x=bx,i=0;
+  const pts=[[bx,by]];let x=bx,i=0,tip=null;
   /* 見出しの糸と同じく、ほぼ等間隔の点を上・下と交互に振って、ゆったりふんわりうねらせる */
   while(x>-30){const r=seed[i%seed.length],r2=seed[(i+5)%seed.length];x-=78+r*75;
     const mid=(lo+hi)/2,amp=Math.min(hi-lo,40)/2,y=Math.min(hi,Math.max(lo,mid+(i%2?1:-1)*amp*(.3+.7*r2)));pts.push([x,y]);
-    if(i===3&&x>140){const sc=Math.min(1,(y-lo+8)/24);[[-10,-3],[-17,-11],[-14,-21],[-5,-24],[2,-17],[-3,-7],[-14,-1]].forEach(([dx,dy])=>pts.push([x+dx,y+dy*sc]));x-=14} /* 途中で一度、なめらかな輪を作ってくるりと絡まる */
+     /* 途中で一度、なめらかな輪を作ってくるりと絡まる */
     i++}
   /* 点を通るなめらかな線（Catmull-Rom を3次ベジェに直す） */
   let d=`M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
   for(let k=0;k<pts.length-1;k++){const p0=pts[k-1]||pts[k],p1=pts[k],p2=pts[k+1],p3=pts[k+2]||p2;
     d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`}
-  tp.setAttribute('d',d);const w=+(2.6*document.getElementById('y1').getBoundingClientRect().width/360).toFixed(2);tp.style.strokeWidth=w+'px';yarnify(tp,w,'n')}; /* 柄へ伸びる毛糸と同じ太さ(柄の拡大率を掛ける) */
+  tp.setAttribute('d',poly(smooth(crDense(pts))));const w= /* 輪やハートは作らず、ゆったりうねる1本の糸(12-16 20:23 著者) */+(2.6*document.getElementById('y1').getBoundingClientRect().width/360).toFixed(2);tp.style.strokeWidth=w+'px';yarnify(tp,w,'n')}; /* 柄へ伸びる毛糸と同じ太さ(柄の拡大率を掛ける) */
  lay();addEventListener('resize',lay);document.fonts&&document.fonts.ready.then(lay);}
 /* 見出し2が画面に入ったら、レース編みの下線を左から右へ伸ばす */
 document.documentElement.classList.add('js');
@@ -716,10 +739,10 @@ for(const h of document.querySelectorAll('.lace'))laceObs?laceObs.observe(h):h.c
  const st=(P,B)=>{if(B)P[0]=B;return P};
  const heads=[...document.querySelectorAll('main section h2:not(.sr)')].map(h=>mk(h,'hy')),subs=[...document.querySelectorAll('.lace')].map(h=>mk(h,'hy hy3'));
  const layH=()=>{
-  heads.forEach((h,i)=>{const s=h.querySelector('.hy'),p=s.querySelector('.core'),L=Math.round(h.getBoundingClientRect().left+8),W=L+tw(h)+58,A=W-36,y=26,r=rnd(i+3);
+  heads.forEach((h,i)=>{const s=h.querySelector('.hy'),p=s.querySelector('.core'),L=Math.round(h.getBoundingClientRect().left+8),W=L+tw(h)+44,A=W-36,y=26,r=rnd(i+3);
    s.style.left=-L+'px';s.style.width=W+'px';s.setAttribute('viewBox',`0 0 ${W} 34`);const B=yball(s,L,y-6,12,104,2.6,'n');
    /* 字のない左の余白では大きくうねらせ、字の下では控えめに(字に触れないように) */
-   p.setAttribute('d',cat(st(wob(r,B?B[0]:-6,A-16,y,x=>x<L-30?9:-6.5,46),B))+` Q${A-5} ${y+1} ${A} ${y} A7.5 7.5 0 0 0 ${A} ${y-15} A7.5 7.5 0 0 0 ${A+3} ${y+1} Q${A+11} ${y+5} ${A+18} ${y+2.5} T${W-3} ${y+1}`);
+   p.setAttribute('d',poly(smooth(crDense(st(wob(r,B?B[0]:-6,A-4,y,x=>x<L-30?9:-6.5,46),B).concat([[A+12,y+2.5],[W-3,y+.5]])),3)));
    yarnify(p,2.6,'n')});
   subs.forEach((h,i)=>{const s=h.querySelector('.hy'),p=s.querySelector('.core'),L=Math.round(h.getBoundingClientRect().left+8),E=L+tw(h)+2,W=E+50,y=19,r=rnd(i+41);
    s.style.left=-L+'px';s.style.width=W+'px';s.setAttribute('viewBox',`0 0 ${W} 28`);const B=yball(s,L,y-5,9,84,2.2,'r');
