@@ -283,7 +283,7 @@ section h2.sr{border:0;padding:0;margin:0}
 <section id="research"><div class="wrap">
   <h2 class="sr">研究</h2>
   <div class="intro">
-      <p class="lead">人々は、建築とどのような関係を<br class="sp">結んできたのでしょうか。</p>
+      <p class="lead">人々は、建築とどのような関係を<br class="sp">編んできたのでしょうか。</p>
       <p>使う人も住む人も、建築の歴史の重要な担い手です。生活者を可視化する近現代建築史を、北欧の国ノルウェーを対象地として研究しています。</p>
   </div>
   <div class="rs">
@@ -457,12 +457,13 @@ footer p{margin:0;position:relative;z-index:1;font-size:14px;color:var(--sub)}
 <style>
 /* 先頭へ戻るボタン：画面の上の端から、毛糸につかまったニッセがぶら下がって下りてくる。
    毛糸はニッセの手から体の後ろを通り、足の下へふにょふにょと垂れて、先に「TOP」の札が付く。
-   揺れは小さな振り子の計算で動かす（糸・体・垂れた糸が少しずつ遅れて揺れる）。押すとプラーンと揺れてから先頭へ戻る */
+   揺れは小さな振り子の計算で動かす（糸・体・垂れた糸が少しずつ遅れて揺れる）。押すと沈んでためてから、糸が巻き戻されて先頭へ戻る */
 .hang{--L:84px;position:fixed;z-index:20;top:var(--L);right:clamp(10px,3vw,40px);display:block;width:52px;height:124px;
   transform-origin:50% calc(-1*var(--L));translate:0 calc(-100% - var(--L) - 24px);visibility:hidden;
   transition:translate .55s cubic-bezier(.5,0,.75,0),visibility 0s .55s;-webkit-tap-highlight-color:transparent;cursor:pointer;text-decoration:none}
 .hang.show{translate:0 0;visibility:visible;transition:translate .8s cubic-bezier(.3,1.45,.6,1),visibility 0s}
-/* 押したとき：一度ぐっと下へ沈み(dip)、反動で勢いよく上へしゅんと引き上げられる(up) */
+/* 押したとき(広い画面)：一度ぐっと下へ沈み(dip)、反動で勢いよく上へしゅんと引き上げられる(up)。
+   幅600px以下は、ため→巻き戻しの動きを JS の el.animate で(#hang のスクリプト) */
 .hang.show.dip{translate:0 64px;transition:translate .36s cubic-bezier(.2,.7,.3,1),visibility 0s}
 .hang.show.up{translate:0 calc(-100% - var(--L) - 24px);transition:translate .42s cubic-bezier(.55,-.25,.85,.4),visibility 0s}
 .hang svg{display:block;width:100%;height:100%;overflow:visible}
@@ -800,7 +801,7 @@ document.getElementById('y2').innerHTML=cells;
  const bod=svg.querySelector('.bod'),tails=svg.querySelectorAll('.tail'),tag=svg.querySelector('.tag'),eyes=svg.querySelectorAll('.eye'),lg=svg.querySelector('.legs');
  const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  /* 振り子：th＝糸の傾き、ph＝手元を軸にした体の傾き、dg＝垂れた糸の遅れ */
- let th=0,w=0,ph=0,pw=0,dg=0,t=0,last=0,raf=0,busy=false,kick=0;
+ let th=0,w=0,ph=0,pw=0,dg=0,t=0,last=0,raf=0,busy=false,kick=0,pull=false,yy=0,yv=0,ym=0,ytg=0,yk=0,yc=0,yout=0;
  const W0=2*Math.PI/1.45,C=.55,K=(2*Math.PI/.5)**2,PC=5.5;
  const tailTop=(y0+20)*px-6,N=7,SEG=7;
  const render=()=>{el.style.rotate=th.toFixed(4)+'rad';
@@ -815,13 +816,16 @@ document.getElementById('y2').innerHTML=cells;
   const e=pts[pts.length-1],q=pts[pts.length-2],ta=Math.atan2(e[0]-q[0],e[1]-q[1])*-180/Math.PI;
   tag.setAttribute('transform',`translate(${e[0].toFixed(1)} ${e[1].toFixed(1)}) rotate(${(ta*.8).toFixed(1)}) translate(0 -1.8)`);
   /* 勢いよく揺れると、目をぎゅっとつぶって足をばたつかせる */
-  const fast=Math.abs(w)>1.1||el.classList.contains('up');eyes.forEach(r=>{r.setAttribute('height',fast?px*.45:px);r.setAttribute('y',(y0+10+(fast?.35:0))*px)});
+  const fast=Math.abs(w)>1.1||pull||el.classList.contains('up');eyes.forEach(r=>{r.setAttribute('height',fast?px*.45:px);r.setAttribute('y',(y0+10+(fast?.35:0))*px)});
   lg.setAttribute('transform',fast?`translate(0 ${((y0+18)*px).toFixed(1)}) scale(1 ${(.82+.18*Math.abs(Math.sin(kick*18))).toFixed(2)}) translate(0 ${(-(y0+18)*px).toFixed(1)})`:'')};
  const step=now=>{const dt=Math.min(.033,(now-(last||now))/1000);last=now;t+=dt;kick+=dt;
   for(let s=0;s<3;s++){const h=dt/3,breeze=.05*Math.sin(t*.8)+.03*Math.sin(t*2.3+1);
    const a=-W0*W0*Math.sin(th)-C*w+breeze*W0*W0*.08;w+=a*h;th+=w*h;
    const pa=-K*ph-PC*pw-.5*a;pw+=pa*h;ph+=pw*h;
-   dg+=(w+pw*.4-dg)*Math.min(1,h*5)}
+   dg+=(w+pw*.4-dg)*Math.min(1,h*5);
+   if(ym===1){yv+=(yk*(ytg-yy)-yc*yv)*h;yy+=yv*h}
+   else if(ym===2){yv+=(-9000-Math.max(0,yv)*8)*h;yy+=yv*h;if(yy<=yout){yy=yout;ym=3}}}
+  if(ym)el.style.translate=`0 ${yy.toFixed(2)}px`;if(ym===3)ym=0;
   render();raf=el.classList.contains('show')||busy?requestAnimationFrame(step):0;if(!raf)last=0};
  const run=()=>{if(!raf&&!still())raf=requestAnimationFrame(step)};
  const vis=()=>{if(busy)return;const on=scrollY>Math.max(document.querySelector('header').offsetHeight,innerHeight*.7);
@@ -833,10 +837,25 @@ document.getElementById('y2').innerHTML=cells;
     /* 先頭へ戻るときは、URL の末尾の #research などを消して、元のアドレスに戻す(履歴は増やさない) */
     if(location.hash)history.replaceState(null,'',location.pathname+location.search);
    if(still()){scrollTo(0,0);vis();return}
-   busy=true;w+=.3;run();el.classList.add('dip');
-   /* 一度下へ沈んでから、反動で上へしゅんと引き上げられ、同時に先頭へ戻り始める */
-   setTimeout(()=>{el.classList.remove('dip');el.classList.add('up');scrollTo({top:0,behavior:'smooth'})},380);
-   const t0=performance.now(),wait=()=>{const el2=performance.now()-t0;if((scrollY<4&&el2>800)||el2>3500){el.classList.remove('show','up','dip');el.tabIndex=-1;busy=false;vis();el.blur();if(kb)document.querySelector('nav a').focus({preventScroll:true})}else requestAnimationFrame(wait)};
+   const sm=matchMedia('(max-width:600px)').matches;
+   if(!sm){ /* 広い画面：一度下へ沈んでから、反動で上へしゅんと引き上げられ、同時に先頭へ戻り始める */
+    busy=true;w+=.3;run();el.classList.add('dip');
+    setTimeout(()=>{el.classList.remove('dip');el.classList.add('up');scrollTo({top:0,behavior:'smooth'})},380);
+    const t0=performance.now(),wait=()=>{const el2=performance.now()-t0;if((scrollY<4&&el2>800)||el2>3500){el.classList.remove('show','up','dip');el.tabIndex=-1;busy=false;vis();el.blur();if(kb)document.querySelector('nav a').focus({preventScroll:true})}else requestAnimationFrame(wait)};
+    requestAnimationFrame(wait);return}
+   /* スマホ：横へ大きく振れながらばねで沈み込み、「クイッ」と一度引かれて、そのまま素早く上へ巻き上げられる。
+      縦の動きも振り子と同じ毎コマの計算(ばね)で動かすので、速さが途切れず滑らか */
+   busy=true;el.style.transition='none';yy=0;yv=0;
+   const D=52,out=-(el.offsetHeight+parseFloat(getComputedStyle(el).getPropertyValue('--L'))+30),sg=th>0?-1:1;
+   ym=1;ytg=D;yk=(2*Math.PI/.6)**2;yc=2*.42*(2*Math.PI/.6);  /* 沈み込み：少し行き過ぎて弾む */
+   w+=.85*sg;run();                                           /* タップで横へ大きく振れる */
+   setTimeout(()=>{pull=true},180);
+   setTimeout(()=>{ytg=D*.28;yk=(2*Math.PI/.32)**2;yc=2*.5*(2*Math.PI/.32);w-=.45*Math.sign(w||sg);pw-=.6*Math.sign(w||sg);kick=0},500); /* クイッ */
+   setTimeout(()=>scrollTo({top:0,behavior:'smooth'}),520);
+   setTimeout(()=>{ym=2;yout=out},700);                       /* 素早く巻き上げる */
+   const t0=performance.now(),wait=()=>{const el2=performance.now()-t0;if((scrollY<4&&ym===0)||el2>4000){
+      ym=0;el.classList.remove('show');el.style.translate='';el.offsetWidth;el.style.transition='';
+      pull=false;el.tabIndex=-1;busy=false;vis();el.blur();if(kb)document.querySelector('nav a').focus({preventScroll:true})}else requestAnimationFrame(wait)};
    requestAnimationFrame(wait)});}
 /* 文字の並びだけを手直しして、折り返してはいけない所をつなぐ（要素は足さない。Safari は要素の境目で折り返してしまうため）
    ・開きかっこ・引用符の直後と、閉じかっこ・句読点の直前にワードジョイナー（U+2060）
