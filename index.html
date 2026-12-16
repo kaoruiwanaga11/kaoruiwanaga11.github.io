@@ -801,7 +801,7 @@ document.getElementById('y2').innerHTML=cells;
  const bod=svg.querySelector('.bod'),tails=svg.querySelectorAll('.tail'),tag=svg.querySelector('.tag'),eyes=svg.querySelectorAll('.eye'),lg=svg.querySelector('.legs');
  const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
  /* 振り子：th＝糸の傾き、ph＝手元を軸にした体の傾き、dg＝垂れた糸の遅れ */
- let th=0,w=0,ph=0,pw=0,dg=0,t=0,last=0,raf=0,busy=false,kick=0,pull=false,yy=0,yv=0,ym=0,ytg=0,yk=0,yc=0,yout=0;
+ let th=0,w=0,ph=0,pw=0,dg=0,t=0,last=0,raf=0,busy=false,kick=0,pull=false,yy=0,yv=0,ym=0,ytg=0,yk=0,yc=0,yout=0,yseg=[],yst=0;
  const W0=2*Math.PI/1.45,C=.55,K=(2*Math.PI/.5)**2,PC=5.5;
  const tailTop=(y0+20)*px-6,N=7,SEG=7;
  const render=()=>{el.style.rotate=th.toFixed(4)+'rad';
@@ -825,6 +825,8 @@ document.getElementById('y2').innerHTML=cells;
    dg+=(w+pw*.4-dg)*Math.min(1,h*5);
    if(ym===1){yv+=(yk*(ytg-yy)-yc*yv)*h;yy+=yv*h}
    else if(ym===2){yv+=(-9000-Math.max(0,yv)*8)*h;yy+=yv*h;if(yy<=yout){yy=yout;ym=3}}}
+  if(ym===4){const e=now-yst;let sg=yseg[yseg.length-1];for(const g of yseg)if(e<g[1]){sg=g;break}
+   const x=Math.min(1,Math.max(0,(e-sg[0])/(sg[1]-sg[0])));yy=sg[2]+(sg[3]-sg[2])*sg[4](x);if(e>=yseg[yseg.length-1][1])ym=3}
   if(ym)el.style.translate=`0 ${yy.toFixed(2)}px`;if(ym===3)ym=0;
   render();raf=el.classList.contains('show')||busy?requestAnimationFrame(step):0;if(!raf)last=0};
  const run=()=>{if(!raf&&!still())raf=requestAnimationFrame(step)};
@@ -846,14 +848,21 @@ document.getElementById('y2').innerHTML=cells;
    /* スマホ：横へ大きく振れながらばねで沈み込み、「クイッ」と一度引かれて、そのまま素早く上へ巻き上げられる。
       縦の動きも振り子と同じ毎コマの計算(ばね)で動かすので、速さが途切れず滑らか */
    busy=true;el.style.transition='none';yy=0;yv=0;
-   const D=52,out=-(el.offsetHeight+parseFloat(getComputedStyle(el).getPropertyValue('--L'))+30),sg=th>0?-1:1;
-   ym=1;ytg=D;yk=(2*Math.PI/.6)**2;yc=2*.42*(2*Math.PI/.6);  /* 沈み込み：少し行き過ぎて弾む */
-   w+=.85*sg;run();                                           /* タップで横へ大きく振れる */
-   setTimeout(()=>{pull=true},180);
-   setTimeout(()=>{ytg=D*.28;yk=(2*Math.PI/.32)**2;yc=2*.5*(2*Math.PI/.32);w-=.45*Math.sign(w||sg);pw-=.6*Math.sign(w||sg);kick=0},500); /* クイッ */
-   setTimeout(()=>scrollTo({top:0,behavior:'smooth'}),520);
-   setTimeout(()=>{ym=2;yout=out},700);                       /* 素早く巻き上げる */
-   const t0=performance.now(),wait=()=>{const el2=performance.now()-t0;if((scrollY<4&&ym===0)||el2>4000){
+   const D=74,out=-(el.offsetHeight+parseFloat(getComputedStyle(el).getPropertyValue('--L'))+30),sg=th>0?-1:1;
+   /* 縦の動き：ぐっと深く押し込まれて底でじわっと止まる→底でわずかに沈みながらためる→
+      ゆっくり動き出してから一気に巻き上げられる。つなぎ目で速さが途切れないよう、止まる所からだけ次へつなぐ */
+   const oQ=x=>1-(1-x)**4,io=x=>x<.5?2*x*x:1-(-2*x+2)**2/2,iC=x=>x**3;
+   yseg=[[0,400,0,D,oQ],[400,560,D,D+5,io],[560,900,D+5,out,iC]];yst=performance.now();ym=4;
+   w+=.85*sg;run();                                           /* タップで横へ振れる */
+   setTimeout(()=>{pull=true},200);
+   setTimeout(()=>{w-=.45*Math.sign(w||sg);pw-=.6*Math.sign(w||sg);kick=0},560); /* 巻き上げの始まりに、クイッと体が振れる */
+   /* スクロールもブラウザ任せ(iPhone の Safari ではほぼ一定の速さに見える)にせず、ニッセに合わせて自分で動かす：
+      クイッで少しだけ動き出し、ニッセが巻き上げられるのと一緒に加速し、先頭でふわっと止まる。指が触れたらやめる */
+   {const y0=scrollY,dur=Math.min(1300,Math.max(750,550+y0*.06)),ez=x=>x<.5?8*x**4:1-(-2*x+2)**4/2;let s0=0,stop=false;
+    const quit=()=>{stop=true};addEventListener('touchstart',quit,{once:true,passive:true});addEventListener('wheel',quit,{once:true,passive:true});
+    setTimeout(()=>{const f=now=>{if(stop)return;s0=s0||now;const x=Math.min(1,(now-s0)/dur);scrollTo(0,Math.round(y0*(1-ez(x))));
+      if(x<1)requestAnimationFrame(f);else{removeEventListener('touchstart',quit);removeEventListener('wheel',quit)}};requestAnimationFrame(f)},520)}
+   const t0=performance.now(),wait=()=>{const el2=performance.now()-t0;if(((scrollY<4||el2>2600)&&ym===0)||el2>4000){
       ym=0;el.classList.remove('show');el.style.translate='';el.offsetWidth;el.style.transition='';
       pull=false;el.tabIndex=-1;busy=false;vis();el.blur();if(kb)document.querySelector('nav a').focus({preventScroll:true})}else requestAnimationFrame(wait)};
    requestAnimationFrame(wait)});}
