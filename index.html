@@ -287,6 +287,7 @@ section h2.sr{border:0;padding:0;margin:0}
 .clues .ob{margin-left:-.5em}
 /* 研究の手がかりのアイコンは、ヨーク柄やハートと同じ編み目(V字)の升目で。背景の丸はなし。項目全体(太字＋補足)の上下の中央に置く(12-17、著者) */
 #research .clues li{column-gap:26px} /* アイコンと文字の間をゆったり(12-17、著者。以前は14px) */
+@media(max-width:820px){#research .intro{margin-bottom:104px}#research .clues-h{margin-bottom:54px}} /* 幅狭：手がかりの欄を下げ(説明文のあと76→104px、12-17 19:12)、見出しとの間を広めに(18→38→54px、12-17 19:08・19:12、著者)。5項目の左右の中央寄せは末尾の JS(centerClues) */
 .clues svg.knit{width:30px;height:30px;margin:0 0 0 2px;align-self:center;padding:0;border-radius:0;background:none;stroke:none;fill:var(--kn)}
 
 </style>
@@ -314,7 +315,7 @@ section h2.sr{border:0;padding:0;margin:0}
 </div></section>
 
 <style>
-.group+.group{margin-top:40px}
+.group+.group{margin-top:64px} /* 小見出しの上を広めに(12-17 19:14、著者。以前は40px) */
 .group h3{display:inline-block;min-width:8em}
 ol.list{list-style:none;padding:0;margin:0}
 /* 罫線はやめて箇条書きに。年(とラベル)の列と項目の列の間に、紺の短い縦線「｜」を置く。
@@ -335,7 +336,7 @@ ol.list{list-style:none;padding:0;margin:0}
 .list .prize{color:var(--red);font-size:13.5px;margin-left:8px;white-space:nowrap}
 /* 幅520px以下：年を上、項目を下に。縦線は左に置き、年と項目の1行目にまたがる */
 /* 項目の中は詰め(年22px・題25px・補足21pxの行、間2〜3px)、項目の間は上下15pxずつ(計30px)でゆったり */
-@media(max-width:520px){.list li{display:block;padding:15px 0}.list li>div+div{margin-top:1px;line-height:25px}.list time{line-height:22px}.list .m{margin-top:3px;line-height:21px}}
+@media(max-width:520px){.list li{display:block;padding:22px 0}.list li>div+div{margin-top:1px;line-height:25px}.list time{line-height:22px}.list .m{margin-top:3px;line-height:21px}}
 </style>
 <section id="works"><div class="wrap">
   <h2>業績</h2>
@@ -1016,6 +1017,13 @@ const sb=h.querySelector('.sp-bub');let made=false;const make=()=>{if(made||!sb|
    r.outerHTML=`<ellipse cx="${(x+c*.3).toFixed(2)}" cy="${(y+c*.5).toFixed(2)}" rx="${(c*.24).toFixed(2)}" ry="${(c*.5).toFixed(2)}" transform="rotate(-24 ${(x+c*.3).toFixed(2)} ${(y+c*.5).toFixed(2)})"/><ellipse cx="${(x+c*.7).toFixed(2)}" cy="${(y+c*.5).toFixed(2)}" rx="${(c*.24).toFixed(2)}" ry="${(c*.5).toFixed(2)}" transform="rotate(24 ${(x+c*.7).toFixed(2)} ${(y+c*.5).toFixed(2)})"/>`}};
 n.addEventListener('click',make);n.addEventListener('keydown',make);
 n.addEventListener('click',show);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}})})();</script>
+<script>/* 幅狭(820px以下)では、手がかりの5項目をひとまとまりのまま左右の中央に置く(12-17、著者)。
+   長い行は折り返すので CSS の幅合わせでは寄らない。アイコンの左端から字の右端までを測り、余った幅の半分だけ右へずらす */
+(()=>{const ul=document.querySelector('#research .clues');if(!ul)return;
+ const fit=()=>{ul.style.transform='';if(innerWidth>820)return;const L=ul.getBoundingClientRect();let R=L.left;
+   const tw=document.createTreeWalker(ul,NodeFilter.SHOW_TEXT);for(let n;n=tw.nextNode();){const rg=document.createRange();rg.selectNodeContents(n);for(const q of rg.getClientRects())if(q.width)R=Math.max(R,q.right)}
+   const d=Math.max(0,(L.right-R)/2);if(d>1)ul.style.transform=`translateX(${d.toFixed(1)}px)`};
+ fit();document.fonts&&document.fonts.ready.then(fit);let t=0;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(fit,120)})})();</script>
 <script data-goatcounter="https://kaoruiwanaga.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
