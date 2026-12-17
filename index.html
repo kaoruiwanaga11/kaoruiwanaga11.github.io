@@ -73,7 +73,7 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none;-webkit-u
 <style>
 header{position:relative;overflow:hidden;container-type:inline-size} /* 幅はスクロールバーを含まないヘッダーの幅（cqw）で測る */
 .yoke{position:absolute;pointer-events:none}
-.yoke .n{fill:var(--kn)}.yoke .r{fill:var(--kr)}
+.yoke .n{fill:var(--kn)}.yoke .r{fill:var(--kr)}.yoke .p{fill:var(--krS)}
 header .yoke{right:0;top:0;width:min(400px,46cqw);height:min(400px,46cqw);transform:scaleX(-1)}
 
 .trail{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -128,10 +128,15 @@ header .yoke{right:0;top:0;width:min(400px,46cqw);height:min(400px,46cqw);transf
 .joy .ndl{transform-origin:100% 0;animation:joyL .6s ease-in-out infinite}
 .joy .ndr{transform-origin:0 0;animation:joyR .6s ease-in-out infinite}
 .joy .heart{transform-origin:50% 50%;animation:riseJ 1.8s ease-out infinite}
+/* ヘッダーに広がる編み地(12-17、著者)：真ん中のニッセが紺、下のニッセが赤を、ヨーク柄の外へ1目ずつゆっくり編み足す。触れている間だけ進み、離すと止まる。
+   編み地はヨーク柄の外から輪のまま広がり、ニッセや名前の後ろを通って、ヘッダー全体を少しずつ埋めていく(canvas に描く) */
+.knbg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+header .top .who,header .top .aff{text-shadow:0 0 2px var(--bg),0 0 4px var(--bg),0 0 7px var(--bg)} /* 編み地の上でも字が読めるように、地の色でふちどる */
 .ni{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
 header .yoke{-webkit-tap-highlight-color:transparent} /* スマホでタップしたとき、ニッセの後ろに色の四角（タップの印）を出さない */
 .ni .hit{fill:transparent;pointer-events:all}
 .ni .pop{transform-origin:50% 60%;transition:transform .25s ease}
+.ni .fig{filter:drop-shadow(0 0 .7px var(--bg)) drop-shadow(0 0 .7px var(--bg))} /* 編み足した帯の上でもニッセの輪郭が埋もれないように、地の色で縁取る */
 .ni:hover .pop,.ni.on .pop{transform:scale(1.35)}
 .ni *{animation-play-state:paused!important}
 .ni:hover *,.ni.on *{animation-play-state:running!important}
@@ -162,6 +167,7 @@ nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 0}
 nav a:hover,nav a:focus-visible{text-decoration:underline}
 </style>
 <header>
+  <canvas class="knbg" id="knb" aria-hidden="true"></canvas><canvas class="knbg" id="knf" aria-hidden="true"></canvas>
   <svg class="trail" id="trail" aria-hidden="true"><path/></svg>
   <svg class="yoke" id="y1" viewBox="0 0 360 360" aria-hidden="true"></svg>
   <div class="wrap top">
@@ -548,29 +554,49 @@ fill('socs',[
 const C=4,N=72,K=2,Q=Math.PI/2;
 /* 角度で区切る：四分の一の弧にn個の模様をちょうど収め、対角線で左右対称にする */
 const ang=(th,n,half)=>{const D=Q/n;let a=((th%D)+D)%D;return half?Math.abs(a-D/2):Math.min(a,D-a)};
+/* 求心柄を、本物の輪編みのヨークと同じ作りで描く(12-17、著者「本物と同じくらいの精度で」)：
+   ・首元から外へ、1段ずつ輪で編む。どの段も目の数は決まっていて、柄のくり返しがちょうど収まる。
+   ・目を増やすのは、色の無い(白の)段だけ。柄の帯の中では目の数が変わらないので、模様が段ごとにずれずに積み重なる。
+   ・柄は1目ずつの編み図(下の CH)で、どれも左右対称。対角線と上・右の端も対称の軸になる。
+   ・1目は編み目のV字(楕円2つ)。首元はゴム編み(表目と裏目を1目ずつ)。
+   内から：赤いゴム編みの襟／紺の点／赤の線／十字(中心と間に赤)／紺の線／大きな菱形(入れ子の菱形と、その間のX)／白い点を抜いた紺の帯／外向きの三角 */
+const YH=4.4,Y0=18,SW=4.5; /* 段の高さ、襟の内側の半径、1目の幅の目安(柄の単位) */
+/* 編み図：各段を、模様の中心(x=0)から半分の幅(x=W/2)まで書く。N=紺、R=赤、K=表目、P=裏目(赤)、.=白 */
+const CH=[
+ {W:2,rows:Array(9).fill('KP')},                                   /* 赤い襟：1目ゴム編み */
+ {W:4,rows:['...']},                                               /* 白(増し目) */
+ {W:4,rows:['N..']},                                               /* 紺の点 */
+ {W:4,rows:['...']},
+ {W:4,rows:['RRR','RRR']},                                         /* 赤の線 */
+ {W:4,rows:['...']},
+ {W:10,rows:['N.....','N.....','NN....','RNNN.R','NN....','N.....','N.....']}, /* 十字。中心と十字の間に赤 */
+ {W:4,rows:['...']},
+ {W:4,rows:['NNN','NNN']},                                         /* 紺の線 */
+ {W:4,rows:['...']},
+ {W:24,f:(x,y)=>{const d=x+Math.abs(y-10);                         /* 大きな菱形：外・中・内の入れ子と中心、間にX */
+   if(d===0)return 'R';if(x===12&&y===10)return 'R';
+   if(d===2)return '.';return d===10||d===8||d<=5||d===12?'N':'.'},h:21}, /* 外から：線・線・塗った菱形(白い輪と赤い中心) */
+ {W:4,rows:['...']},
+ {W:6,rows:['NNNN','NNN.','.NNN','NNN.','NNNN']},                  /* 白い点を抜いた紺の帯(点は斜めに並ぶ) */
+ {W:12,rows:['NNNNNNN','NNNNNN.','NNNNN..','NNNN...','NNN....','NN.....','N......']} /* 外向きの三角 */
+];
 let cells='';
-for(let i=0;i<N;i++)for(let j=0;j<N;j++){
-  const x=(i+.5)/K,y=(j+.5)/K,r=Math.hypot(x,y),th=Math.atan2(y,x);
-  let c=null;
-  if(r<6.4){c='r';}                                                        /* 赤い襟 */
-  else if(r<6.9){}
-  else if(r<8.5){const u=ang(th,8,1)*r,v=Math.abs(r-7.7);if(u+v<.75)c='n';}  /* 紺の点 */
-  else if(r<9.7){c='r';}                                                   /* 赤い線 */
-  else if(r<10.4){}
-  else if(r<14.6){const u=ang(th,4,1)*r,v=Math.abs(r-12.5);               /* 十字と赤い点 */
-    if((u<.65&&v<1.7)||(v<.65&&u<1.7))c='n';
-    else if(ang(th,4,0)*r+v<.8)c='r';}
-  else if(r<15.8){c='n';}                                                  /* 紺の線 */
-  else if(r<16.6){}
-  else if(r<28.4){const n=3,P=Q/n*r,u=ang(th,n,1)*r,v=Math.abs(r-22.5),d=u+v; /* 大きな菱形と、その間のX */
-    if(Math.abs(d-5.4)<.65||Math.abs(d-3)<.6)c='n';
-    else if(d<1.1)c='n';
-    else if(d>6.4&&Math.abs((P/2-u)-v)<.65)c='n';}
-  else if(r<29.2){}
-  else if(r<31.8){const v=Math.abs(r-30.5);c=(v<.55&&ang(th,22,1)*r<.55)?null:'n';} /* 白い点の入った紺の帯 */
-  else if(r<35.2){const u=ang(th,12,1)*r,P=Q/12*r,h=3.2*(1-u/(P/2));if(r-31.8<h)c='n';} /* 外へ向かう三角 */
-  if(c)cells+=`<rect class="${c}" x="${i*C+.3}" y="${j*C+.3}" width="${C-.6}" height="${C-.6}"/>`;
-}
+{const P={N:'',R:'',K:'',P:''};let t=0;
+ const f=v=>v.toFixed(2);
+ /* 楕円1つを path の弧で：中心 c、長軸の向き m、長半径 a、短半径 b */
+ const ell=(cx,cy,mx,my,a,b)=>{const ang=Math.atan2(-mx,my)*180/Math.PI;
+   return `M${f(cx+mx*a)} ${f(cy+my*a)}A${f(b)} ${f(a)} ${f(ang)} 0 1 ${f(cx-mx*a)} ${f(cy-my*a)}A${f(b)} ${f(a)} ${f(ang)} 0 1 ${f(cx+mx*a)} ${f(cy+my*a)}Z`};
+ for(const B of CH){const h=B.h||B.rows.length,rm=Y0+(t+h/2)*YH,n=Math.max(1,Math.round(Q*rm/(SW*B.W))),N=n*B.W;
+   for(let y=0;y<h;y++,t++){const r=Y0+(t+.5)*YH,w=Q*r/N;
+     for(let k=0;k<=N;k++){let x=k%B.W;if(x>B.W/2)x=B.W-x;            /* 模様の中心からの距離(左右対称) */
+       const c=B.f?B.f(x,y):B.rows[y][x];if(c==='.')continue;
+       const th=k/N*Q,ur=[Math.cos(th),Math.sin(th)],ut=[-Math.sin(th),Math.cos(th)],cx=r*ur[0],cy=r*ur[1],sx=Math.min(w,6.5)/4;
+       if(c==='P'){P.P+=ell(cx,cy,ut[0],ut[1],1.3*sx,.95);continue}  /* 裏目は横長の粒 */
+       for(const sd of [-1,1]){const a=24*Math.PI/180*sd,lx=sd*.97*sx,                          /* V字：左右の楕円を内向きに傾ける */
+         mx=ur[0]*Math.cos(a)+ut[0]*Math.sin(a),my=ur[1]*Math.cos(a)+ut[1]*Math.sin(a);
+         P[c]+=ell(cx+ut[0]*lx,cy+ut[1]*lx,mx,my,2.0,.98*Math.min(1.2,sx)) /* 目どうしがほぼ触れ合う大きさ */}}}}
+ cells=`<path class="n" d="${P.N}"/><path class="r" d="${P.R+P.K}"/><path class="p" d="${P.P}"/>`;
+ window.__yokeR=Y0+t*YH;}
 /* 編み物をするニッセ（ノルウェーの小人）三人。向きと気分を変えている。動くのはマウスを乗せたときだけ */
 const px=3.2,col={R:'#B8322A',S:'#f0c7a4',P:'#d98b6a',G:'#d4d4d4',N:'#1E3A6E',W:'#ffffff',B:'#5a3a2a',K:'#1b2233',Y:'#f4c430',g:'#9a9a9a',H:'#e0607a',D:'#7cc4e8'};
 const draw=(rows,y0,x0)=>rows.map((row,j)=>[...row].map((k,i)=>col[k]?`<rect x="${(x0+i)*px}" y="${(y0+j)*px}" width="${px}" height="${px}" fill="${col[k]}"/>`:'').join('')).join('');
@@ -686,6 +712,72 @@ document.getElementById('y1').innerHTML=cells+[[.3,'panic'],[Math.PI/4,'think'],
 /* 焦るニッセに巻きついた糸も撚り糸にし、毛羽を多く長めに立たせる(体の後ろへ回る所は濃い赤) */
 for(const t of document.querySelectorAll('#y1 .panic .tw'))yarnify(t,2.7,t.classList.contains('back')?'b':'r',0,{fd:4.5,fl:.85,zo:.5,zw:.12,fo:.2,flip:1});
 document.querySelectorAll('#y1 .panic .tw-h').forEach(e=>e.remove());
+/* ヘッダーに広がる編み地：ヨーク柄の外向きの三角の外から、輪のまま1段ずつ外へ編み足していく。終わりはなく、ヘッダー全体へ少しずつ広がる。
+   柄は「段の帳面」(TAPE)を順に編み、最後まで行くと最初に戻る：市松／ジグザグ(下に赤の三角)／小さな菱形／市松／雪の結晶(セルブーの星)／赤いハート／2色のジグザグの格子／シラミ柄。
+   段が外へ行くほど輪が長くなるので、柄の幅(目の数)はそのままに、くり返しの数を増やす(本物のヨークの増し目と同じ)。
+   どの段も2色が別々の目を受け持つ。紺は真ん中のニッセ、赤は下のニッセが触れられている間だけ進み、離すと止まる。2本の糸は別々に進んでも、柄は食い違わない。
+   1段の中は、ヘッダーに見えている所だけを、柄の上の端から右・下の端へ編む。編めた目は下の canvas(knb)に描き、編んだばかりの目のふくらむ動きと今の目の印は上の canvas(knf)に描く */
+{const R0=35.7,RH=.5,U=K*C,hd=document.querySelector('header'),cb=document.getElementById('knb'),cf=document.getElementById('knf'),xb=cb.getContext('2d'),xf=cf.getContext('2d');
+ const bm=rows=>{const h=rows.length,w=rows[0].length;return (y,x)=>{const c=Math.round(x+(w-1)/2);if(y<0||y>=h||c<0||c>=w)return null;const k=rows[y][c];return k==='N'?'n':k==='R'?'r':null}};
+ const star=bm(['....N....','.N..N..N.','..N.N.N..','...NRN...','NNNRRRNNN','...NRN...','..N.N.N..','.N..N..N.','....N....']);
+ const heartB=bm(['.RR.RR.','RRRRRRR','RRRRRRR','.RRRRR.','..RRR..','...R...']);
+ const ck=(a,b)=>({h:2,W:2,f:(y,x,W,e,k,t)=>(k+t)%2?a:b});
+ const sep={h:1,W:2,f:()=>null};
+ const TAPE=[ck('n','r'),sep,
+  {h:5,W:8,f:(y,x,W)=>{const z=4*(1-2*Math.abs(x)/(W-1));return Math.abs(y-z)<.6?'n':y>=z+1.4?'r':null}},sep,      /* ジグザグ、下に赤の三角 */
+  {h:5,W:10,f:(y,x,W,e)=>{const d=Math.abs(x)+Math.abs(y-2);return Math.abs(d-2.5)<.55?'n':d<1?'r':e+Math.abs(y-2)<1.1?'r':null}},sep, /* 小さな菱形 */
+  ck('r','n'),sep,
+  {h:9,W:15,f:(y,x,W,e)=>star(y,x)||(e+Math.abs(y-4)<2.1&&(y===4||Math.abs(x)>6.5)?'r':null)},sep,                     /* 雪の結晶、間に赤い十字 */
+  {h:6,W:15,f:(y,x,W,e)=>heartB(y,x)||(e<1.1&&(y===1||y===3)?'n':null)},sep,                                          /* 赤いハート、間に紺の点 */
+  {h:4,W:6,f:(y,x,W)=>{const z=3*2*Math.abs(x)/(W-1);return Math.abs(y-z)<.6?'n':Math.abs(y-(3-z))<.6?'r':null}},sep, /* 2色のジグザグの格子 */
+  {h:3,W:5,f:(y,x,W,e)=>y===1&&x===0?'n':y!==1&&e<.6?'r':null},sep];                                                 /* シラミ柄 */
+ const ROW=[];TAPE.forEach(b=>{for(let y=0;y<b.h;y++)ROW.push([b,y])});
+ const rad=t=>(R0+(t+.5)*RH)*U; /* 段 t の半径(柄の単位) */
+ /* 段の形：柄のくり返しの数は、その柄のまとまりの真ん中の半径で、1目がほぼ正方形になるように決める */
+ const rowAt=t=>{const [b,y]=ROW[t%ROW.length],mid=rad(t-y+b.h/2),n=Math.max(1,Math.round(Q*mid/(C*b.W)));return {t,b,y,r:rad(t),W:b.W,N:n*b.W}};
+ /* 見えている範囲(柄の単位)：ヘッダーの幅と、メニューの帯の上まで */
+ let s=1,Wu=1,Hu=1,dpr=1,Wp=1,Hp=1;
+ const range=R=>{const a=R.r>Wu?Math.acos(Wu/R.r):0,b=R.r>Hu?Math.asin(Hu/R.r):Q;if(a>=b)return [0,-1];return [Math.max(0,Math.ceil(a/Q*R.N-.5)),Math.min(R.N-1,Math.floor(b/Q*R.N-.5))]};
+ const colorOf=(R,k)=>{const W=R.W,x=k%W-(W-1)/2;return R.b.f(R.y,x,W,W/2-Math.abs(x),k,R.t)};
+ /* 色は CSS の変数から(ダークモードで変わる) */
+ const probe=document.createElement('i');probe.style.display='none';hd.appendChild(probe);let COL={};
+ const readCol=()=>{for(const c of ['n','r']){probe.style.color=`var(--k${c})`;COL[c]=getComputedStyle(probe).color}};
+ const pos=(R,k)=>{const th=(k+.5)/R.N*Q;return [Wp-R.r*Math.cos(th)*s,R.r*Math.sin(th)*s,th]}; /* 画面の座標(柄は左右反転しているので x は右から) */
+ let TXT=[];const under=(X,Y)=>TXT.some(r=>X>r[0]&&X<r[2]&&Y>r[1]&&Y<r[3]); /* 名前・所属の字の後ろは編み地を淡く(字が読めるように) */
+ const stitch=(x,c,R,k,sc=1,al=1)=>{const [X,Y,th]=pos(R,k);x.save();x.globalAlpha=al*(under(X,Y)?.14:1);x.fillStyle=COL[c];x.translate(X*dpr,Y*dpr);x.rotate(Math.PI/2-th);const m=s*dpr*sc;x.scale(m,m);
+   x.beginPath();x.ellipse(-.95,0,.95,1.9,-24*Math.PI/180,0,2*Math.PI);x.ellipse(.95,0,.95,1.9,24*Math.PI/180,0,2*Math.PI);x.fill();x.restore()};
+ const lanes=[{c:'n',who:document.querySelector('#y1 .ni.think')},{c:'r',who:document.querySelector('#y1 .ni.joy')}];
+ lanes.forEach(l=>{l.T=0;l.k=-1;l.ph=Math.random()*9});
+ const rows=new Map(),row=t=>{let R=rows.get(t);if(!R){R=rowAt(t);rows.set(t,R)}return R};
+ /* 全部描き直す(大きさが変わったとき、色が変わったとき) */
+ const redraw=()=>{xb.clearRect(0,0,cb.width,cb.height);for(const l of lanes){const top=l.k<0?l.T-1:l.T;
+   for(let t=0;t<=top;t++){const R=row(t),[a,b]=range(R),end=t<l.T?b:Math.min(b,l.k);for(let k=a;k<=end;k++)if(colorOf(R,k)===l.c)stitch(xb,l.c,R,k)}}};
+ const size=()=>{const H=hd.getBoundingClientRect(),y=document.getElementById('y1').getBoundingClientRect(),nav=hd.querySelector('nav').getBoundingClientRect();
+   dpr=Math.min(2,window.devicePixelRatio||1);Wp=H.width;Hp=H.height;s=y.width/360||1;Wu=Wp/s;Hu=(nav.top-H.top)/s;
+   TXT=[];for(const el of hd.querySelectorAll('.who h1 .hi,.who .roma,header .aff')){const tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);for(let n;n=tw.nextNode();){const rg=document.createRange();rg.selectNodeContents(n);
+     for(const q of rg.getClientRects())if(q.width)TXT.push([q.left-H.left-8,q.top-H.top-5,q.right-H.left+8,q.bottom-H.top+5])}}
+   for(const c of [cb,cf]){c.width=Math.round(Wp*dpr);c.height=Math.round(Hp*dpr)}readCol();redraw()};
+ document.fonts&&document.fonts.ready.then(size); /* 字の幅は書体が読み込まれてから測り直す */
+ size();let rt=0;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(size,150)});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readCol();redraw()});
+ /* 次の目へ：見えている範囲の端まで来たら次の段へ。見える目がもう無い(ヘッダーを埋めきった)ら、ほどいて初めから */
+ const advance=l=>{let R=row(l.T),[a,b]=range(R);if(l.k<a)l.k=a;else l.k++;
+   let guard=0;while(l.k>b){l.T++;R=row(l.T);[a,b]=range(R);l.k=a;if(b<0&&++guard>3){l.T=0;l.k=-1;if(lanes.every(o=>o.T===0)){}return 'reset'}}
+   return R};
+ const fresh=[];const RATE=10; /* 1秒に編む目の数(平均)。手で編むように、速くなったり遅くなったりの小さな波をつける */
+ const act=l=>l.who.matches(':hover')||l.who.classList.contains('on');
+ const ease=u=>{const c=1.9;u-=1;return 1+(c+1)*u*u*u+c*u*u}; /* 少し行き過ぎてから落ち着く */
+ let raf=0,last=0;
+ const tick=now=>{const dt=Math.min(.05,(now-(last||now))/1000);last=now;let any=0;
+  for(const l of lanes){if(!act(l))continue;any=1;l.ph+=dt;l.acc=(l.acc||0)+dt*RATE*(1+.75*Math.sin(l.ph*2*Math.PI/.9));
+   while(l.acc>=1){l.acc--;const R=advance(l);if(R==='reset'){lanes.forEach(o=>{o.T=0;o.k=-1});rows.clear();fresh.length=0;cb.style.transition='opacity 1.5s';cb.style.opacity=0;setTimeout(()=>{redraw();cb.style.opacity=1},1600);break}
+    if(colorOf(R,l.k)===l.c)fresh.push({R,k:l.k,c:l.c,t0:now})}}
+  xf.clearRect(0,0,cf.width,cf.height);
+  for(let i=fresh.length-1;i>=0;i--){const f=fresh[i],u=(now-f.t0)/550;if(u>=1){stitch(xb,f.c,f.R,f.k);fresh.splice(i,1)}else stitch(xf,f.c,f.R,f.k,.15+.85*ease(u),Math.min(1,u*4))}
+  for(const l of lanes)if(act(l)&&l.k>=0){const R=row(l.T),[X,Y]=pos(R,l.k);xf.save();xf.strokeStyle=COL[l.c];xf.lineWidth=.8*s*dpr;xf.beginPath();xf.arc(X*dpr,Y*dpr,2.6*s*dpr,0,2*Math.PI);xf.stroke();xf.restore()}
+  raf=any||fresh.length?requestAnimationFrame(tick):0;if(!raf)last=0};
+ const go=()=>{if(!raf)raf=requestAnimationFrame(tick)};
+ lanes.forEach(l=>{l.who.addEventListener('pointerenter',go);l.who.addEventListener('pointerleave',()=>setTimeout(go));l.who.addEventListener('click',()=>setTimeout(go))});
+ window.__knit={lanes,row,range,fast:(c,n)=>{const l=c==='n'?lanes[0]:lanes[1];for(let q=0;q<n;q++){const R=advance(l);if(R==='reset')break;if(colorOf(R,l.k)===l.c)stitch(xb,c,R,l.k)}}};}
 /* ニッセの毛糸も撚り糸に。触れているニッセの毛糸だけ、撚り目が糸に沿って流れる(手繰り寄せている感じ) */
 {const nis=[...document.querySelectorAll('#y1 .ni')].map(g=>({g,ys:[...g.querySelectorAll('.yarn,.tw')] /* ヘッダーの長い糸は毎コマ描き直すと重く、動きがカクつくので含めない */,ph:0}));
  /* 柄は左右反転してあるので、撚り目の向きも反転して(flip)、画面ではほかの毛糸と同じ向きに見せる */
